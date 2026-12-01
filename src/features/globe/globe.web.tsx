@@ -11,21 +11,22 @@ import type { GlobeProps } from './globe';
  * sandboxed iframe. `allow-scripts` without `allow-same-origin` keeps it isolated
  * from the app (it can't read our storage or session).
  */
-export function Globe({ points, focus, size, accessibilityLabel }: GlobeProps) {
+export function Globe({ points, focus, size, altitude, accessibilityLabel }: GlobeProps) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [ready, setReady] = useState(false);
   const [initialPoints] = useState(points);
+  const [initialAltitude] = useState(altitude);
 
   const html = useMemo(
     () =>
       buildGlobeHtml({
         points: initialPoints,
-        initial: initialPoints[0] ?? { lat: 30, lng: 0 },
+        initial: { ...(initialPoints[0] ?? { lat: 30, lng: 0 }), altitude: initialAltitude },
         accent: colors.accent,
         atmosphere: colors.route,
         flightMs: motion.duration.flight,
       }),
-    [initialPoints],
+    [initialPoints, initialAltitude],
   );
 
   useEffect(() => {

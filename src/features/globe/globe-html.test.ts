@@ -1,6 +1,12 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { buildGlobeHtml, GLOBE_GL, isValidCoordinate, toScriptJson } from './globe-html';
+import {
+  buildGlobeHtml,
+  DEFAULT_ALTITUDE,
+  GLOBE_GL,
+  isValidCoordinate,
+  toScriptJson,
+} from './globe-html';
 
 const base = {
   initial: { lat: 40, lng: 0 },
@@ -41,5 +47,20 @@ describe('buildGlobeHtml', () => {
     });
     expect(html).toContain('"id":"ok"');
     expect(html).not.toContain('"id":"bad"');
+  });
+
+  it('uses a safe starting altitude', () => {
+    const close = buildGlobeHtml({
+      ...base,
+      initial: { lat: 0, lng: 0, altitude: 1.4 },
+      points: [],
+    });
+    expect(close).toContain('"altitude":1.4');
+    const bogus = buildGlobeHtml({
+      ...base,
+      initial: { lat: 0, lng: 0, altitude: -3 },
+      points: [],
+    });
+    expect(bogus).toContain(`"altitude":${DEFAULT_ALTITUDE}`);
   });
 });

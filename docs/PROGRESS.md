@@ -15,16 +15,17 @@
 - [x] Ajustes rediseñados con desplegables y banderas; francés añadido (4 idiomas)
 - [x] Revisión de seguridad (ver `docs/SECURITY.md`)
 
-## Fase 2 — Auth + Home (código listo; falta conectar el proyecto de Supabase)
+## Fase 2 — Auth + Home (Supabase conectado; falta probar registro/login)
 
 - [x] Cliente de Supabase + validación de `.env` con Zod + **modo demo** sin claves
 - [x] Migración `profiles` con RLS, permisos por columna y trigger de alta
 - [x] Pantalla de entrar / crear cuenta (Zod, errores traducidos, 4 idiomas)
+- [x] Rediseño del login: Tierra 3D de héroe, selector deslizante, campos con icono, ver contraseña
 - [x] Rutas protegidas (`Stack.Protected`), cerrar sesión en Ajustes
 - [x] Home con estado vacío para usuarios reales y datos de ejemplo en modo demo
 - [x] Preferencias sincronizadas con el perfil
-- [ ] **Siguiente (Alex):** crear el proyecto de Supabase y pegar las claves en `.env`
-- [ ] Aplicar la migración (`npx supabase link` + `npx supabase db push --remote`; la CLI 3.x apunta a local por defecto) y probar registro/login en el iPhone
+- [x] Proyecto de Supabase creado, `.env` relleno y migración aplicada (`npx supabase db push --remote`; la CLI 3.x apunta a local por defecto)
+- [ ] **Siguiente:** revisar el login nuevo en el iPhone y probar registro + confirmación por email
 - [ ] `supabase db advisors` y cerrar la revisión de seguridad de la fase 2
 
 ## Fase 3 — Viajes y bloques

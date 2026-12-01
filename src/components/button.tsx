@@ -1,7 +1,15 @@
 import type { LucideIcon } from 'lucide-react-native';
+import { useEffect } from 'react';
 import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
+import Animated, {
+  cancelAnimation,
+  useAnimatedStyle,
+  useSharedValue,
+  withRepeat,
+  withTiming,
+} from 'react-native-reanimated';
 
-import { colors, radius, shadows, sizes, spacing } from '@/theme';
+import { colors, motion, radius, shadows, sizes, spacing } from '@/theme';
 
 import { PressableScale } from './pressable-scale';
 import { Text } from './text';
@@ -35,6 +43,8 @@ type Props = {
   size?: keyof typeof buttonSizes;
   icon?: LucideIcon;
   disabled?: boolean;
+  /** Waiting for the result of the press: the label breathes instead of a spinner. */
+  loading?: boolean;
   style?: StyleProp<ViewStyle>;
 };
 
@@ -45,21 +55,34 @@ export function Button({
   size = 'md',
   icon: Icon,
   disabled = false,
+  loading = false,
   style,
 }: Props) {
   const v = variants[variant];
+  const breath = useSharedValue(1);
+  useEffect(() => {
+    if (loading) {
+      breath.set(withRepeat(withTiming(0.35, { duration: motion.duration.slow * 2 }), -1, true));
+    } else {
+      cancelAnimation(breath);
+      breath.set(withTiming(1, { duration: motion.duration.fast }));
+    }
+  }, [loading, breath]);
+  const contentStyle = useAnimatedStyle(() => ({ opacity: breath.get() }));
   return (
     <PressableScale
       accessibilityRole="button"
-      accessibilityState={{ disabled }}
-      disabled={disabled}
+      accessibilityState={{ disabled, busy: loading }}
+      disabled={disabled || loading}
       onPress={onPress}
       style={[styles.base, v.container, buttonSizes[size], disabled && styles.disabled, style]}
     >
-      {Icon ? <Icon size={sizes.icon.sm} color={v.content} strokeWidth={2} /> : null}
-      <Text variant="label" color={v.content}>
-        {label}
-      </Text>
+      <Animated.View style={[styles.content, contentStyle]}>
+        {Icon ? <Icon size={sizes.icon.sm} color={v.content} strokeWidth={2} /> : null}
+        <Text variant="label" color={v.content}>
+          {label}
+        </Text>
+      </Animated.View>
     </PressableScale>
   );
 }
@@ -73,5 +96,6 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     borderCurve: 'continuous',
   },
+  content: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   disabled: { opacity: 0.4 },
 });

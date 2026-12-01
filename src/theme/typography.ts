@@ -15,6 +15,14 @@ export const fonts = {
 } as const;
 
 export const typography = {
+  /** Brand moments only (sign-in): the wordmark. */
+  hero: {
+    fontFamily: fonts.displayExtraBold,
+    fontSize: 52,
+    lineHeight: 56,
+    letterSpacing: -1.5,
+    color: colors.textPrimary,
+  },
   display: {
     fontFamily: fonts.displayExtraBold,
     fontSize: 34,

@@ -43,6 +43,7 @@ Modo claro: pendiente (fase 7). Todos los colores viven en `colors.ts` para que 
 
 | Variante        | Fuente      | Tamaño / línea |
 | --------------- | ----------- | -------------- |
+| `hero`          | Syne 800    | 52 / 56        |
 | `display`       | Syne 800    | 34 / 38        |
 | `title`         | Syne 700    | 22 / 28        |
 | `headline`      | Syne 700    | 18 / 24        |
@@ -73,20 +74,23 @@ Las fuentes son archivos estáticos por peso: el peso se elige con `fontFamily`,
 
 ## Componentes (`src/components/`)
 
-| Componente              | Para qué                                                                 |
-| ----------------------- | ------------------------------------------------------------------------ |
-| `Text`                  | Todo el texto, con `variant` y `color` opcional                          |
-| `PressableScale`        | Base de todo lo pulsable: escala con muelle + haptics                    |
-| `Button`                | Variantes `primary` / `glass`, tamaños `md` / `lg`, icono opcional       |
-| `IconButton`            | Botón cuadrado solo-icono (`glass` / `accent`), label obligatorio        |
-| `Avatar`, `AvatarStack` | Iniciales sobre color estable; pila con "+N"                             |
-| `ProgressBar`           | Gastado / previsto; en rojo si se pasa del presupuesto                   |
-| `TripCard`              | Bandera, nombre, fechas, participantes y progreso del presupuesto        |
-| `HomeHeader`            | Cuenta, amigos, añadir gente y crear viaje                               |
-| `Flag`                  | Bandera pequeña (emoji por código ISO; senyera dibujada en SVG)          |
-| `ListGroup`             | Panel de cristal con filas separadas por líneas finas (estilo iOS)       |
-| `Disclosure`            | Fila desplegable (acordeón) con valor actual y flecha animada            |
-| `OptionList`            | Lista de opciones de selección única con check, dentro de un desplegable |
+| Componente              | Para qué                                                                                               |
+| ----------------------- | ------------------------------------------------------------------------------------------------------ |
+| `Text`                  | Todo el texto, con `variant` y `color` opcional                                                        |
+| `PressableScale`        | Base de todo lo pulsable: escala con muelle + haptics                                                  |
+| `Button`                | Variantes `primary` / `glass`, tamaños `md` / `lg`, icono, `loading` (el texto "respira", sin spinner) |
+| `SegmentedControl`      | Opciones excluyentes con una píldora de cristal que se desliza                                         |
+| `TextField`             | Label + campo de cristal, icono que se ilumina al enfocar, `trailing`                                  |
+| `EdgeFade`              | Funde el borde inferior de una imagen (el globo) con la noche                                          |
+| `IconButton`            | Botón cuadrado solo-icono (`glass` / `accent`), label obligatorio                                      |
+| `Avatar`, `AvatarStack` | Iniciales sobre color estable; pila con "+N"                                                           |
+| `ProgressBar`           | Gastado / previsto; en rojo si se pasa del presupuesto                                                 |
+| `TripCard`              | Bandera, nombre, fechas, participantes y progreso del presupuesto                                      |
+| `HomeHeader`            | Cuenta, amigos, añadir gente y crear viaje                                                             |
+| `Flag`                  | Bandera pequeña (emoji por código ISO; senyera dibujada en SVG)                                        |
+| `ListGroup`             | Panel de cristal con filas separadas por líneas finas (estilo iOS)                                     |
+| `Disclosure`            | Fila desplegable (acordeón) con valor actual y flecha animada                                          |
+| `OptionList`            | Lista de opciones de selección única con check, dentro de un desplegable                               |
 
 ## Patrones
 

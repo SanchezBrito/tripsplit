@@ -1,32 +1,62 @@
+import { Eye, EyeOff, LockKeyhole, Mail, UserRound } from 'lucide-react-native';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import Animated, { FadeIn, FadeInDown, FadeOut, LinearTransition } from 'react-native-reanimated';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
+import { EdgeFade } from '@/components/edge-fade';
 import { PressableScale } from '@/components/pressable-scale';
+import { SegmentedControl } from '@/components/segmented-control';
 import { Text } from '@/components/text';
 import { TextField } from '@/components/text-field';
 import { signIn, signUp, type AuthErrorKey } from '@/features/auth/api';
 import { fieldErrors, signInSchema, signUpSchema } from '@/features/auth/schemas';
+import { Globe } from '@/features/globe/globe';
+import type { GlobePoint } from '@/features/globe/globe-html';
 import { haptics } from '@/lib/haptics';
-import { colors, motion, radius, screenPadding, shadows, sizes, spacing } from '@/theme';
+import { colors, motion, screenPadding, sizes, spacing } from '@/theme';
 
 type Mode = 'signIn' | 'signUp';
 type Errors = Partial<Record<'displayName' | 'email' | 'password' | 'form', string>>;
 
+/** Destinations that glow on the welcome globe. The first one faces the camera. */
+const SHOWCASE: GlobePoint[] = [
+  { id: 'lisbon', lat: 38.72, lng: -9.14 },
+  { id: 'marrakech', lat: 31.63, lng: -8.0 },
+  { id: 'reykjavik', lat: 64.15, lng: -21.94 },
+  { id: 'new-york', lat: 40.71, lng: -74.0 },
+  { id: 'rio', lat: -22.91, lng: -43.17 },
+  { id: 'rome', lat: 41.9, lng: 12.5 },
+];
+
+const MAX_WIDTH = 440;
+/** Close camera: the Earth fills the top of the screen and its bottom melts away. */
+const GLOBE_ALTITUDE = 1.35;
+
+const ENTER = FadeInDown.duration(motion.duration.base);
+const EXIT = FadeOut.duration(motion.duration.fast);
+const LAYOUT = LinearTransition.duration(motion.duration.base);
+
 export default function SignInScreen() {
   const { t } = useTranslation();
+  const { width } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+
   const [mode, setMode] = useState<Mode>('signIn');
   const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [notice, setNotice] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   const isSignUp = mode === 'signUp';
+  const globeSize = Math.min(width, MAX_WIDTH) * 1.1;
+  const heroHeight = insets.top + globeSize * 0.78;
+
   // Error values are i18n keys produced by the Zod schemas and the auth API.
   const translate = (key: string | undefined) => (key ? t(key as AuthErrorKey) : undefined);
 
@@ -59,24 +89,34 @@ export default function SignInScreen() {
     }
   };
 
-  const switchMode = () => {
-    setMode(isSignUp ? 'signIn' : 'signUp');
+  const changeMode = (next: Mode) => {
+    setMode(next);
     setErrors({});
     setNotice(null);
   };
 
   return (
-    <SafeAreaView style={styles.safe}>
-      <KeyboardAvoidingView
-        style={styles.flex}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+    <SafeAreaView style={styles.safe} edges={['bottom']}>
+      <ScrollView
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        automaticallyAdjustKeyboardInsets
+        showsVerticalScrollIndicator={false}
       >
-        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <Animated.View entering={FadeIn.duration(motion.duration.slow)} style={styles.hero}>
-            <View style={styles.planet} importantForAccessibility="no-hide-descendants">
-              <View style={styles.light} />
-            </View>
-            <Text variant="display" accessibilityRole="header">
+        <View style={[styles.hero, { height: heroHeight, paddingTop: insets.top }]}>
+          <Globe
+            points={SHOWCASE}
+            focus={null}
+            size={globeSize}
+            altitude={GLOBE_ALTITUDE}
+            accessibilityLabel={t('auth.globeLabel')}
+          />
+          <EdgeFade height={heroHeight * 0.5} />
+        </View>
+
+        <View style={styles.body}>
+          <Animated.View entering={FadeIn.duration(motion.duration.slow)} style={styles.brand}>
+            <Text variant="hero" accessibilityRole="header">
               {t('common.appName')}
             </Text>
             <Text variant="body" color={colors.textSecondary}>
@@ -84,116 +124,142 @@ export default function SignInScreen() {
             </Text>
           </Animated.View>
 
-          <Animated.View
-            key={mode}
-            entering={FadeInDown.duration(motion.duration.base)}
-            style={styles.form}
-          >
-            <Text variant="title">{t(isSignUp ? 'auth.signUpTitle' : 'auth.signInTitle')}</Text>
+          <SegmentedControl
+            accessibilityLabel={t('auth.modeLabel')}
+            options={[
+              { value: 'signIn', label: t('auth.signIn') },
+              { value: 'signUp', label: t('auth.signUp') },
+            ]}
+            value={mode}
+            onChange={changeMode}
+          />
 
+          <View style={styles.form}>
             {isSignUp ? (
-              <TextField
-                label={t('auth.displayName')}
-                value={displayName}
-                onChangeText={setDisplayName}
-                autoComplete="name"
-                textContentType="name"
-                maxLength={50}
-                error={translate(errors.displayName)}
-              />
+              <Animated.View entering={ENTER} exiting={EXIT} layout={LAYOUT}>
+                <TextField
+                  label={t('auth.displayName')}
+                  icon={UserRound}
+                  value={displayName}
+                  onChangeText={setDisplayName}
+                  autoComplete="name"
+                  textContentType="name"
+                  maxLength={50}
+                  returnKeyType="next"
+                  error={translate(errors.displayName)}
+                />
+              </Animated.View>
             ) : null}
-            <TextField
-              label={t('auth.email')}
-              value={email}
-              onChangeText={setEmail}
-              autoCapitalize="none"
-              autoComplete="email"
-              keyboardType="email-address"
-              textContentType="emailAddress"
-              error={translate(errors.email)}
-            />
-            <TextField
-              label={t('auth.password')}
-              value={password}
-              onChangeText={setPassword}
-              secureTextEntry
-              autoComplete={isSignUp ? 'new-password' : 'current-password'}
-              textContentType={isSignUp ? 'newPassword' : 'password'}
-              onSubmitEditing={submit}
-              error={translate(errors.password)}
-            />
+
+            <Animated.View layout={LAYOUT}>
+              <TextField
+                label={t('auth.email')}
+                icon={Mail}
+                value={email}
+                onChangeText={setEmail}
+                autoCapitalize="none"
+                autoComplete="email"
+                keyboardType="email-address"
+                textContentType="emailAddress"
+                returnKeyType="next"
+                error={translate(errors.email)}
+              />
+            </Animated.View>
+
+            <Animated.View layout={LAYOUT}>
+              <TextField
+                label={t('auth.password')}
+                icon={LockKeyhole}
+                value={password}
+                onChangeText={setPassword}
+                secureTextEntry={!showPassword}
+                autoCapitalize="none"
+                autoComplete={isSignUp ? 'new-password' : 'current-password'}
+                textContentType={isSignUp ? 'newPassword' : 'password'}
+                returnKeyType="go"
+                onSubmitEditing={submit}
+                error={translate(errors.password)}
+                trailing={
+                  <PressableScale
+                    haptic="select"
+                    accessibilityRole="button"
+                    accessibilityLabel={t(showPassword ? 'auth.hidePassword' : 'auth.showPassword')}
+                    hitSlop={spacing.md}
+                    onPress={() => setShowPassword((visible) => !visible)}
+                    style={styles.eye}
+                  >
+                    {showPassword ? (
+                      <EyeOff
+                        size={sizes.icon.sm}
+                        color={colors.textSecondary}
+                        strokeWidth={sizes.iconStroke}
+                      />
+                    ) : (
+                      <Eye
+                        size={sizes.icon.sm}
+                        color={colors.textSecondary}
+                        strokeWidth={sizes.iconStroke}
+                      />
+                    )}
+                  </PressableScale>
+                }
+              />
+            </Animated.View>
 
             {errors.form ? (
-              <Text variant="body" color={colors.danger} accessibilityLiveRegion="polite">
-                {translate(errors.form)}
-              </Text>
+              <Animated.View entering={ENTER} exiting={EXIT} layout={LAYOUT}>
+                <Text variant="body" color={colors.danger} accessibilityLiveRegion="polite">
+                  {translate(errors.form)}
+                </Text>
+              </Animated.View>
             ) : null}
             {notice ? (
-              <Text variant="body" color={colors.route} accessibilityLiveRegion="polite">
-                {notice}
-              </Text>
+              <Animated.View entering={ENTER} exiting={EXIT} layout={LAYOUT}>
+                <Text variant="body" color={colors.route} accessibilityLiveRegion="polite">
+                  {notice}
+                </Text>
+              </Animated.View>
             ) : null}
 
-            <Button
-              label={t(isSignUp ? 'auth.signUp' : 'auth.signIn')}
-              size="lg"
-              onPress={submit}
-              disabled={submitting}
-            />
-
-            <PressableScale
-              haptic="select"
-              accessibilityRole="button"
-              onPress={switchMode}
-              style={styles.switch}
-            >
-              <Text variant="label" color={colors.accent}>
-                {t(isSignUp ? 'auth.switchToSignIn' : 'auth.switchToSignUp')}
-              </Text>
-            </PressableScale>
-          </Animated.View>
-        </ScrollView>
-      </KeyboardAvoidingView>
+            <Animated.View layout={LAYOUT} style={styles.submit}>
+              <Button
+                label={t(isSignUp ? 'auth.signUp' : 'auth.signIn')}
+                size="lg"
+                onPress={submit}
+                loading={submitting}
+              />
+            </Animated.View>
+          </View>
+        </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
 
-const PLANET = 120;
-const LIGHT = 12;
-
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.background },
-  flex: { flex: 1 },
   content: {
     flexGrow: 1,
-    justifyContent: 'center',
     width: '100%',
-    maxWidth: 440,
+    maxWidth: MAX_WIDTH,
     alignSelf: 'center',
-    padding: screenPadding,
-    gap: spacing.xxxl,
+    paddingBottom: spacing.xxl,
   },
-  hero: { gap: spacing.sm },
-  planet: {
-    width: PLANET,
-    height: PLANET,
-    borderRadius: radius.full,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.glassBorder,
-    boxShadow: shadows.atmosphere,
-    marginBottom: spacing.xl,
+  hero: { alignItems: 'center', overflow: 'hidden' },
+  body: {
+    // Pull the wordmark up onto the faded horizon of the globe.
+    marginTop: -spacing.huge,
+    paddingHorizontal: screenPadding,
+    gap: spacing.xxl,
   },
-  light: {
-    position: 'absolute',
-    top: PLANET * 0.3,
-    left: PLANET * 0.28,
-    width: LIGHT,
-    height: LIGHT,
-    borderRadius: radius.full,
-    backgroundColor: colors.accent,
-    boxShadow: shadows.glowTight,
-  },
+  brand: { gap: spacing.xs },
   form: { gap: spacing.lg },
-  switch: { minHeight: sizes.touchTarget, alignItems: 'center', justifyContent: 'center' },
+  eye: {
+    width: sizes.touchTarget,
+    height: sizes.touchTarget,
+    marginRight: -spacing.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  submit: { marginTop: spacing.sm },
 });

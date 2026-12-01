@@ -24,8 +24,8 @@ export type GlobePoint = { id: string; lat: number; lng: number };
 
 export type GlobeHtmlConfig = {
   points: GlobePoint[];
-  /** Where the camera starts looking. */
-  initial: { lat: number; lng: number };
+  /** Where the camera starts looking. `altitude` is in globe radii (smaller = closer). */
+  initial: { lat: number; lng: number; altitude?: number };
   accent: string;
   atmosphere: string;
   flightMs: number;
@@ -42,9 +42,18 @@ export function toScriptJson(value: unknown): string {
   return JSON.stringify(value).replace(/</g, '\\u003c');
 }
 
+export const DEFAULT_ALTITUDE = 2.3;
+
+function safeAltitude(altitude: number | undefined): number {
+  return altitude !== undefined && Number.isFinite(altitude) && altitude >= 0.5 && altitude <= 10
+    ? altitude
+    : DEFAULT_ALTITUDE;
+}
+
 export function buildGlobeHtml(config: GlobeHtmlConfig): string {
   const safeConfig = {
     ...config,
+    initial: { ...config.initial, altitude: safeAltitude(config.initial.altitude) },
     points: config.points.filter((point) => isValidCoordinate(point.lat, point.lng)),
     textures: TEXTURES,
   };
@@ -101,7 +110,7 @@ export function buildGlobeHtml(config: GlobeHtmlConfig): string {
     .ringRepeatPeriod(1400)
     .onGlobeReady(function () { notify('tripsplit-globe-ready'); });
 
-  world.pointOfView({ lat: config.initial.lat, lng: config.initial.lng, altitude: 2.3 }, 0);
+  world.pointOfView({ lat: config.initial.lat, lng: config.initial.lng, altitude: config.initial.altitude }, 0);
 
   var controls = world.controls();
   controls.autoRotate = true;

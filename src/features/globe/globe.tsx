@@ -38,26 +38,29 @@ export type GlobeProps = {
   /** When it changes, the globe flies to it. */
   focus: { lat: number; lng: number } | null;
   size: number;
+  /** Starting camera distance in globe radii: smaller shows a bigger Earth. Default 2.3. */
+  altitude?: number;
   accessibilityLabel: string;
 };
 
 /** Native (iOS / Android): the globe page inside a transparent WebView. */
-export function Globe({ points, focus, size, accessibilityLabel }: GlobeProps) {
+export function Globe({ points, focus, size, altitude, accessibilityLabel }: GlobeProps) {
   const webView = useRef<WebViewHandle>(null);
   const [ready, setReady] = useState(false);
 
   // Build the page once; later changes are sent as commands so the globe doesn't reload.
   const [initialPoints] = useState(points);
+  const [initialAltitude] = useState(altitude);
   const html = useMemo(
     () =>
       buildGlobeHtml({
         points: initialPoints,
-        initial: initialPoints[0] ?? { lat: 30, lng: 0 },
+        initial: { ...(initialPoints[0] ?? { lat: 30, lng: 0 }), altitude: initialAltitude },
         accent: colors.accent,
         atmosphere: colors.route,
         flightMs: motion.duration.flight,
       }),
-    [initialPoints],
+    [initialPoints, initialAltitude],
   );
 
   useEffect(() => {
