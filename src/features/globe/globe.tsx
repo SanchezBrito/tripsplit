@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ComponentType, type Ref } from 'react';
+import { useReducedMotion } from 'react-native-reanimated';
 import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 
@@ -37,6 +38,8 @@ type GlobeWebViewProps = {
   setSupportMultipleWindows?: boolean;
 };
 
+const POINT_MESSAGE = 'tripsplit-point:';
+
 const GlobeWebView = WebView as unknown as ComponentType<GlobeWebViewProps>;
 
 export type GlobeProps = {
@@ -44,13 +47,26 @@ export type GlobeProps = {
   /** When it changes, the globe flies to it. */
   focus: { lat: number; lng: number } | null;
   size: number;
+  /** Tapping a marker: receives the point id. */
+  onPointPress?: (id: string) => void;
+  /** Stops drawing (e.g. while another screen covers this one). */
+  paused?: boolean;
   /** Starting camera distance in globe radii: smaller shows a bigger Earth. Default 2.3. */
   altitude?: number;
   accessibilityLabel: string;
 };
 
 /** Native (iOS / Android): the globe page inside a transparent WebView. */
-export function Globe({ points, focus, size, altitude, accessibilityLabel }: GlobeProps) {
+export function Globe({
+  points,
+  focus,
+  size,
+  altitude,
+  onPointPress,
+  paused = false,
+  accessibilityLabel,
+}: GlobeProps) {
+  const reduceMotion = useReducedMotion();
   const webView = useRef<WebViewHandle>(null);
   const [ready, setReady] = useState(false);
 
@@ -65,8 +81,10 @@ export function Globe({ points, focus, size, altitude, accessibilityLabel }: Glo
         accent: colors.accent,
         atmosphere: colors.route,
         flightMs: motion.duration.flight,
+        route: colors.route,
+        reduceMotion,
       }),
-    [initialPoints, initialAltitude],
+    [initialPoints, initialAltitude, reduceMotion],
   );
 
   useEffect(() => {
@@ -87,8 +105,21 @@ export function Globe({ points, focus, size, altitude, accessibilityLabel }: Glo
     );
   }, [pointsJson, ready]);
 
+  useEffect(() => {
+    if (!ready) return;
+    webView.current?.injectJavaScript(
+      `window.tripsplit && window.tripsplit.setPaused(${paused ? 'true' : 'false'}); true;`,
+    );
+  }, [paused, ready]);
+
   const onMessage = (event: WebViewMessageEvent) => {
-    if (event.nativeEvent.data === 'tripsplit-globe-ready') setReady(true);
+    const data = event.nativeEvent.data;
+    if (data === 'tripsplit-globe-ready') setReady(true);
+    else if (data.startsWith(POINT_MESSAGE)) {
+      const id = data.slice(POINT_MESSAGE.length);
+      // Only ids we sent are accepted.
+      if (points.some((point) => point.id === id)) onPointPress?.(id);
+    }
   };
 
   return (

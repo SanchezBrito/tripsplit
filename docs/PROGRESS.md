@@ -51,12 +51,14 @@
 - [x] Saldos por persona, "para quedar en paz" con el mínimo de transferencias y lista de gastos
 - [x] Gastado por bloque con barra de progreso; "≈" en la moneda preferida en tarjetas y presupuesto
 
-## Fase 5 — Globo 3D (prototipo hecho)
+## Fase 5 — Globo 3D ✅ (falta probarlo en el iPhone)
 
 - [x] Globo `globe.gl` con textura NASA, atmósfera, destinos con anillos ámbar, giro automático y con el dedo
 - [x] Al tocar una tarjeta de viaje, el globo vuela hasta el destino
 - [ ] **Probar en el iPhone** (rendimiento de WebGL en Expo Go)
 - [x] Buscador de destino al crear viaje (fase 3); el globo gira al viaje que abres
+- [x] Tocar un destino del globo abre el viaje; rutas animadas que unen los viajes por fecha
+- [x] El globo se pausa cuando otra pantalla lo tapa y respeta "reducir movimiento" del sistema
 
 ## Fase 7 — Pulido
 

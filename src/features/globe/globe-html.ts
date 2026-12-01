@@ -29,6 +29,10 @@ export type GlobeHtmlConfig = {
   accent: string;
   atmosphere: string;
   flightMs: number;
+  /** Color of the routes that join the trips in date order. */
+  route: string;
+  /** System "reduce motion": no auto-rotation, no flights, no moving dashes. */
+  reduceMotion: boolean;
 };
 
 export function isValidCoordinate(lat: number, lng: number): boolean {
@@ -90,6 +94,18 @@ export function buildGlobeHtml(config: GlobeHtmlConfig): string {
 
   if (typeof Globe === 'undefined') { notify('tripsplit-globe-error'); return; }
 
+  // Routes joining consecutive trips (points arrive sorted by date).
+  function arcsFor(points) {
+    var arcs = [];
+    for (var i = 1; i < points.length; i++) {
+      arcs.push({
+        startLat: points[i - 1].lat, startLng: points[i - 1].lng,
+        endLat: points[i].lat, endLng: points[i].lng
+      });
+    }
+    return arcs;
+  }
+
   var el = document.getElementById('globe');
   var world = new Globe(el, { rendererConfig: { antialias: true, alpha: true } })
     .width(window.innerWidth)
@@ -114,13 +130,21 @@ export function buildGlobeHtml(config: GlobeHtmlConfig): string {
     })
     .ringMaxRadius(4)
     .ringPropagationSpeed(2)
-    .ringRepeatPeriod(1400)
+    .ringRepeatPeriod(config.reduceMotion ? 0 : 1400)
+    .arcsData(arcsFor(config.points))
+    .arcColor(function () { return config.route; })
+    .arcStroke(0.35)
+    .arcAltitudeAutoScale(0.35)
+    .arcDashLength(0.4)
+    .arcDashGap(0.2)
+    .arcDashAnimateTime(config.reduceMotion ? 0 : 4000)
+    .onPointClick(function (point) { notify('tripsplit-point:' + point.id); })
     .onGlobeReady(function () { notify('tripsplit-globe-ready'); });
 
   world.pointOfView({ lat: config.initial.lat, lng: config.initial.lng, altitude: config.initial.altitude }, 0);
 
   var controls = world.controls();
-  controls.autoRotate = true;
+  controls.autoRotate = !config.reduceMotion;
   controls.autoRotateSpeed = 0.5;
   controls.enableZoom = false;
   controls.enablePan = false;
@@ -133,7 +157,7 @@ export function buildGlobeHtml(config: GlobeHtmlConfig): string {
     if (typeof lat !== 'number' || typeof lng !== 'number') return;
     if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return;
     controls.autoRotate = false;
-    world.pointOfView({ lat: lat, lng: lng, altitude: 1.7 }, config.flightMs);
+    world.pointOfView({ lat: lat, lng: lng, altitude: 1.7 }, config.reduceMotion ? 0 : config.flightMs);
   }
 
   // Trips change after the page is built (created, joined, deleted): swap the markers.
@@ -145,17 +169,24 @@ export function buildGlobeHtml(config: GlobeHtmlConfig): string {
           isFinite(p.lat) && isFinite(p.lng) && Math.abs(p.lat) <= 90 && Math.abs(p.lng) <= 180;
       })
       .map(function (p) { return { id: String(p.id), lat: p.lat, lng: p.lng }; });
-    world.pointsData(clean).ringsData(clean);
+    world.pointsData(clean).ringsData(clean).arcsData(arcsFor(clean));
   }
 
-  // Native calls window.tripsplit.flyTo(...) / setPoints(...) through injectJavaScript.
-  window.tripsplit = { flyTo: flyTo, setPoints: setPoints };
+  // Stop drawing while the screen is hidden (another screen on top): saves battery.
+  function setPaused(paused) {
+    if (paused) world.pauseAnimation();
+    else world.resumeAnimation();
+  }
+
+  // Native calls window.tripsplit.*(...) through injectJavaScript.
+  window.tripsplit = { flyTo: flyTo, setPoints: setPoints, setPaused: setPaused };
 
   // Web (iframe) sends { type: 'flyTo', lat, lng } with postMessage.
   window.addEventListener('message', function (event) {
     var data = event.data;
     if (data && data.type === 'flyTo') flyTo(data.lat, data.lng);
     if (data && data.type === 'setPoints') setPoints(data.points);
+    if (data && data.type === 'setPaused') setPaused(data.paused === true);
   });
 })();
 </script>

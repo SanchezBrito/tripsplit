@@ -1,6 +1,6 @@
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { Plane } from 'lucide-react-native';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown } from 'react-native-reanimated';
@@ -30,6 +30,14 @@ export default function HomeScreen() {
   const { data: trips, isPending, isError, refetch } = useTrips();
   const { width } = useWindowDimensions();
   const [focus, setFocus] = useState<{ lat: number; lng: number } | null>(null);
+  // The globe stops drawing while another screen covers the home.
+  const [visible, setVisible] = useState(true);
+  useFocusEffect(
+    useCallback(() => {
+      setVisible(true);
+      return () => setVisible(false);
+    }, []),
+  );
 
   const me: Person = isDemoMode
     ? mockMe
@@ -107,6 +115,11 @@ export default function HomeScreen() {
                 points={trips.map((trip) => ({ id: trip.id, lat: trip.lat, lng: trip.lng }))}
                 focus={focus}
                 size={globeSize}
+                paused={!visible}
+                onPointPress={(id) => {
+                  const trip = trips.find((candidate) => candidate.id === id);
+                  if (trip) openTrip(trip);
+                }}
                 accessibilityLabel={t('home.globeLabel')}
               />
             </View>

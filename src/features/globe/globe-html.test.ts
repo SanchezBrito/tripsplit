@@ -13,6 +13,8 @@ const base = {
   accent: '#FFB547',
   atmosphere: '#7BE0C3',
   flightMs: 1200,
+  route: '#7BE0C3',
+  reduceMotion: false,
 };
 
 describe('isValidCoordinate', () => {
@@ -62,5 +64,15 @@ describe('buildGlobeHtml', () => {
       points: [],
     });
     expect(bogus).toContain(`"altitude":${DEFAULT_ALTITUDE}`);
+  });
+
+  it('joins trips with routes and respects reduce motion', () => {
+    const points = [
+      { id: 'a', lat: 38.72, lng: -9.14 },
+      { id: 'b', lat: 35.68, lng: 139.65 },
+    ];
+    const html = buildGlobeHtml({ ...base, points, reduceMotion: true });
+    expect(html).toContain('"reduceMotion":true');
+    expect(html).toContain('arcsFor(config.points)');
   });
 });

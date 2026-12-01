@@ -1,5 +1,7 @@
 import { createElement, useEffect, useMemo, useRef, useState } from 'react';
 
+import { useReducedMotion } from 'react-native-reanimated';
+
 import { colors, motion } from '@/theme';
 
 import { buildGlobeHtml, cleanPoints, isValidCoordinate } from './globe-html';
@@ -11,7 +13,16 @@ import type { GlobeProps } from './globe';
  * sandboxed iframe. `allow-scripts` without `allow-same-origin` keeps it isolated
  * from the app (it can't read our storage or session).
  */
-export function Globe({ points, focus, size, altitude, accessibilityLabel }: GlobeProps) {
+export function Globe({
+  points,
+  focus,
+  size,
+  altitude,
+  onPointPress,
+  paused = false,
+  accessibilityLabel,
+}: GlobeProps) {
+  const reduceMotion = useReducedMotion();
   const frame = useRef<HTMLIFrameElement>(null);
   const [ready, setReady] = useState(false);
   const [initialPoints] = useState(points);
@@ -25,19 +36,39 @@ export function Globe({ points, focus, size, altitude, accessibilityLabel }: Glo
         accent: colors.accent,
         atmosphere: colors.route,
         flightMs: motion.duration.flight,
+        route: colors.route,
+        reduceMotion,
       }),
-    [initialPoints, initialAltitude],
+    [initialPoints, initialAltitude, reduceMotion],
   );
+
+  // Latest values for the message listener, which is registered only once.
+  const pointIds = useRef<string[]>([]);
+  const pressRef = useRef(onPointPress);
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
       // Only trust messages coming from our own iframe.
       if (event.source !== frame.current?.contentWindow) return;
       if (event.data === 'tripsplit-globe-ready') setReady(true);
+      else if (typeof event.data === 'string' && event.data.startsWith('tripsplit-point:')) {
+        const id = event.data.slice('tripsplit-point:'.length);
+        if (pointIds.current.includes(id)) pressRef.current?.(id);
+      }
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
   }, []);
+
+  useEffect(() => {
+    pointIds.current = points.map((point) => point.id);
+    pressRef.current = onPointPress;
+  });
+
+  useEffect(() => {
+    if (!ready) return;
+    frame.current?.contentWindow?.postMessage({ type: 'setPaused', paused }, '*');
+  }, [paused, ready]);
 
   useEffect(() => {
     if (!ready || !focus || !isValidCoordinate(focus.lat, focus.lng)) return;
