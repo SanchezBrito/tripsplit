@@ -1,4 +1,86 @@
-# Diseño
+# Diseño — "Vuelo nocturno"
 
-> Pendiente: Alex elige una de las 3 direcciones visuales propuestas en la fase 1.
-> Cuando se elija, aquí irán la dirección, la paleta, las tipografías y las reglas del sistema de diseño (`src/theme/`).
+La Tierra real (imágenes de satélite NASA Blue Marble) flotando en un cielo nocturno. Los destinos brillan en
+ámbar como luces de ciudad, las rutas se dibujan en verde aurora y la interfaz son paneles de cristal.
+Cinematográfica y premium: **el globo es el protagonista**, todo lo demás acompaña.
+
+Boceto de las 3 direcciones (elegida la C): https://claude.ai/artifact/7ohrBCxbtAEUTpDZ6TzZt8
+
+## Reglas
+
+1. **Solo tokens de `src/theme/`.** Nada de hex, tamaños de fuente ni espaciados sueltos en los componentes.
+   Excepción: un ajuste óptico local, con un comentario que explique por qué.
+2. **Una acción principal por pantalla** con el botón `primary` (ámbar con brillo). El resto, `glass`.
+3. **Nada de sombras grises.** La profundidad viene de los bordes de cristal; lo importante brilla (`shadows.glow`).
+4. **Todo lo que se toca reacciona**: usar `PressableScale` (encoge con muelle + vibración). Nunca un `Pressable` desnudo.
+5. **Textos con `<Text variant="…">`** de `@/components/text`, nunca el `Text` de React Native directamente.
+6. **Iconos solo de Lucide**, trazo 1,5 (2–2,2 sobre ámbar). Las banderas son contenido, no iconos de interfaz.
+7. **Accesibilidad**: zonas táctiles de 44 px mínimo, `accessibilityLabel` en botones solo-icono, contraste AA.
+
+## Tokens
+
+### Color (`colors.ts`)
+
+| Token                   | Valor                 | Uso                                      |
+| ----------------------- | --------------------- | ---------------------------------------- |
+| `background`            | `#0C1A2B` Noche       | Fondo de todas las pantallas             |
+| `backgroundDeep`        | `#08121F`             | Zonas más profundas (detrás del globo)   |
+| `surface`               | `#1E3352` Cabina      | Superficies opacas, avatar "+N"          |
+| `glass` / `glassBorder` | blanco 6 % / 14 %     | Tarjetas y botones secundarios           |
+| `textPrimary`           | `#EAF0F7` Luna        | Texto principal                          |
+| `textSecondary`         | `#8FA3BA` Niebla      | Texto secundario (contraste 6,5:1)       |
+| `accent` / `onAccent`   | `#FFB547` / `#0C1A2B` | Acción principal, progreso, destinos     |
+| `route`                 | `#7BE0C3` Aurora      | Rutas en el globo, éxito                 |
+| `danger`                | `#FF7A6B`             | Presupuesto superado, borrar             |
+| `avatars`               | 5 colores             | Fondo de avatar, fijo por usuario (hash) |
+
+Modo claro: pendiente (fase 7). Todos los colores viven en `colors.ts` para que el cambio toque un solo archivo.
+
+### Tipografía (`typography.ts`)
+
+- **Syne** (700, 800): títulos y cifras. Geométrica y ancha, con aire editorial.
+- **Manrope** (400, 500, 700): texto, etiquetas y botones.
+
+| Variante        | Fuente      | Tamaño / línea |
+| --------------- | ----------- | -------------- |
+| `display`       | Syne 800    | 34 / 38        |
+| `title`         | Syne 700    | 22 / 28        |
+| `headline`      | Syne 700    | 18 / 24        |
+| `body`          | Manrope 500 | 16 / 22        |
+| `bodyStrong`    | Manrope 700 | 16 / 22        |
+| `label`         | Manrope 700 | 15 / 20        |
+| `caption`       | Manrope 500 | 13 / 18        |
+| `captionStrong` | Manrope 700 | 13 / 18        |
+
+Las fuentes son archivos estáticos por peso: el peso se elige con `fontFamily`, nunca con `fontWeight`.
+
+### Espaciado, radios, tamaños
+
+- **Espaciado** (rejilla de 4): `xs 4 · sm 8 · md 12 · lg 16 · xl 20 · xxl 24 · xxxl 32 · huge 48`. Margen de pantalla: `xl` (20).
+- **Radios**: `sm 8` · `md 14` (botones) · `lg 22` (tarjetas) · `full` (avatares, píldoras). Siempre con `borderCurve: 'continuous'`.
+- **Tamaños**: zona táctil 44, iconos 16/21/24, avatares 26/44, barra de progreso 4.
+
+### Brillos (`shadows.ts`)
+
+`glow` (botón principal), `glowTight` (barra de progreso), `atmosphere` (halo verde del globo).
+
+### Movimiento (`motion.ts`)
+
+- Duraciones: `fast 150` (pulsar) · `base 250` (entrar/salir) · `slow 400` (paneles) · `flight 1200` (giro del globo).
+- Muelles: `press` (rápido, para pulsaciones) y `gentle` (suave, para entradas).
+- `pressScale 0.96` y `stagger 60 ms` entre elementos de una lista.
+- Reanimated respeta "Reducir movimiento" del sistema por defecto.
+
+## Componentes (`src/components/`)
+
+| Componente              | Para qué                                                           |
+| ----------------------- | ------------------------------------------------------------------ |
+| `Text`                  | Todo el texto, con `variant` y `color` opcional                    |
+| `PressableScale`        | Base de todo lo pulsable: escala con muelle + haptics              |
+| `Button`                | Variantes `primary` / `glass`, tamaños `md` / `lg`, icono opcional |
+| `IconButton`            | Botón cuadrado solo-icono (`glass` / `accent`), label obligatorio  |
+| `Avatar`, `AvatarStack` | Iniciales sobre color estable; pila con "+N"                       |
+| `ProgressBar`           | Gastado / previsto; en rojo si se pasa del presupuesto             |
+| `TripCard`              | Bandera, nombre, fechas, participantes y progreso del presupuesto  |
+| `HomeHeader`            | Cuenta, amigos, añadir gente y crear viaje                         |
+| `LanguageSwitcher`      | Selector de idioma en píldoras                                     |

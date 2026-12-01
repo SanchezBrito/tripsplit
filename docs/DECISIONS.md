@@ -49,3 +49,26 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
 
 - **Elegido:** lista explícita de `deny` (`.env`, `.env.local`, `.env.production`…).
 - **Por qué:** en Claude Code `deny` tiene prioridad sobre `allow`; un patrón `.env.*` bloquearía también `.env.example`.
+
+## 009 — Dirección visual "Vuelo nocturno" (dark-first)
+
+- **Elegido:** dirección C de 3 propuestas: fondo nocturno, Tierra real (NASA Blue Marble), ámbar + verde aurora, cristal.
+- **Alternativas:** A "Sello de pasaporte" (papel, billetes, sin sombras) y B "Postal de verano" (pop, pegatinas).
+- **Por qué:** el momento "wow" es el globo girando; sobre fondo oscuro con luces es donde más impacta en vídeo.
+  Coste: hace falta un modo claro más adelante (fase 7). Todos los colores están en un único archivo para facilitarlo.
+
+## 010 — Iconos: Lucide
+
+- **Elegido:** `lucide-react-native` (usa `react-native-svg`, incluido en Expo Go).
+- **Alternativas:** Phosphor, SF Symbols (`expo-symbols`, solo iOS).
+- **Por qué:** trazo fino y uniforme que encaja con "Vuelo nocturno", y funciona igual en iOS, Android y web.
+
+## 011 — Importes en unidades menores según la moneda
+
+- **Elegido:** `toMinorUnits(amount, currency)`: los decimales salen de `Intl.NumberFormat` (EUR: 2, JPY: 0).
+- **Por qué:** "céntimos" no vale para todas las monedas: 1500 ¥ no son 150 000 unidades. Así el mismo código sirve para cualquier moneda.
+
+## 012 — Reanimated con `.get()` / `.set()` en vez de `.value`
+
+- **Por qué:** el proyecto usa el React Compiler (activado en la plantilla de SDK 58). Su regla de lint no deja modificar
+  `shared.value` dentro de componentes; `.set()` y `.get()` hacen lo mismo y son compatibles con el compilador.

@@ -1,9 +1,12 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { SUPPORTED_LANGUAGES, type Language } from '@/i18n';
+import { SUPPORTED_LANGUAGES } from '@/i18n';
+import { colors, radius, sizes, spacing } from '@/theme';
 
-/** Temporary dev switcher. Will be restyled with the design system. */
+import { PressableScale } from './pressable-scale';
+import { Text } from './text';
+
 export function LanguageSwitcher() {
   const { t, i18n } = useTranslation();
 
@@ -13,18 +16,21 @@ export function LanguageSwitcher() {
       accessibilityRole="radiogroup"
       accessibilityLabel={t('settings.language')}
     >
-      {SUPPORTED_LANGUAGES.map((lang: Language) => {
+      {SUPPORTED_LANGUAGES.map((lang) => {
         const selected = i18n.language === lang;
         return (
-          <Pressable
+          <PressableScale
             key={lang}
+            haptic="select"
             onPress={() => i18n.changeLanguage(lang)}
             accessibilityRole="radio"
             accessibilityState={{ selected }}
-            style={[styles.option, selected && styles.optionSelected]}
+            style={[styles.option, selected ? styles.selected : null]}
           >
-            <Text style={selected && styles.textSelected}>{t(`settings.languages.${lang}`)}</Text>
-          </Pressable>
+            <Text variant="label" color={selected ? colors.onAccent : colors.textPrimary}>
+              {t(`settings.languages.${lang}`)}
+            </Text>
+          </PressableScale>
         );
       })}
     </View>
@@ -32,8 +38,15 @@ export function LanguageSwitcher() {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', gap: 8 },
-  option: { paddingVertical: 8, paddingHorizontal: 14, borderWidth: 1, borderRadius: 8 },
-  optionSelected: { backgroundColor: '#000' },
-  textSelected: { color: '#fff' },
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  option: {
+    minHeight: sizes.touchTarget,
+    justifyContent: 'center',
+    paddingHorizontal: spacing.lg,
+    borderRadius: radius.full,
+    backgroundColor: colors.glass,
+    borderWidth: StyleSheet.hairlineWidth * 2,
+    borderColor: colors.glassBorder,
+  },
+  selected: { backgroundColor: colors.accent, borderColor: colors.accent },
 });
