@@ -12,12 +12,12 @@
     "title": "Tus viajes",
     "destinations_one": "{{count}} destino",
     "destinations_other": "{{count}} destinos",
-    "globeSoon": "Aquí girará el globo 3D",
     "demoMode": "Modo demo",
     "empty": {
       "title": "Tu primer viaje empieza aquí",
       "body": "Crea un viaje, invita a tu gente y repartid el presupuesto sin líos."
-    }
+    },
+    "globeLabel": "Globo terráqueo con tus destinos"
   },
   "trip": {
     "open": "Abrir el viaje {{name}}",

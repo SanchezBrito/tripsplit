@@ -12,12 +12,12 @@
     "title": "Els teus viatges",
     "destinations_one": "{{count}} destinació",
     "destinations_other": "{{count}} destinacions",
-    "globeSoon": "Aquí girarà el globus 3D",
     "demoMode": "Mode demo",
     "empty": {
       "title": "El teu primer viatge comença aquí",
       "body": "Crea un viatge, convida la teva gent i repartiu el pressupost sense embolics."
-    }
+    },
+    "globeLabel": "Globus terraqüi amb les teves destinacions"
   },
   "trip": {
     "open": "Obrir el viatge {{name}}",

@@ -1,0 +1,45 @@
+import { describe, expect, it } from '@jest/globals';
+
+import { buildGlobeHtml, GLOBE_GL, isValidCoordinate, toScriptJson } from './globe-html';
+
+const base = {
+  initial: { lat: 40, lng: 0 },
+  accent: '#FFB547',
+  atmosphere: '#7BE0C3',
+  flightMs: 1200,
+};
+
+describe('isValidCoordinate', () => {
+  it('accepts real coordinates and rejects the rest', () => {
+    expect(isValidCoordinate(38.72, -9.14)).toBe(true);
+    expect(isValidCoordinate(91, 0)).toBe(false);
+    expect(isValidCoordinate(0, -181)).toBe(false);
+    expect(isValidCoordinate(Number.NaN, 0)).toBe(false);
+  });
+});
+
+describe('toScriptJson', () => {
+  it('cannot close the script tag', () => {
+    expect(toScriptJson({ x: '</script><script>alert(1)</script>' })).not.toContain('</script>');
+  });
+});
+
+describe('buildGlobeHtml', () => {
+  it('loads the pinned globe.gl with its integrity hash', () => {
+    const html = buildGlobeHtml({ ...base, points: [] });
+    expect(html).toContain(`src="${GLOBE_GL.url}"`);
+    expect(html).toContain(`integrity="${GLOBE_GL.integrity}"`);
+  });
+
+  it('drops invalid points', () => {
+    const html = buildGlobeHtml({
+      ...base,
+      points: [
+        { id: 'ok', lat: 38.72, lng: -9.14 },
+        { id: 'bad', lat: 200, lng: 0 },
+      ],
+    });
+    expect(html).toContain('"id":"ok"');
+    expect(html).not.toContain('"id":"bad"');
+  });
+});

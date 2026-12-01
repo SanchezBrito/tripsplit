@@ -12,12 +12,12 @@
     "title": "Your trips",
     "destinations_one": "{{count}} destination",
     "destinations_other": "{{count}} destinations",
-    "globeSoon": "The 3D globe will spin here",
     "demoMode": "Demo mode",
     "empty": {
       "title": "Your first trip starts here",
       "body": "Create a trip, invite your people and split the budget without the hassle."
-    }
+    },
+    "globeLabel": "Globe with your destinations"
   },
   "trip": {
     "open": "Open trip {{name}}",

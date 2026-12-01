@@ -1,0 +1,57 @@
+import { createElement, useEffect, useMemo, useRef, useState } from 'react';
+
+import { colors, motion } from '@/theme';
+
+import { buildGlobeHtml, isValidCoordinate } from './globe-html';
+import { GlobeShell } from './globe-shell';
+import type { GlobeProps } from './globe';
+
+/**
+ * Web: react-native-webview doesn't run in the browser, so the same page goes in a
+ * sandboxed iframe. `allow-scripts` without `allow-same-origin` keeps it isolated
+ * from the app (it can't read our storage or session).
+ */
+export function Globe({ points, focus, size, accessibilityLabel }: GlobeProps) {
+  const frame = useRef<HTMLIFrameElement>(null);
+  const [ready, setReady] = useState(false);
+  const [initialPoints] = useState(points);
+
+  const html = useMemo(
+    () =>
+      buildGlobeHtml({
+        points: initialPoints,
+        initial: initialPoints[0] ?? { lat: 30, lng: 0 },
+        accent: colors.accent,
+        atmosphere: colors.route,
+        flightMs: motion.duration.flight,
+      }),
+    [initialPoints],
+  );
+
+  useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      // Only trust messages coming from our own iframe.
+      if (event.source !== frame.current?.contentWindow) return;
+      if (event.data === 'tripsplit-globe-ready') setReady(true);
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, []);
+
+  useEffect(() => {
+    if (!ready || !focus || !isValidCoordinate(focus.lat, focus.lng)) return;
+    frame.current?.contentWindow?.postMessage({ type: 'flyTo', ...focus }, '*');
+  }, [focus, ready]);
+
+  return (
+    <GlobeShell size={size} ready={ready} accessibilityLabel={accessibilityLabel}>
+      {createElement('iframe', {
+        ref: frame,
+        srcDoc: html,
+        sandbox: 'allow-scripts',
+        title: accessibilityLabel,
+        style: { width: '100%', height: '100%', border: 0, background: 'transparent' },
+      })}
+    </GlobeShell>
+  );
+}

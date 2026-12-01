@@ -132,3 +132,17 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
   (2^n estados) es instantáneo para grupos de viaje (hasta 16 personas con saldo pendiente). Por encima, se usa el voraz.
 - **Tests**: casos concretos, el ejemplo donde el voraz falla (4 vs 3 transferencias) y 200 casos aleatorios que
   comprueban que todo el mundo queda a 0.
+
+## 021 — Globo 3D: globe.gl dentro de WebView (nativo) e iframe (web)
+
+- **Elegido:** una página HTML mínima con `globe.gl` 2.46.2 + textura NASA Blue Marble, mostrada en
+  `react-native-webview` (incluido en Expo Go) y, en web, en un `<iframe sandbox="allow-scripts">`.
+  Archivos: `src/features/globe/` (`globe-html.ts` compartido, `globe.tsx` nativo, `globe.web.tsx` web).
+- **Alternativas:** `expo-gl` + three.js nativo (más rendimiento, mucho más código), Mapbox (requiere development build).
+- **Por qué:** el mismo código sirve en iPhone y en web, y funciona en Expo Go.
+- **Comunicación:** la página avisa con `tripsplit-globe-ready`; la app le ordena volar con `flyTo(lat, lng)`
+  (`injectJavaScript` en nativo, `postMessage` en web). Solo se envían números validados.
+- **Coste:** necesita internet para cargar globe.gl y la textura (mientras tanto se ve la esfera de reserva).
+  Mejora futura: empaquetar la textura en la app.
+- **Tipos:** los tipos de `react-native-webview` 14 se rompen con React Native 0.88 (`props: never`), así que
+  `globe.tsx` declara solo las props que usamos. Revisar al actualizar la librería.

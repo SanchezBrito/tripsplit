@@ -12,12 +12,12 @@
     "title": "Tes voyages",
     "destinations_one": "{{count}} destination",
     "destinations_other": "{{count}} destinations",
-    "globeSoon": "Le globe 3D tournera ici",
     "demoMode": "Mode démo",
     "empty": {
       "title": "Ton premier voyage commence ici",
       "body": "Crée un voyage, invite tes proches et partagez le budget sans prise de tête."
-    }
+    },
+    "globeLabel": "Globe avec tes destinations"
   },
   "trip": {
     "open": "Ouvrir le voyage {{name}}",

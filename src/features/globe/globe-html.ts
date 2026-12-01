@@ -1,0 +1,135 @@
+/**
+ * The globe runs inside a WebView (native) or an iframe (web): a tiny web page with
+ * globe.gl (three.js) and the NASA Blue Marble texture. This file builds that page.
+ *
+ * Security:
+ * - globe.gl is pinned to an exact version and loaded with Subresource Integrity (SRI):
+ *   if the CDN ever served a different file, the browser would refuse to run it.
+ * - The only data injected are numbers and colors we create ourselves, serialised as JSON
+ *   with "<" escaped so it can never close the <script> tag.
+ */
+
+export const GLOBE_GL = {
+  url: 'https://unpkg.com/globe.gl@2.46.2/dist/globe.gl.min.js',
+  integrity: 'sha384-1uolMBZ25k3zJcNwCLEv49+L+m2dZudqAzsoSAJfQTzDCSBxJzrMuZ2dkp/5JKiT',
+} as const;
+
+// NASA Blue Marble (public domain), served by the three-globe package.
+const TEXTURES = {
+  earth: 'https://unpkg.com/three-globe@2.45.7/example/img/earth-blue-marble.jpg',
+  bump: 'https://unpkg.com/three-globe@2.45.7/example/img/earth-topology.png',
+} as const;
+
+export type GlobePoint = { id: string; lat: number; lng: number };
+
+export type GlobeHtmlConfig = {
+  points: GlobePoint[];
+  /** Where the camera starts looking. */
+  initial: { lat: number; lng: number };
+  accent: string;
+  atmosphere: string;
+  flightMs: number;
+};
+
+export function isValidCoordinate(lat: number, lng: number): boolean {
+  return (
+    Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180
+  );
+}
+
+/** JSON that is safe to embed inside a <script> tag. */
+export function toScriptJson(value: unknown): string {
+  return JSON.stringify(value).replace(/</g, '\\u003c');
+}
+
+export function buildGlobeHtml(config: GlobeHtmlConfig): string {
+  const safeConfig = {
+    ...config,
+    points: config.points.filter((point) => isValidCoordinate(point.lat, point.lng)),
+    textures: TEXTURES,
+  };
+
+  return `<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+  #globe { width: 100%; height: 100%; }
+  canvas { outline: none; -webkit-tap-highlight-color: transparent; }
+</style>
+<script src="${GLOBE_GL.url}" integrity="${GLOBE_GL.integrity}" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="globe"></div>
+<script>
+(function () {
+  var config = ${toScriptJson(safeConfig)};
+
+  function notify(message) {
+    if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(message);
+    else if (window.parent !== window) window.parent.postMessage(message, '*');
+  }
+
+  if (typeof Globe === 'undefined') { notify('tripsplit-globe-error'); return; }
+
+  var el = document.getElementById('globe');
+  var world = new Globe(el, { rendererConfig: { antialias: true, alpha: true } })
+    .width(window.innerWidth)
+    .height(window.innerHeight)
+    .backgroundColor('rgba(0,0,0,0)')
+    .globeImageUrl(config.textures.earth)
+    .bumpImageUrl(config.textures.bump)
+    .showAtmosphere(true)
+    .atmosphereColor(config.atmosphere)
+    .atmosphereAltitude(0.2)
+    .pointsData(config.points)
+    .pointLat('lat')
+    .pointLng('lng')
+    .pointColor(function () { return config.accent; })
+    .pointAltitude(0.015)
+    .pointRadius(0.55)
+    .ringsData(config.points)
+    .ringLat('lat')
+    .ringLng('lng')
+    .ringColor(function () {
+      return function (t) { return 'rgba(255,181,71,' + (1 - t) + ')'; };
+    })
+    .ringMaxRadius(4)
+    .ringPropagationSpeed(2)
+    .ringRepeatPeriod(1400)
+    .onGlobeReady(function () { notify('tripsplit-globe-ready'); });
+
+  world.pointOfView({ lat: config.initial.lat, lng: config.initial.lng, altitude: 2.3 }, 0);
+
+  var controls = world.controls();
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 0.5;
+  controls.enableZoom = false;
+  controls.enablePan = false;
+
+  window.addEventListener('resize', function () {
+    world.width(window.innerWidth).height(window.innerHeight);
+  });
+
+  function flyTo(lat, lng) {
+    if (typeof lat !== 'number' || typeof lng !== 'number') return;
+    if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return;
+    controls.autoRotate = false;
+    world.pointOfView({ lat: lat, lng: lng, altitude: 1.7 }, config.flightMs);
+  }
+
+  // Native calls window.tripsplit.flyTo(...) through injectJavaScript.
+  window.tripsplit = { flyTo: flyTo };
+
+  // Web (iframe) sends { type: 'flyTo', lat, lng } with postMessage.
+  window.addEventListener('message', function (event) {
+    var data = event.data;
+    if (data && data.type === 'flyTo') flyTo(data.lat, data.lng);
+  });
+})();
+</script>
+</body>
+</html>`;
+}

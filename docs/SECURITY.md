@@ -58,3 +58,14 @@ Alcance: todo el repositorio (código, configuración, dependencias e historial 
 | Contraseñas: 8+ caracteres con letras y números (cliente y servidor)             | ✅                           |
 | Probar las políticas contra una base de datos real                               | ⏳ cuando exista el proyecto |
 | `supabase db advisors` (avisos de seguridad de Supabase)                         | ⏳ cuando exista el proyecto |
+
+## Globo 3D (fase 5)
+
+| Riesgo                                  | Mitigación                                                                        |
+| --------------------------------------- | --------------------------------------------------------------------------------- |
+| La CDN sirve un script modificado       | Versión fijada + **Subresource Integrity** (`sha384-…`): si cambia, no se ejecuta |
+| Inyección al construir el HTML          | Solo números y colores propios; JSON con `<` escapado; test que lo comprueba      |
+| Inyección en `injectJavaScript`         | Solo se interpolan coordenadas validadas (`isValidCoordinate`)                    |
+| La página navega a otro sitio           | `onShouldStartLoadWithRequest` solo permite `about:` / `data:`                    |
+| (web) El iframe accede a la sesión      | `sandbox="allow-scripts"` sin `allow-same-origin`: origen aislado                 |
+| (web) Mensajes falsos de otras ventanas | Solo se aceptan mensajes cuyo `source` es nuestro iframe                          |

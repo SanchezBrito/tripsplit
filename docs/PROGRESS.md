@@ -38,9 +38,12 @@
 
 - [ ] Conversión a la moneda preferida con Frankfurter (tipos del BCE), guardando el tipo del día del gasto
 
-## Fase 5 — Globo 3D
+## Fase 5 — Globo 3D (prototipo hecho)
 
-- [ ] Sustituir el hueco del globo por `globe.gl` con la textura NASA Blue Marble
+- [x] Globo `globe.gl` con textura NASA, atmósfera, destinos con anillos ámbar, giro automático y con el dedo
+- [x] Al tocar una tarjeta de viaje, el globo vuela hasta el destino
+- [ ] **Probar en el iPhone** (rendimiento de WebGL en Expo Go)
+- [ ] Buscador de destino al crear viaje + animación de giro (necesita la fase 3)
 
 ## Fase 7 — Pulido
 

@@ -9,6 +9,9 @@ export type TripSummary = {
   name: string;
   /** ISO 3166-1 alpha-2, e.g. "PT". */
   countryCode: string;
+  /** Destination coordinates, for the globe. */
+  lat: number;
+  lng: number;
   /** Calendar days, "YYYY-MM-DD". */
   startDate: string;
   endDate: string;

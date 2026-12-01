@@ -1,6 +1,13 @@
 import { router } from 'expo-router';
 import { Plane } from 'lucide-react-native';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { useRef, useState } from 'react';
+import {
+  ScrollView,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+  type ScrollViewInstance,
+} from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -11,25 +18,39 @@ import { HomeHeader } from '@/components/home-header';
 import { Text } from '@/components/text';
 import { TripCard } from '@/components/trip-card';
 import { useAuth } from '@/features/auth/auth-provider';
+import { Globe } from '@/features/globe/globe';
 import { useProfile } from '@/features/profile/use-profile';
 import { mockMe, mockTrips } from '@/features/trips/mock-trips';
 import type { Person, TripSummary } from '@/features/trips/types';
-import { colors, motion, radius, screenPadding, shadows, spacing } from '@/theme';
+import { colors, radius, motion, screenPadding, spacing } from '@/theme';
+
+/** Content column width; the globe never grows past it. */
+const MAX_CONTENT_WIDTH = 520;
 
 export default function HomeScreen() {
   const { t } = useTranslation();
   const { isDemoMode, session } = useAuth();
   const { data: profile } = useProfile();
+  const { width } = useWindowDimensions();
+  const scroll = useRef<ScrollViewInstance>(null);
+  const [focus, setFocus] = useState<{ lat: number; lng: number } | null>(null);
 
   const me: Person = isDemoMode
     ? mockMe
     : { id: session?.user.id ?? 'me', name: profile?.display_name ?? '' };
   // Real trips arrive in phase 3. Until then a signed-in user sees the empty state.
   const trips: TripSummary[] = isDemoMode ? mockTrips : [];
+  const globeSize = Math.min(width, MAX_CONTENT_WIDTH) - screenPadding * 2;
+
+  /** Tapping a trip scrolls up and flies the globe to the destination. */
+  const showOnGlobe = (trip: TripSummary) => {
+    scroll.current?.scrollTo({ y: 0, animated: true });
+    setFocus({ lat: trip.lat, lng: trip.lng });
+  };
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView ref={scroll} contentContainerStyle={styles.content}>
         <HomeHeader me={me} onAccountPress={() => router.push('/settings')} />
 
         <View style={styles.titleBlock}>
@@ -57,10 +78,13 @@ export default function HomeScreen() {
           />
         ) : (
           <>
-            {/* Placeholder for the real globe (phase 5). */}
             <View style={styles.globeSlot}>
-              <View style={styles.globe} />
-              <Text variant="caption">{t('home.globeSoon')}</Text>
+              <Globe
+                points={trips.map((trip) => ({ id: trip.id, lat: trip.lat, lng: trip.lng }))}
+                focus={focus}
+                size={globeSize}
+                accessibilityLabel={t('home.globeLabel')}
+              />
             </View>
 
             <View style={styles.list}>
@@ -69,7 +93,7 @@ export default function HomeScreen() {
                   key={trip.id}
                   entering={FadeInDown.delay(index * motion.stagger).springify()}
                 >
-                  <TripCard trip={trip} />
+                  <TripCard trip={trip} onPress={() => showOnGlobe(trip)} />
                 </Animated.View>
               ))}
             </View>
@@ -80,14 +104,12 @@ export default function HomeScreen() {
   );
 }
 
-const GLOBE_SIZE = 200;
-
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.background },
   content: {
     // Keeps the layout phone-sized when opened in a wide browser window.
     width: '100%',
-    maxWidth: 520,
+    maxWidth: MAX_CONTENT_WIDTH,
     alignSelf: 'center',
     padding: screenPadding,
     gap: spacing.xxl,
@@ -101,15 +123,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.route,
   },
-  globeSlot: { alignItems: 'center', gap: spacing.md, paddingVertical: spacing.lg },
-  globe: {
-    width: GLOBE_SIZE,
-    height: GLOBE_SIZE,
-    borderRadius: radius.full,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.glassBorder,
-    boxShadow: shadows.atmosphere,
-  },
+  globeSlot: { alignItems: 'center', marginVertical: -spacing.lg },
   list: { gap: spacing.md },
 });
