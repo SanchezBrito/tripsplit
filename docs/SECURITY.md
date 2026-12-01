@@ -27,3 +27,34 @@ Alcance: todo el repositorio (código, configuración, dependencias e historial 
    leer el archivo. Mitigación: la regla está escrita en `CLAUDE.md` y Claude no debe leer `.env` por ningún medio.
 3. **Para la fase 2**: la sesión de Supabase se guardará en el almacenamiento del móvil. Es lo estándar en apps
    Expo; los tokens caducan y se renuevan. Se valorará `expo-secure-store` si se guardan datos más sensibles.
+
+## Políticas RLS por tabla
+
+### `profiles` (migración `20261201193652_create_profiles.sql`)
+
+| Acción            | Quién               | Regla                                                                                                                                        |
+| ----------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Leer (`select`)   | Usuarios con sesión | Solo su propio perfil: `auth.uid() = id`                                                                                                     |
+| Editar (`update`) | Usuarios con sesión | Solo su propio perfil (`USING` + `WITH CHECK`), y solo las columnas `display_name`, `avatar_url`, `preferred_language`, `preferred_currency` |
+| Crear (`insert`)  | Nadie desde la app  | Lo crea el trigger `on_auth_user_created` al registrarse                                                                                     |
+| Borrar (`delete`) | Nadie desde la app  | Se borra en cascada al eliminar el usuario de Auth                                                                                           |
+| Anónimos          | Sin acceso          | `revoke all ... from anon`                                                                                                                   |
+
+- La función del trigger usa `SECURITY DEFINER` (necesario: Auth no tiene permisos sobre `public`), pero con
+  `search_path = ''`, solo inserta la fila del usuario recién creado y nadie puede ejecutarla directamente.
+- `raw_user_meta_data` (editable por el usuario) solo se usa como nombre inicial, recortado a 50 caracteres,
+  **nunca** para decidir permisos.
+- Pendiente (fase 3): política para leer el perfil de las personas con las que compartes un viaje.
+
+## Revisión — Fase 2 (parcial, sin proyecto de Supabase todavía)
+
+| Comprobación                                                                     | Resultado                    |
+| -------------------------------------------------------------------------------- | ---------------------------- |
+| Solo URL + clave publishable en `EXPO_PUBLIC_*`, validadas con Zod               | ✅                           |
+| RLS activado en `profiles` y sin acceso anónimo                                  | ✅                           |
+| `UPDATE` con `USING` + `WITH CHECK` y permisos por columna                       | ✅                           |
+| Funciones `SECURITY DEFINER` con `search_path` vacío y `EXECUTE` revocado        | ✅                           |
+| Errores de Auth traducidos a mensajes propios (no se muestra texto del servidor) | ✅                           |
+| Contraseñas: 8+ caracteres con letras y números (cliente y servidor)             | ✅                           |
+| Probar las políticas contra una base de datos real                               | ⏳ cuando exista el proyecto |
+| `supabase db advisors` (avisos de seguridad de Supabase)                         | ⏳ cuando exista el proyecto |

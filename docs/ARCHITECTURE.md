@@ -19,11 +19,11 @@ tripsplit/
 └── docs/               # El "cerebro" del proyecto
 ```
 
-## Modelo de datos (propuesta, se concreta en fases 2-4)
+## Modelo de datos (`profiles` creada en la fase 2; el resto, propuesta para las fases 3-4)
 
 | Tabla            | Para qué                              | Campos clave                                                                                                                                   |
 | ---------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `profiles`       | Datos públicos del usuario            | `id` (= `auth.users.id`), `display_name`, `avatar_url`                                                                                         |
+| `profiles`       | Datos públicos del usuario            | `id` (= `auth.users.id`), `display_name`, `avatar_url`, `preferred_language`, `preferred_currency`                                             |
 | `trips`          | Un viaje                              | `id`, `name`, `country_code` (ISO 3166-1), `lat`, `lng`, `start_date`, `end_date`, `currency` (ISO 4217), `created_by`                         |
 | `trip_members`   | Quién participa en cada viaje         | `trip_id`, `user_id`, `role` (`owner`/`member`)                                                                                                |
 | `budget_blocks`  | Bloques de presupuesto                | `id`, `trip_id`, `kind` (flights, lodging, food…, custom), `name`, `icon`, `planned_cents`, `description`                                      |
@@ -51,3 +51,21 @@ Pantalla (src/app) → hook de feature (TanStack Query) → cliente Supabase →
 - **Estado local de UI**: `useState`; Zustand solo si algo se comparte entre pantallas y no viene del servidor.
 - **Validación**: esquemas Zod en `src/features/*/schemas.ts`, usados en formularios y al leer datos.
 - **IA**: la app llama a una Edge Function de Supabase; la clave de la IA solo vive en los secrets de la función.
+- **Preferencias** (idioma, moneda): store de Zustand guardado en el móvil (`src/features/settings/`). Con sesión,
+  se guardan también en `profiles` y el perfil manda al iniciar sesión (`PreferencesSync`).
+
+## Autenticación (fase 2)
+
+```
+_layout.tsx
+ └─ QueryClientProvider → AuthProvider (sesión de Supabase en React)
+     └─ RootNavigator
+         ├─ Stack.Protected guard = (modo demo || sesión)  → index, settings
+         └─ Stack.Protected guard = !(…)                    → sign-in
+```
+
+- `src/lib/env.ts` valida las variables públicas con Zod. Sin claves → `supabase = null` → **modo demo**.
+- `src/lib/supabase.ts` crea el único cliente: sesión en AsyncStorage, refresco del token solo con la app en primer plano.
+- `src/features/auth/` — `schemas.ts` (Zod), `api.ts` (signIn/signUp/signOut con errores traducidos), `auth-provider.tsx`.
+- Al registrarse, el trigger `on_auth_user_created` crea la fila en `profiles` con el nombre elegido.
+- Los tipos de la base de datos están en `src/lib/database.types.ts` (a mano por ahora; se regenerarán con la CLI).

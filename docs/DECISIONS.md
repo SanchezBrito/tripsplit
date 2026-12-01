@@ -94,3 +94,29 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
 - **Alternativas:** APIs comerciales con clave (Open Exchange Rates, Fixer).
 - **Por qué:** gratis, sin clave (nada que proteger) y con datos oficiales. Limitación: solo ~30 monedas,
   por eso la lista de monedas preferidas (`src/lib/currencies.ts`) se limita a las que publica el BCE.
+
+## 016 — Modo demo cuando no hay claves de Supabase
+
+- **Elegido:** si `.env` no tiene URL y clave válidas (validadas con Zod), la app arranca con datos de ejemplo y sin login.
+- **Alternativas:** fallar al arrancar, o pedir siempre las claves.
+- **Por qué:** se puede probar y enseñar la interfaz sin backend (útil para el portfolio y para desarrollar el diseño),
+  y nunca hay un "pantallazo" por configuración incompleta.
+
+## 017 — Login con email y contraseña
+
+- **Elegido:** `signInWithPassword` / `signUp`, con confirmación por email (opción por defecto de Supabase).
+- **Alternativas:** magic link (requiere abrir un enlace que vuelva a la app: complicado en Expo Go),
+  Google/Apple (requieren development build o configuración extra).
+- **Por qué:** funciona igual en Expo Go y en web. Contraseña: mínimo 8 caracteres con letras y números, validada
+  en el cliente (Zod) y en el servidor (`supabase/config.jsonc`).
+
+## 018 — Web como SPA (`web.output: "single"`)
+
+- **Por qué:** la plantilla venía con renderizado en servidor. La sesión se guarda en el almacenamiento del navegador,
+  que no existe en el servidor; como SPA todo se ejecuta en el navegador y es más simple de desplegar.
+
+## 019 — Permisos por columna en `profiles`
+
+- **Elegido:** `grant update (display_name, avatar_url, preferred_language, preferred_currency)` en vez de `grant update`.
+- **Por qué:** aunque la política RLS ya limita la fila, así ni siquiera tu propio usuario puede cambiar `id` o `created_at`.
+  Defensa en profundidad: RLS decide **qué filas**, los grants deciden **qué columnas**.
