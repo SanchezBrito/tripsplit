@@ -64,7 +64,9 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
     "test": "jest",
-    "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test",
+    "db:types": "supabase gen types --remote --lang typescript --schema public > src/lib/database.types.ts && prettier --write src/lib/database.types.ts",
+    "db:test": "supabase db query --remote --yes -f supabase/tests/trips_rls.test.sql"
   },
   "private": true,
   "jest": {
