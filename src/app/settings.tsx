@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { X } from 'lucide-react-native';
+import { LogOut, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -9,11 +9,15 @@ import { Flag } from '@/components/flag';
 import { IconButton } from '@/components/icon-button';
 import { ListGroup } from '@/components/list-group';
 import { OptionList } from '@/components/option-list';
+import { PressableScale } from '@/components/pressable-scale';
 import { Text } from '@/components/text';
+import { signOut } from '@/features/auth/api';
+import { useAuth } from '@/features/auth/auth-provider';
+import { useUpdatePreferences } from '@/features/profile/use-profile';
 import { usePreferences } from '@/features/settings/preferences-store';
 import { isSupportedLanguage, LANGUAGE_FLAGS, SUPPORTED_LANGUAGES } from '@/i18n';
 import { currencyFlagCode, currencyName, SUPPORTED_CURRENCIES } from '@/lib/currencies';
-import { colors, screenPadding, spacing } from '@/theme';
+import { colors, screenPadding, sizes, spacing } from '@/theme';
 
 type Section = 'language' | 'currency' | null;
 
@@ -22,6 +26,8 @@ export default function SettingsScreen() {
   const currency = usePreferences((state) => state.currency);
   const setCurrency = usePreferences((state) => state.setCurrency);
   const setLanguage = usePreferences((state) => state.setLanguage);
+  const { session, isDemoMode } = useAuth();
+  const updatePreferences = useUpdatePreferences();
   // Only one section open at a time keeps the screen calm.
   const [open, setOpen] = useState<Section>(null);
 
@@ -55,6 +61,7 @@ export default function SettingsScreen() {
             selected={language}
             onSelect={(value) => {
               setLanguage(value);
+              updatePreferences.mutate({ preferred_language: value });
               setOpen(null);
             }}
             options={SUPPORTED_LANGUAGES.map((lang) => ({
@@ -77,6 +84,7 @@ export default function SettingsScreen() {
             selected={currency}
             onSelect={(value) => {
               setCurrency(value);
+              updatePreferences.mutate({ preferred_currency: value });
               setOpen(null);
             }}
             options={SUPPORTED_CURRENCIES.map((code) => ({
@@ -88,6 +96,32 @@ export default function SettingsScreen() {
           />
         </Disclosure>
       </ListGroup>
+
+      {isDemoMode ? (
+        <ListGroup title={t('settings.account')} footer={t('settings.demoModeHint')}>
+          <View style={styles.row}>
+            <Text variant="bodyStrong">{t('home.demoMode')}</Text>
+          </View>
+        </ListGroup>
+      ) : (
+        <ListGroup title={t('settings.account')}>
+          <View style={styles.row}>
+            <Text variant="body" numberOfLines={1}>
+              {session?.user.email}
+            </Text>
+          </View>
+          <PressableScale
+            accessibilityRole="button"
+            onPress={() => void signOut()}
+            style={[styles.row, styles.signOut]}
+          >
+            <LogOut size={sizes.icon.md} color={colors.danger} strokeWidth={sizes.iconStroke} />
+            <Text variant="bodyStrong" color={colors.danger}>
+              {t('settings.signOut')}
+            </Text>
+          </PressableScale>
+        </ListGroup>
+      )}
     </ScrollView>
   );
 }
@@ -103,4 +137,12 @@ const styles = StyleSheet.create({
     gap: spacing.xxl,
   },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  row: {
+    minHeight: sizes.row,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    paddingHorizontal: spacing.lg,
+  },
+  signOut: { justifyContent: 'flex-start' },
 });

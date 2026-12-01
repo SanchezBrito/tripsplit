@@ -12,7 +12,12 @@
     "title": "Tes voyages",
     "destinations_one": "{{count}} destination",
     "destinations_other": "{{count}} destinations",
-    "globeSoon": "Le globe 3D tournera ici"
+    "globeSoon": "Le globe 3D tournera ici",
+    "demoMode": "Mode démo",
+    "empty": {
+      "title": "Ton premier voyage commence ici",
+      "body": "Crée un voyage, invite tes proches et partagez le budget sans prise de tête."
+    }
   },
   "trip": {
     "open": "Ouvrir le voyage {{name}}",
@@ -37,10 +42,38 @@
     },
     "currency": "Devise préférée",
     "currencyHint": "Tu verras aussi les dépenses de chaque voyage dans cette devise.",
-    "selected": "Sélectionné"
+    "selected": "Sélectionné",
+    "account": "Compte",
+    "signOut": "Se déconnecter",
+    "demoModeHint": "Tu vois des données d’exemple. Connecte Supabase pour créer ton compte."
   },
-  "dev": {
-    "showcaseTitle": "Système de design",
-    "buttons": "Boutons"
+  "auth": {
+    "tagline": "Les budgets de voyage en groupe, sans prise de tête.",
+    "signInTitle": "Connecte-toi",
+    "signUpTitle": "Crée ton compte",
+    "displayName": "Ton prénom",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "signIn": "Se connecter",
+    "signUp": "Créer le compte",
+    "switchToSignUp": "Pas encore de compte ? Crée-le",
+    "switchToSignIn": "Déjà un compte ? Connecte-toi",
+    "checkEmail": "Nous avons envoyé un e-mail à {{email}}. Ouvre-le pour confirmer ton compte, puis connecte-toi.",
+    "errors": {
+      "invalidEmail": "Saisis un e-mail valide.",
+      "passwordRequired": "Saisis ton mot de passe.",
+      "passwordTooShort": "8 caractères minimum.",
+      "passwordTooLong": "72 caractères maximum.",
+      "passwordNeedsLetter": "Ajoute au moins une lettre.",
+      "passwordNeedsDigit": "Ajoute au moins un chiffre.",
+      "nameRequired": "Saisis ton prénom.",
+      "nameTooLong": "50 caractères maximum.",
+      "invalidCredentials": "L’e-mail ou le mot de passe est incorrect.",
+      "emailTaken": "Un compte existe déjà avec cet e-mail. Essaie de te connecter.",
+      "emailNotConfirmed": "Confirme ton e-mail avant de te connecter : vérifie ta boîte de réception.",
+      "weakPassword": "Ce mot de passe est trop facile. Essaies-en un autre.",
+      "rateLimited": "Trop de tentatives. Attends une minute et réessaie.",
+      "generic": "Ça n’a pas marché. Vérifie ta connexion et réessaie."
+    }
   }
 }

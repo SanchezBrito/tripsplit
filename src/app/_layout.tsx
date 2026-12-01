@@ -2,17 +2,20 @@ import '@/i18n';
 
 import { Manrope_400Regular, Manrope_500Medium, Manrope_700Bold } from '@expo-google-fonts/manrope';
 import { Syne_700Bold, Syne_800ExtraBold, useFonts } from '@expo-google-fonts/syne';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+import { AuthProvider, useAuth } from '@/features/auth/auth-provider';
 // Loads saved preferences (language, currency) as soon as the app starts.
 import '@/features/settings/preferences-store';
+import { PreferencesSync } from '@/features/settings/preferences-sync';
 import { colors } from '@/theme';
 
-// Keep the splash screen visible until the fonts are ready, so text never "jumps".
+// Keep the splash screen visible until fonts and session are ready, so nothing "jumps".
 void SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
@@ -23,22 +26,50 @@ export default function RootLayout() {
     Manrope_500Medium,
     Manrope_700Bold,
   });
-  const ready = fontsLoaded || fontError !== null;
+  // One QueryClient for the whole app: it holds the cache of server data.
+  const [queryClient] = useState(() => new QueryClient());
 
-  useEffect(() => {
-    if (ready) void SplashScreen.hideAsync();
-  }, [ready]);
-
-  if (!ready) return null;
+  if (!fontsLoaded && fontError === null) return null;
 
   return (
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.background }}>
-      <StatusBar style="light" />
-      <Stack
-        screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}
-      >
-        <Stack.Screen name="settings" options={{ presentation: 'modal' }} />
-      </Stack>
+      <QueryClientProvider client={queryClient}>
+        <AuthProvider>
+          <StatusBar style="light" />
+          <PreferencesSync />
+          <RootNavigator />
+        </AuthProvider>
+      </QueryClientProvider>
     </GestureHandlerRootView>
+  );
+}
+
+/**
+ * Route guards: signed-out users only see sign-in; signed-in users never see it.
+ * In demo mode (no Supabase keys) everything is open and shows sample data.
+ */
+function RootNavigator() {
+  const { session, isLoading, isDemoMode } = useAuth();
+
+  useEffect(() => {
+    if (!isLoading) void SplashScreen.hideAsync();
+  }, [isLoading]);
+
+  if (isLoading) return null;
+
+  const canUseApp = isDemoMode || session !== null;
+
+  return (
+    <Stack
+      screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}
+    >
+      <Stack.Protected guard={canUseApp}>
+        <Stack.Screen name="index" />
+        <Stack.Screen name="settings" options={{ presentation: 'modal' }} />
+      </Stack.Protected>
+      <Stack.Protected guard={!canUseApp}>
+        <Stack.Screen name="sign-in" />
+      </Stack.Protected>
+    </Stack>
   );
 }

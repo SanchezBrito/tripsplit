@@ -12,7 +12,12 @@
     "title": "Els teus viatges",
     "destinations_one": "{{count}} destinació",
     "destinations_other": "{{count}} destinacions",
-    "globeSoon": "Aquí girarà el globus 3D"
+    "globeSoon": "Aquí girarà el globus 3D",
+    "demoMode": "Mode demo",
+    "empty": {
+      "title": "El teu primer viatge comença aquí",
+      "body": "Crea un viatge, convida la teva gent i repartiu el pressupost sense embolics."
+    }
   },
   "trip": {
     "open": "Obrir el viatge {{name}}",
@@ -37,10 +42,38 @@
     },
     "currency": "Moneda preferida",
     "currencyHint": "També veuràs les despeses de cada viatge en aquesta moneda.",
-    "selected": "Seleccionat"
+    "selected": "Seleccionat",
+    "account": "Compte",
+    "signOut": "Tancar la sessió",
+    "demoModeHint": "Estàs veient dades d'exemple. Connecta Supabase per crear el teu compte."
   },
-  "dev": {
-    "showcaseTitle": "Sistema de disseny",
-    "buttons": "Botons"
+  "auth": {
+    "tagline": "Pressupostos de viatge en grup, sense embolics.",
+    "signInTitle": "Entra al teu compte",
+    "signUpTitle": "Crea el teu compte",
+    "displayName": "El teu nom",
+    "email": "Correu electrònic",
+    "password": "Contrasenya",
+    "signIn": "Entrar",
+    "signUp": "Crear compte",
+    "switchToSignUp": "No tens compte? Crea-te’n un",
+    "switchToSignIn": "Ja tens compte? Entra",
+    "checkEmail": "T'hem enviat un correu a {{email}}. Obre'l per confirmar el compte i després entra.",
+    "errors": {
+      "invalidEmail": "Escriu un correu vàlid.",
+      "passwordRequired": "Escriu la contrasenya.",
+      "passwordTooShort": "Mínim 8 caràcters.",
+      "passwordTooLong": "Màxim 72 caràcters.",
+      "passwordNeedsLetter": "Afegeix almenys una lletra.",
+      "passwordNeedsDigit": "Afegeix almenys un número.",
+      "nameRequired": "Escriu el teu nom.",
+      "nameTooLong": "Màxim 50 caràcters.",
+      "invalidCredentials": "El correu o la contrasenya no són correctes.",
+      "emailTaken": "Ja existeix un compte amb aquest correu. Prova d’entrar.",
+      "emailNotConfirmed": "Confirma el correu abans d’entrar: revisa la safata d’entrada.",
+      "weakPassword": "Aquesta contrasenya és massa fàcil. Prova’n una altra.",
+      "rateLimited": "Massa intents. Espera un minut i torna-ho a provar.",
+      "generic": "No s'ha pogut completar. Revisa la connexió i torna-ho a provar."
+    }
   }
 }

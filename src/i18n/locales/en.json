@@ -12,7 +12,12 @@
     "title": "Your trips",
     "destinations_one": "{{count}} destination",
     "destinations_other": "{{count}} destinations",
-    "globeSoon": "The 3D globe will spin here"
+    "globeSoon": "The 3D globe will spin here",
+    "demoMode": "Demo mode",
+    "empty": {
+      "title": "Your first trip starts here",
+      "body": "Create a trip, invite your people and split the budget without the hassle."
+    }
   },
   "trip": {
     "open": "Open trip {{name}}",
@@ -37,10 +42,38 @@
     },
     "currency": "Preferred currency",
     "currencyHint": "You will also see each trip's spending in this currency.",
-    "selected": "Selected"
+    "selected": "Selected",
+    "account": "Account",
+    "signOut": "Sign out",
+    "demoModeHint": "You are looking at sample data. Connect Supabase to create your account."
   },
-  "dev": {
-    "showcaseTitle": "Design system",
-    "buttons": "Buttons"
+  "auth": {
+    "tagline": "Group travel budgets, without the hassle.",
+    "signInTitle": "Sign in to your account",
+    "signUpTitle": "Create your account",
+    "displayName": "Your name",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "switchToSignUp": "No account yet? Create one",
+    "switchToSignIn": "Already have an account? Sign in",
+    "checkEmail": "We sent an email to {{email}}. Open it to confirm your account, then sign in.",
+    "errors": {
+      "invalidEmail": "Enter a valid email.",
+      "passwordRequired": "Enter your password.",
+      "passwordTooShort": "At least 8 characters.",
+      "passwordTooLong": "At most 72 characters.",
+      "passwordNeedsLetter": "Add at least one letter.",
+      "passwordNeedsDigit": "Add at least one number.",
+      "nameRequired": "Enter your name.",
+      "nameTooLong": "At most 50 characters.",
+      "invalidCredentials": "The email or password is not correct.",
+      "emailTaken": "An account with this email already exists. Try signing in.",
+      "emailNotConfirmed": "Confirm your email before signing in: check your inbox.",
+      "weakPassword": "That password is too easy to guess. Try another one.",
+      "rateLimited": "Too many attempts. Wait a minute and try again.",
+      "generic": "That did not work. Check your connection and try again."
+    }
   }
 }

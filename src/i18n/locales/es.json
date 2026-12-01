@@ -12,7 +12,12 @@
     "title": "Tus viajes",
     "destinations_one": "{{count}} destino",
     "destinations_other": "{{count}} destinos",
-    "globeSoon": "Aquí girará el globo 3D"
+    "globeSoon": "Aquí girará el globo 3D",
+    "demoMode": "Modo demo",
+    "empty": {
+      "title": "Tu primer viaje empieza aquí",
+      "body": "Crea un viaje, invita a tu gente y repartid el presupuesto sin líos."
+    }
   },
   "trip": {
     "open": "Abrir el viaje {{name}}",
@@ -37,10 +42,38 @@
     },
     "currency": "Moneda preferida",
     "currencyHint": "Verás los gastos de cada viaje también en esta moneda.",
-    "selected": "Seleccionado"
+    "selected": "Seleccionado",
+    "account": "Cuenta",
+    "signOut": "Cerrar sesión",
+    "demoModeHint": "Estás viendo datos de ejemplo. Conecta Supabase para crear tu cuenta."
   },
-  "dev": {
-    "showcaseTitle": "Sistema de diseño",
-    "buttons": "Botones"
+  "auth": {
+    "tagline": "Presupuestos de viaje en grupo, sin líos.",
+    "signInTitle": "Entra en tu cuenta",
+    "signUpTitle": "Crea tu cuenta",
+    "displayName": "Tu nombre",
+    "email": "Email",
+    "password": "Contraseña",
+    "signIn": "Entrar",
+    "signUp": "Crear cuenta",
+    "switchToSignUp": "¿No tienes cuenta? Créala",
+    "switchToSignIn": "¿Ya tienes cuenta? Entra",
+    "checkEmail": "Te hemos enviado un email a {{email}}. Ábrelo para confirmar tu cuenta y luego entra.",
+    "errors": {
+      "invalidEmail": "Escribe un email válido.",
+      "passwordRequired": "Escribe tu contraseña.",
+      "passwordTooShort": "Mínimo 8 caracteres.",
+      "passwordTooLong": "Máximo 72 caracteres.",
+      "passwordNeedsLetter": "Añade al menos una letra.",
+      "passwordNeedsDigit": "Añade al menos un número.",
+      "nameRequired": "Escribe tu nombre.",
+      "nameTooLong": "Máximo 50 caracteres.",
+      "invalidCredentials": "El email o la contraseña no son correctos.",
+      "emailTaken": "Ya existe una cuenta con este email. Prueba a entrar.",
+      "emailNotConfirmed": "Confirma tu email antes de entrar: revisa tu bandeja de entrada.",
+      "weakPassword": "Esa contraseña es demasiado fácil. Prueba otra.",
+      "rateLimited": "Demasiados intentos. Espera un minuto y vuelve a probar.",
+      "generic": "No se ha podido completar. Revisa tu conexión y vuelve a probar."
+    }
   }
 }

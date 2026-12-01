@@ -5,6 +5,7 @@ export const sizes = {
   row: 56,
   flag: 24,
   flagLarge: 34,
+  inputHeight: 52,
   icon: { sm: 16, md: 21, lg: 24 },
   iconStroke: 1.5,
   avatar: { sm: 26, md: 44 },
