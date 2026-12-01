@@ -72,6 +72,14 @@ Las fuentes son archivos estáticos por peso: el peso se elige con `fontFamily`,
 - `pressScale 0.96` y `stagger 60 ms` entre elementos de una lista.
 - Reanimated respeta "Reducir movimiento" del sistema por defecto.
 
+## Modo claro y acento (fase 7)
+
+- **Vuelo de día:** fondo `#F4F7FB`, texto `#0C1A2B`, secundario `#4E6278`, cristal negro al 5 %, aurora `#13866A`,
+  peligro `#C8412F`. Las portadas de viaje siguen siendo nocturnas.
+- **Acentos:** Luz de ciudad `#FFB547`, Aurora `#7BE0C3`, Coral `#FF8A7A`, Cielo `#9DB8FF`, Rosa `#F4A6C6`.
+  `accent` para rellenos; `accentText` (tono oscuro en modo claro) para textos e iconos.
+- Los brillos (`shadows.glow`) y los anillos del globo usan el acento elegido.
+
 ## Componentes (`src/components/`)
 
 | Componente              | Para qué                                                                                               |

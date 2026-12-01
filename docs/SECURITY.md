@@ -166,3 +166,30 @@ con gastos fallaría por la regla de las partes (no existe esa función todavía
 | La página navega a otro sitio           | `onShouldStartLoadWithRequest` solo permite `about:` / `data:`                    |
 | (web) El iframe accede a la sesión      | `sandbox="allow-scripts"` sin `allow-same-origin`: origen aislado                 |
 | (web) Mensajes falsos de otras ventanas | Solo se aceptan mensajes cuyo `source` es nuestro iframe                          |
+
+## Revisión — Fases 5, 6 y 7 (2026-12-02)
+
+| Comprobación                                                                                                                           | Resultado |
+| -------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| Globo: los mensajes "toqué el punto X" solo se aceptan si X es uno de los ids que enviamos                                             | ✅        |
+| `scan-receipt`: solo usuarios con sesión (`@supabase/server`, `auth: 'user'`); sin sesión → 401 (probado)                              | ✅        |
+| `scan-receipt`: el cliente de Supabase actúa como el usuario → la RLS decide si es del viaje                                           | ✅        |
+| Límite de 30 escaneos por persona y día (`receipt_scans`: sin `update`/`delete`, no se puede borrar)                                   | ✅        |
+| Clave de la IA solo en los secrets de la función; `supabase/functions/.env` ignorado por git y por Claude                              | ✅        |
+| La foto no se guarda; entrada (uuid, base64, tamaño) y salida de la IA validadas con Zod (servidor y app)                              | ✅        |
+| Errores de la IA devueltos como códigos propios, sin texto interno ni datos del usuario en los logs                                    | ✅        |
+| Preferencia de tema leída de almacenamiento local y validada (valores desconocidos → por defecto)                                      | ✅        |
+| `supabase db advisors`: sin avisos nuevos                                                                                              | ✅        |
+| `npm audit --omit=dev`: 3 avisos moderados, todos de `minimatch` dentro de `@expo/fingerprint` (herramienta de build, no va en la app) | Aceptado  |
+
+**Riesgo aceptado — inyección de instrucciones en la foto:** un ticket podría llevar texto escrito para engañar a
+la IA. Aquí el daño posible es pequeño: la IA no tiene herramientas ni acceso a datos, su respuesta tiene que
+encajar en un esquema fijo, y la persona revisa y asigna cada línea antes de guardar.
+
+### `receipt_scans` (migración `20261201225201_create_receipt_scans.sql`)
+
+| Acción          | Quién              | Regla                                                             |
+| --------------- | ------------------ | ----------------------------------------------------------------- |
+| Leer            | Cada usuario       | Solo sus filas (para contar cuántos tickets lleva hoy)            |
+| Crear           | Miembros del viaje | `user_id = auth.uid()` (automático) y ser miembro del viaje       |
+| Editar / borrar | Nadie              | Sin permisos: nadie puede borrar escaneos para saltarse el límite |

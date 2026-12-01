@@ -205,3 +205,39 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
 - **Elegido:** `<ConvertedAmount>` muestra "≈ 13,33 $" con el cambio de hoy junto al presupuesto y al gastado.
   No se guarda nada: es orientativo.
 - **Por qué:** cada persona del grupo puede tener otra moneda preferida; los datos guardados son de todos.
+
+## 030 — Escáner de tickets: la foto no se guarda
+
+- **Elegido:** la app redimensiona la foto (1600 px, JPEG 70 %) y la envía en base64 a la Edge Function
+  `scan-receipt`, que la pasa a Claude y la olvida. Solo queda una fila en `receipt_scans` para el límite diario.
+- **Alternativa:** subirla a Supabase Storage y adjuntarla al gasto. Útil, pero guarda datos personales (tarjeta,
+  dirección del local) y añade políticas de Storage. Se puede añadir más adelante.
+- **Modelo:** `claude-opus-5-5` con esfuerzo `low` (leer un ticket es una tarea sencilla) y **structured outputs**
+  (`output_config.format` con un JSON Schema): la respuesta siempre tiene la forma esperada. Además se valida con Zod.
+  Los importes llegan como texto (`"12.50"`) y la app los convierte a enteros con `parseAmountInput`.
+- **Fallbacks:** se activa `fallbacks: "default"` (beta `server-side-fallback-2026-07-01`): si un filtro de
+  seguridad rechaza la petición por error, la API la reintenta con un modelo adecuado en la misma llamada.
+
+## 031 — Asignar líneas tocando avatares
+
+- **Elegido:** cada línea empieza compartida por todos; tocar un avatar lo quita o lo pone. Cada línea se reparte a
+  partes iguales entre sus personas y se suma por persona (`totalsByPerson`). Se guarda como un gasto "por importes".
+- **Por qué:** es el caso real de una cena (la mayoría de cosas se comparten, alguna no) y reutiliza todo el sistema
+  de gastos de la fase 4, incluida la conversión de moneda.
+
+## 032 — Tema elegido al arrancar (modo claro y color de acento)
+
+- **Elegido:** la preferencia se guarda en un almacenamiento **síncrono** (`expo-sqlite/kv-store` en el móvil,
+  `localStorage` en web). `src/theme/colors.ts` la lee al cargar y construye la paleta; al cambiarla, la app se
+  reinicia con `reloadAppAsync()`.
+- **Alternativa:** un contexto de React con colores dinámicos en cada componente. Más fluido al cambiar, pero obliga a
+  reescribir todos los `StyleSheet.create` (que se evalúan una sola vez). Cambiar de tema es raro: un reinicio es
+  aceptable y el código sigue siendo simple.
+- **`accentText`:** el ámbar sobre fondo claro no se lee bien como texto, así que cada acento tiene un tono oscuro
+  para textos e iconos. Las portadas siguen siendo nocturnas en los dos modos (son "fotos").
+
+## 033 — Globo: pausa, rutas y reducir movimiento
+
+- El globo deja de dibujar cuando otra pantalla lo tapa (`useFocusEffect` → `pauseAnimation`): ahorra batería.
+- Con "reducir movimiento" del sistema activado no gira solo, no vuela con animación y las rutas no se mueven.
+- Tocar un destino abre el viaje; la página solo puede proponer ids que la app le envió.

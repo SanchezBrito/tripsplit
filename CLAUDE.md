@@ -40,7 +40,7 @@ Zod · i18next · Reanimated · Gesture Handler · Jest.
 ## i18n
 
 - Ningún texto visible escrito a mano: todo con `t('clave')`.
-- Añadir cada clave en `es.json`, `en.json` y `ca.json` (un test comprueba que coinciden).
+- Añadir cada clave en `es.json`, `en.json`, `ca.json` y `fr.json` (un test comprueba que coinciden).
 
 ## Diseño
 

@@ -108,3 +108,21 @@ src/features/rates/                Tipos de cambio del BCE (Frankfurter) + <Conv
 3. El reparto se calcula en la moneda del ticket y se lleva a euros con `splitProportionally`, que mantiene las
    proporciones y suma exactamente el total convertido.
 4. Se guardan el importe original, el convertido y el cambio usado: el saldo no cambia aunque el euro suba mañana.
+
+## Ticket con IA (fase 6)
+
+```
+App                                   Edge Function scan-receipt                Claude
+pickReceiptPhoto() ── base64 ──▶ withSupabase({auth:'user'})
+                                  · trip visible por RLS? (si no, 404)
+                                  · < 30 escaneos en 24 h? (si no, 429)
+                                  · insert receipt_scans
+                                  · messages.create(imagen + JSON Schema) ──▶ claude-opus-5-5
+                                  ◀────────────── JSON validado con Zod ◀────
+toReceiptLines → asignar avatares → totalsByPerson → buildShares → save_expense
+```
+
+## Tema (fase 7)
+
+`src/theme/theme-preference(.web).ts` lee la preferencia de forma síncrona; `colors.ts` elige la paleta
+(`dark` / `light`) y el acento al arrancar. Ajustes → Apariencia guarda y llama a `reloadAppAsync()`.

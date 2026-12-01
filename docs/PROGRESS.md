@@ -60,8 +60,24 @@
 - [x] Tocar un destino del globo abre el viaje; rutas animadas que unen los viajes por fecha
 - [x] El globo se pausa cuando otra pantalla lo tapa y respeta "reducir movimiento" del sistema
 
-## Fase 7 — Pulido
+## Fase 6 — Ticket con IA ✅ (falta poner la clave de la IA y probarlo)
 
-- [ ] Color de acento personal y modo claro
+- [x] Edge Function `scan-receipt`: sesión obligatoria, pertenencia al viaje por RLS, 30 tickets/día por persona
+- [x] Claude con structured outputs + validación con Zod; la foto no se guarda nunca
+- [x] Pantalla: hacer foto o elegirla, la IA lee las líneas, tocas los avatares de quién tomó qué, se guarda como gasto
+- [ ] **Siguiente (Alex):** crear la clave de la IA y subirla a los secrets (ver el informe final / README)
+
+## Fase 7 — Pulido ✅
+
+- [x] Color de acento personal (5 colores) y modo claro "Vuelo de día" / oscuro / como el móvil
+- [x] README de portfolio
+- [x] Revisión de seguridad final (ver `docs/SECURITY.md`)
+
+## Ideas para después
+
+- [ ] Foto propia de portada (Supabase Storage + `expo-image-picker`)
+- [ ] Regenerar el código de invitación y quitar miembros desde la app
+- [ ] Borrar la cuenta (traspasando los viajes que organizas)
+- [ ] Build propia con EAS para enlaces de invitación `tripsplit://join?code=`
 
 Detalle de todas las fases: `docs/PRODUCT.md`.

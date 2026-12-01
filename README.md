@@ -1,56 +1,65 @@
-# Welcome to your Expo app 👋
+# TripSplit
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Group travel budgets and expense splitting, on a 3D globe. iOS, Android and web from one Expo codebase.
 
-## Get started
+- **Trips on a real Earth.** Every destination glows on a NASA Blue Marble globe; routes join your trips in date order and the globe flies to the trip you open.
+- **Budget in blocks.** Split the plan into lodging, transport, food… and see how much of each block is spent.
+- **Expenses in any currency.** Pay in yen on a trip in euros: the expense is converted at that day's ECB rate and the rate is stored, so balances never drift.
+- **Fair splits.** Equal, by percentage or by amount, without ever losing a cent. "Who owes whom" uses the **minimum number of transfers**.
+- **Scan a receipt.** Take a photo, AI reads each line, tap the avatars of who had what, done.
+- **Live and shared.** Invite friends with a code; every change appears on everyone's phone in real time.
+- **Yours.** Four languages (es, en, ca, fr), light or dark theme, five accent colors, amounts also shown in your own currency.
 
-1. Install dependencies
+## Stack
 
-   ```bash
-   npm install
-   ```
+| Area  | Choice                                                                                   |
+| ----- | ---------------------------------------------------------------------------------------- |
+| App   | Expo SDK 58 (runs in Expo Go), React Native 0.88, strict TypeScript, Expo Router         |
+| Data  | Supabase: Auth, Postgres with row-level security, Realtime, Edge Functions               |
+| State | TanStack Query for server data, Zustand for local preferences, Zod at every boundary     |
+| UI    | Own design system ("Vuelo nocturno"), Reanimated, Gesture Handler, Haptics, Lucide icons |
+| Globe | globe.gl (three.js) in a WebView on native and a sandboxed iframe on web                 |
+| AI    | Claude via a Supabase Edge Function (the key never reaches the app)                      |
+| i18n  | i18next with typed keys; a test keeps the four locales in sync                           |
+| Tests | Jest for the money and split logic; SQL test suites for the RLS policies                 |
 
-2. Start the app
+## Things worth a look
 
-   ```bash
-   npx expo start
-   ```
+- **Money is never a float.** Amounts are integers in each currency's minor units (`src/lib/money.ts`). Splits use the largest-remainder method, so 10 € between 3 is 3,34 + 3,33 + 3,33.
+- **Minimum transfers** (`src/features/expenses/settle-up.ts`): the usual greedy settle-up is not always optimal. The exact minimum is _people − (max number of zero-sum subgroups)_, found with bitmask dynamic programming; a test shows a case where greedy needs 4 transfers and this finds 3.
+- **The database enforces the rules, not just the app.** Every table has RLS; column-level grants stop the client from writing owners, invite codes or timestamps; a deferred constraint trigger guarantees the shares of an expense always add up to its total (`supabase/migrations/`).
+- **RLS is tested.** `supabase/tests/*.sql` impersonate several users inside a rolled-back transaction and assert what each one can see and change (`npm run db:test`).
+- **AI with guard rails** (`supabase/functions/scan-receipt`): signed-in users only, trip membership checked through RLS, 30 scans per user per day, photos never stored, structured outputs plus Zod validation of the reply.
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run it
 
 ```bash
-npm run reset-project
+npm install
+cp .env.example .env    # optional: without keys the app runs in demo mode with sample data
+npx expo start          # scan the QR with Expo Go, or press w for the web
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+With your own Supabase project:
 
-### Other setup steps
+```bash
+npx supabase login
+npx supabase link --project-ref <your-ref>
+npx supabase db push --remote
+cp supabase/functions/.env.example supabase/functions/.env   # add ANTHROPIC_API_KEY
+npx supabase secrets set --env-file supabase/functions/.env
+npx supabase functions deploy scan-receipt --use-api
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+`.env` only holds the project URL and the **publishable** key. Secret keys never go in the app.
 
-## Learn more
+## Scripts
 
-To learn more about developing your project with Expo, look at the following resources:
+| Command            | What it does                                        |
+| ------------------ | --------------------------------------------------- |
+| `npm run check`    | Typecheck, lint, format check and unit tests        |
+| `npm run db:test`  | RLS and integrity tests against the linked database |
+| `npm run db:types` | Regenerate TypeScript types from the live schema    |
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Docs
 
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Product, architecture, design system, decisions (with the reasons and the alternatives) and the security review of every phase live in [`docs/`](docs/).
