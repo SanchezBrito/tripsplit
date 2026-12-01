@@ -45,7 +45,9 @@
     "leave": "Salir del viaje",
     "leaveTitle": "¿Salir de «{{name}}»?",
     "leaveBody": "Dejarás de ver el viaje y su presupuesto. Puedes volver con el código.",
-    "leaveConfirm": "Salir"
+    "leaveConfirm": "Salir",
+    "spentOnly": "{{spent}} gastado",
+    "spentShort": "{{spent}} gastado"
   },
   "actions": {
     "createTrip": "Crear viaje",
@@ -178,6 +180,74 @@
     "errors": {
       "invalidFormat": "El código tiene 10 letras y números.",
       "notFound": "No hay ningún viaje con ese código."
+    }
+  },
+  "rates": {
+    "approx": "≈ {{amount}}"
+  },
+  "expenses": {
+    "add": "Añadir gasto",
+    "newTitle": "Nuevo gasto",
+    "editTitle": "Editar gasto",
+    "amount": "Importe",
+    "currency": "Moneda del ticket",
+    "converted": "= {{amount}} (1 {{from}} = {{rate}} {{to}})",
+    "loadingRate": "Buscando el cambio del día…",
+    "description": "Concepto",
+    "descriptionPlaceholder": "Cena, taxi, entradas…",
+    "paidBy": "Pagó",
+    "split": "Cómo se reparte",
+    "splitMode": "Modo de reparto",
+    "modes": {
+      "equal": "Iguales",
+      "percent": "Porcentaje",
+      "amount": "Importes"
+    },
+    "equalHint_zero": "Elige quién participa.",
+    "equalHint_one": "Lo paga una sola persona.",
+    "equalHint_other": "A partes iguales entre {{count}} personas.",
+    "splitComplete": "Cuadra con el total.",
+    "percentLeft": "Falta asignar un {{value}} %.",
+    "percentOver": "Te pasas un {{value}} %.",
+    "amountFirst": "Escribe primero el importe.",
+    "amountLeft": "Faltan {{value}} por asignar.",
+    "amountOver": "Te pasas {{value}}.",
+    "block": "Bloque del presupuesto",
+    "noBlock": "Sin bloque",
+    "date": "Fecha",
+    "save": "Guardar gasto",
+    "delete": "Borrar gasto",
+    "deleteTitle": "¿Borrar «{{name}}»?",
+    "deleteBody": "Se quitará de los saldos de todo el grupo.",
+    "deleteConfirm": "Borrar",
+    "title_one": "{{count}} gasto",
+    "title_other": "{{count}} gastos",
+    "paidByLine": "Pagó {{name}} · {{day}}",
+    "formerMember": "Ex miembro",
+    "errors": {
+      "descriptionRequired": "Escribe qué habéis pagado.",
+      "amountInvalid": "Escribe un importe válido, por ejemplo 12,50.",
+      "rateUnavailable": "No hay tipo de cambio disponible ahora. Revisa tu conexión."
+    }
+  },
+  "balances": {
+    "title": "Saldos",
+    "hint": "Lo que cada uno ha pagado menos lo que le toca.",
+    "even": "En paz",
+    "getsBack": "le deben",
+    "owes": "debe",
+    "settleTitle": "Para quedar en paz",
+    "allSettled": "Todo cuadra: nadie debe nada.",
+    "transfer": "{{from}} paga a {{to}}",
+    "transferLabel": "{{from}} paga {{amount}} a {{to}}"
+  },
+  "split": {
+    "errors": {
+      "noParticipants": "Elige al menos una persona.",
+      "invalidAmount": "Revisa los números: por ejemplo 12,50.",
+      "percentagesMustSum100": "Los porcentajes tienen que sumar 100 %.",
+      "amountsMustSumTotal": "Los importes tienen que sumar el total del gasto.",
+      "duplicateParticipant": "Hay una persona repetida."
     }
   }
 }

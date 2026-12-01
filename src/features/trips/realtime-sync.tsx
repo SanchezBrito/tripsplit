@@ -6,7 +6,7 @@ import { supabase } from '@/lib/supabase';
 
 import { tripKeys } from './use-trips';
 
-const TABLES = ['trips', 'trip_members', 'budget_blocks'] as const;
+const TABLES = ['trips', 'trip_members', 'budget_blocks', 'expenses', 'expense_shares'] as const;
 /** Several rows often change together (e.g. deleting a trip): refresh once. */
 const DEBOUNCE_MS = 250;
 

@@ -17,6 +17,8 @@ import { Skeleton, SkeletonBox } from '@/components/skeleton';
 import { Text } from '@/components/text';
 import { TripCover } from '@/components/trip-cover';
 import { useAuth } from '@/features/auth/auth-provider';
+import { ExpensesSection } from '@/features/expenses/trip-expenses';
+import { ConvertedAmount } from '@/features/rates/converted-amount';
 import { TripError } from '@/features/trips/api';
 import { CATEGORY_ICONS } from '@/features/trips/category-icons';
 import type { BudgetBlock, TripSummary } from '@/features/trips/types';
@@ -98,6 +100,7 @@ export default function TripScreen() {
           </Animated.View>
 
           <BudgetSummary trip={trip} />
+          <ExpensesSection trip={trip} />
           <BlocksSection trip={trip} />
           <PeopleSection trip={trip} />
         </View>
@@ -132,6 +135,7 @@ function BudgetSummary({ trip }: { trip: TripSummary }) {
       <Text variant="display" color={hasBudget ? colors.textPrimary : colors.textSecondary}>
         {hasBudget ? money(trip.budgetMinor) : t('trip.noBudgetYet')}
       </Text>
+      {hasBudget ? <ConvertedAmount minor={trip.budgetMinor} currency={trip.currency} /> : null}
       {hasBudget ? (
         <>
           <ProgressBar progress={trip.spentMinor / trip.budgetMinor} />
@@ -139,6 +143,8 @@ function BudgetSummary({ trip }: { trip: TripSummary }) {
             {t('trip.spentOf', { spent: money(trip.spentMinor), budget: money(trip.budgetMinor) })}
           </Text>
         </>
+      ) : trip.spentMinor > 0 ? (
+        <Text variant="caption">{t('trip.spentOnly', { spent: money(trip.spentMinor) })}</Text>
       ) : null}
     </View>
   );
@@ -205,8 +211,25 @@ function BlockRow({
         <Text variant="caption">
           {t(`blocks.categories.${block.category}`)} · {t('trip.shareOfBudget', { percent })}
         </Text>
+        {block.amountMinor > 0 ? (
+          <View style={styles.blockProgress}>
+            <ProgressBar progress={block.spentMinor / block.amountMinor} />
+          </View>
+        ) : null}
       </View>
-      <Text variant="bodyStrong">{amount}</Text>
+      <View style={styles.amounts}>
+        <Text variant="bodyStrong">{amount}</Text>
+        {block.spentMinor > 0 ? (
+          <Text
+            variant="caption"
+            color={block.spentMinor > block.amountMinor ? colors.danger : colors.textSecondary}
+          >
+            {t('trip.spentShort', {
+              spent: formatMoney(block.spentMinor, trip.currency, i18n.language, { compact: true }),
+            })}
+          </Text>
+        ) : null}
+      </View>
     </PressableScale>
   );
 }
@@ -319,6 +342,8 @@ const styles = StyleSheet.create({
     borderColor: colors.glassBorder,
   },
   flex: { flex: 1 },
+  amounts: { alignItems: 'flex-end' },
+  blockProgress: { marginTop: spacing.xs },
   row: {
     flexDirection: 'row',
     alignItems: 'center',

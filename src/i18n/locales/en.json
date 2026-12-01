@@ -45,7 +45,9 @@
     "leave": "Leave trip",
     "leaveTitle": "Leave \"{{name}}\"?",
     "leaveBody": "You'll stop seeing the trip and its budget. You can come back with the code.",
-    "leaveConfirm": "Leave"
+    "leaveConfirm": "Leave",
+    "spentOnly": "{{spent}} spent",
+    "spentShort": "{{spent}} spent"
   },
   "actions": {
     "createTrip": "Create trip",
@@ -178,6 +180,74 @@
     "errors": {
       "invalidFormat": "The code has 10 letters and numbers.",
       "notFound": "There is no trip with that code."
+    }
+  },
+  "rates": {
+    "approx": "≈ {{amount}}"
+  },
+  "expenses": {
+    "add": "Add expense",
+    "newTitle": "New expense",
+    "editTitle": "Edit expense",
+    "amount": "Amount",
+    "currency": "Receipt currency",
+    "converted": "= {{amount}} (1 {{from}} = {{rate}} {{to}})",
+    "loadingRate": "Getting today's rate…",
+    "description": "What for",
+    "descriptionPlaceholder": "Dinner, taxi, tickets…",
+    "paidBy": "Paid by",
+    "split": "How it is split",
+    "splitMode": "Split mode",
+    "modes": {
+      "equal": "Equal",
+      "percent": "Percent",
+      "amount": "Amounts"
+    },
+    "equalHint_zero": "Choose who takes part.",
+    "equalHint_one": "One person pays it all.",
+    "equalHint_other": "Split equally between {{count}} people.",
+    "splitComplete": "It matches the total.",
+    "percentLeft": "{{value}}% left to assign.",
+    "percentOver": "You're {{value}}% over.",
+    "amountFirst": "Enter the amount first.",
+    "amountLeft": "{{value}} left to assign.",
+    "amountOver": "You're {{value}} over.",
+    "block": "Budget block",
+    "noBlock": "No block",
+    "date": "Date",
+    "save": "Save expense",
+    "delete": "Delete expense",
+    "deleteTitle": "Delete \"{{name}}\"?",
+    "deleteBody": "It will be removed from everyone's balances.",
+    "deleteConfirm": "Delete",
+    "title_one": "{{count}} expense",
+    "title_other": "{{count}} expenses",
+    "paidByLine": "Paid by {{name}} · {{day}}",
+    "formerMember": "Former member",
+    "errors": {
+      "descriptionRequired": "Say what you paid for.",
+      "amountInvalid": "Enter a valid amount, for example 12.50.",
+      "rateUnavailable": "No exchange rate available right now. Check your connection."
+    }
+  },
+  "balances": {
+    "title": "Balances",
+    "hint": "What each person paid minus their share.",
+    "even": "Settled",
+    "getsBack": "gets back",
+    "owes": "owes",
+    "settleTitle": "To settle up",
+    "allSettled": "All square: nobody owes anything.",
+    "transfer": "{{from}} pays {{to}}",
+    "transferLabel": "{{from}} pays {{amount}} to {{to}}"
+  },
+  "split": {
+    "errors": {
+      "noParticipants": "Choose at least one person.",
+      "invalidAmount": "Check the numbers: for example 12.50.",
+      "percentagesMustSum100": "Percentages must add up to 100%.",
+      "amountsMustSumTotal": "Amounts must add up to the total of the expense.",
+      "duplicateParticipant": "Someone appears twice."
     }
   }
 }

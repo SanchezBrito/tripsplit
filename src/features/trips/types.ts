@@ -28,6 +28,8 @@ export type BudgetBlock = {
   category: BudgetCategory;
   /** Minor units of the trip currency. */
   amountMinor: number;
+  /** Sum of the expenses assigned to this block, in minor units of the trip currency. */
+  spentMinor: number;
   position: number;
 };
 

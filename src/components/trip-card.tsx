@@ -2,6 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { TripSummary } from '@/features/trips/types';
+import { ConvertedAmount } from '@/features/rates/converted-amount';
 import { formatDateRange } from '@/lib/date';
 import { formatMoney } from '@/lib/money';
 import { colors, radius, sizes, spacing } from '@/theme';
@@ -54,9 +55,12 @@ export function TripCard({ trip, onPress }: Props) {
       {trip.budgetMinor > 0 ? (
         <>
           <ProgressBar progress={progress} />
-          <Text variant="caption" color={colors.textPrimary}>
-            {spentOf}
-          </Text>
+          <View style={styles.spentRow}>
+            <Text variant="caption" color={colors.textPrimary}>
+              {spentOf}
+            </Text>
+            <ConvertedAmount minor={trip.spentMinor} currency={trip.currency} compact />
+          </View>
         </>
       ) : (
         <Text variant="caption" color={colors.textPrimary}>
@@ -82,4 +86,5 @@ const styles = StyleSheet.create({
   cover: { opacity: 0.55 },
   top: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   titles: { flex: 1, gap: 2 },
+  spentRow: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm },
 });

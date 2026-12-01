@@ -133,6 +133,7 @@ export const tripRowSchema = z.object({
       position: z.number(),
     }),
   ),
+  expenses: z.array(z.object({ trip_amount_minor: z.number(), block_id: z.string().nullable() })),
 });
 
 export type TripRow = z.infer<typeof tripRowSchema>;
@@ -142,16 +143,28 @@ export const TRIP_SELECT = `
   id, name, destination_name, country_code, lat, lng, start_date, end_date,
   currency, cover, invite_code,
   trip_members ( user_id, role, profiles ( display_name ) ),
-  budget_blocks ( id, name, category, amount_minor, position )
+  budget_blocks ( id, name, category, amount_minor, position ),
+  expenses ( trip_amount_minor, block_id )
 `;
 
 export function toTripSummary(row: TripRow, myUserId: string): TripSummary {
+  const spentByBlock = new Map<string, number>();
+  for (const expense of row.expenses) {
+    if (expense.block_id) {
+      spentByBlock.set(
+        expense.block_id,
+        (spentByBlock.get(expense.block_id) ?? 0) + expense.trip_amount_minor,
+      );
+    }
+  }
+
   const blocks: BudgetBlock[] = row.budget_blocks
     .map((block) => ({
       id: block.id,
       name: block.name,
       category: block.category,
       amountMinor: block.amount_minor,
+      spentMinor: spentByBlock.get(block.id) ?? 0,
       position: block.position,
     }))
     .sort((a, b) => a.position - b.position || a.name.localeCompare(b.name));
@@ -179,8 +192,7 @@ export function toTripSummary(row: TripRow, myUserId: string): TripSummary {
     currency: row.currency,
     cover: row.cover,
     budgetMinor: blocks.reduce((sum, block) => sum + block.amountMinor, 0),
-    // Expenses arrive in phase 4.
-    spentMinor: 0,
+    spentMinor: row.expenses.reduce((sum, expense) => sum + expense.trip_amount_minor, 0),
     members,
     blocks,
     myRole: members.find((member) => member.id === myUserId)?.role ?? 'member',

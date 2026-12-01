@@ -45,7 +45,9 @@
     "leave": "Surt del viatge",
     "leaveTitle": "Vols sortir de «{{name}}»?",
     "leaveBody": "Deixaràs de veure el viatge i el seu pressupost. Pots tornar amb el codi.",
-    "leaveConfirm": "Surt"
+    "leaveConfirm": "Surt",
+    "spentOnly": "{{spent}} gastat",
+    "spentShort": "{{spent}} gastat"
   },
   "actions": {
     "createTrip": "Crear viatge",
@@ -178,6 +180,74 @@
     "errors": {
       "invalidFormat": "El codi té 10 lletres i números.",
       "notFound": "No hi ha cap viatge amb aquest codi."
+    }
+  },
+  "rates": {
+    "approx": "≈ {{amount}}"
+  },
+  "expenses": {
+    "add": "Afegeix una despesa",
+    "newTitle": "Nova despesa",
+    "editTitle": "Edita la despesa",
+    "amount": "Import",
+    "currency": "Moneda del tiquet",
+    "converted": "= {{amount}} (1 {{from}} = {{rate}} {{to}})",
+    "loadingRate": "Buscant el canvi del dia…",
+    "description": "Concepte",
+    "descriptionPlaceholder": "Sopar, taxi, entrades…",
+    "paidBy": "Ha pagat",
+    "split": "Com es reparteix",
+    "splitMode": "Mode de repartiment",
+    "modes": {
+      "equal": "Iguals",
+      "percent": "Percentatge",
+      "amount": "Imports"
+    },
+    "equalHint_zero": "Tria qui hi participa.",
+    "equalHint_one": "Ho paga una sola persona.",
+    "equalHint_other": "A parts iguals entre {{count}} persones.",
+    "splitComplete": "Quadra amb el total.",
+    "percentLeft": "Falta assignar un {{value}} %.",
+    "percentOver": "T'hi passes un {{value}} %.",
+    "amountFirst": "Escriu primer l'import.",
+    "amountLeft": "Falten {{value}} per assignar.",
+    "amountOver": "T'hi passes {{value}}.",
+    "block": "Bloc del pressupost",
+    "noBlock": "Sense bloc",
+    "date": "Data",
+    "save": "Desa la despesa",
+    "delete": "Esborra la despesa",
+    "deleteTitle": "Vols esborrar «{{name}}»?",
+    "deleteBody": "Es traurà dels saldos de tot el grup.",
+    "deleteConfirm": "Esborra",
+    "title_one": "{{count}} despesa",
+    "title_other": "{{count}} despeses",
+    "paidByLine": "Ha pagat {{name}} · {{day}}",
+    "formerMember": "Ex membre",
+    "errors": {
+      "descriptionRequired": "Escriu què heu pagat.",
+      "amountInvalid": "Escriu un import vàlid, per exemple 12,50.",
+      "rateUnavailable": "Ara no hi ha tipus de canvi disponible. Revisa la connexió."
+    }
+  },
+  "balances": {
+    "title": "Saldos",
+    "hint": "El que cadascú ha pagat menys el que li toca.",
+    "even": "En pau",
+    "getsBack": "li deuen",
+    "owes": "deu",
+    "settleTitle": "Per quedar en pau",
+    "allSettled": "Tot quadra: ningú no deu res.",
+    "transfer": "{{from}} paga a {{to}}",
+    "transferLabel": "{{from}} paga {{amount}} a {{to}}"
+  },
+  "split": {
+    "errors": {
+      "noParticipants": "Tria almenys una persona.",
+      "invalidAmount": "Revisa els números: per exemple 12,50.",
+      "percentagesMustSum100": "Els percentatges han de sumar 100 %.",
+      "amountsMustSumTotal": "Els imports han de sumar el total de la despesa.",
+      "duplicateParticipant": "Hi ha una persona repetida."
     }
   }
 }

@@ -73,6 +73,7 @@ function RootNavigator() {
         <Stack.Screen name="trips/[id]" />
         <Stack.Screen name="trips/[id]/edit" options={{ presentation: 'modal' }} />
         <Stack.Screen name="trips/[id]/block" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="trips/[id]/expense" options={{ presentation: 'modal' }} />
       </Stack.Protected>
       <Stack.Protected guard={!canUseApp}>
         <Stack.Screen name="sign-in" />

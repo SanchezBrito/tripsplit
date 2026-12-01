@@ -101,6 +101,10 @@ describe('toTripSummary', () => {
       { id: 'b2', name: 'Comida', category: 'food', amount_minor: 30000, position: 1 },
       { id: 'b1', name: 'Hotel', category: 'lodging', amount_minor: 60000, position: 0 },
     ],
+    expenses: [
+      { trip_amount_minor: 25000, block_id: 'b1' },
+      { trip_amount_minor: 5000, block_id: null },
+    ],
   };
 
   it('adds up the budget and orders blocks and members', () => {
@@ -109,6 +113,9 @@ describe('toTripSummary', () => {
     expect(trip.blocks.map((block) => block.id)).toEqual(['b1', 'b2']);
     expect(trip.members.map((member) => member.name)).toEqual(['Ana', 'Ben']);
     expect(trip.myRole).toBe('member');
+    expect(trip.spentMinor).toBe(30000);
+    expect(trip.blocks[0]?.spentMinor).toBe(25000);
+    expect(trip.blocks[1]?.spentMinor).toBe(0);
     expect(toTripSummary(row, 'u-ana').myRole).toBe('owner');
   });
 });

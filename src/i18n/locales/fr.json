@@ -45,7 +45,9 @@
     "leave": "Quitter le voyage",
     "leaveTitle": "Quitter « {{name}} » ?",
     "leaveBody": "Vous ne verrez plus le voyage ni son budget. Vous pourrez revenir avec le code.",
-    "leaveConfirm": "Quitter"
+    "leaveConfirm": "Quitter",
+    "spentOnly": "{{spent}} dépensés",
+    "spentShort": "{{spent}} dépensés"
   },
   "actions": {
     "createTrip": "Créer un voyage",
@@ -178,6 +180,74 @@
     "errors": {
       "invalidFormat": "Le code contient 10 lettres et chiffres.",
       "notFound": "Aucun voyage n'a ce code."
+    }
+  },
+  "rates": {
+    "approx": "≈ {{amount}}"
+  },
+  "expenses": {
+    "add": "Ajouter une dépense",
+    "newTitle": "Nouvelle dépense",
+    "editTitle": "Modifier la dépense",
+    "amount": "Montant",
+    "currency": "Devise du ticket",
+    "converted": "= {{amount}} (1 {{from}} = {{rate}} {{to}})",
+    "loadingRate": "Recherche du taux du jour…",
+    "description": "Objet",
+    "descriptionPlaceholder": "Dîner, taxi, billets…",
+    "paidBy": "Payé par",
+    "split": "Répartition",
+    "splitMode": "Mode de répartition",
+    "modes": {
+      "equal": "Égale",
+      "percent": "Pourcentage",
+      "amount": "Montants"
+    },
+    "equalHint_zero": "Choisissez qui participe.",
+    "equalHint_one": "Une seule personne paie tout.",
+    "equalHint_other": "À parts égales entre {{count}} personnes.",
+    "splitComplete": "Le total est atteint.",
+    "percentLeft": "Il reste {{value}} % à attribuer.",
+    "percentOver": "Vous dépassez de {{value}} %.",
+    "amountFirst": "Saisissez d'abord le montant.",
+    "amountLeft": "Il reste {{value}} à attribuer.",
+    "amountOver": "Vous dépassez de {{value}}.",
+    "block": "Bloc du budget",
+    "noBlock": "Sans bloc",
+    "date": "Date",
+    "save": "Enregistrer",
+    "delete": "Supprimer la dépense",
+    "deleteTitle": "Supprimer « {{name}} » ?",
+    "deleteBody": "Elle sera retirée des soldes de tout le groupe.",
+    "deleteConfirm": "Supprimer",
+    "title_one": "{{count}} dépense",
+    "title_other": "{{count}} dépenses",
+    "paidByLine": "Payé par {{name}} · {{day}}",
+    "formerMember": "Ancien membre",
+    "errors": {
+      "descriptionRequired": "Indiquez ce que vous avez payé.",
+      "amountInvalid": "Saisissez un montant valide, par exemple 12,50.",
+      "rateUnavailable": "Aucun taux de change disponible. Vérifiez votre connexion."
+    }
+  },
+  "balances": {
+    "title": "Soldes",
+    "hint": "Ce que chacun a payé moins sa part.",
+    "even": "À jour",
+    "getsBack": "à recevoir",
+    "owes": "doit",
+    "settleTitle": "Pour être quittes",
+    "allSettled": "Tout est réglé : personne ne doit rien.",
+    "transfer": "{{from}} paie {{to}}",
+    "transferLabel": "{{from}} paie {{amount}} à {{to}}"
+  },
+  "split": {
+    "errors": {
+      "noParticipants": "Choisissez au moins une personne.",
+      "invalidAmount": "Vérifiez les chiffres : par exemple 12,50.",
+      "percentagesMustSum100": "Les pourcentages doivent totaliser 100 %.",
+      "amountsMustSumTotal": "Les montants doivent totaliser la dépense.",
+      "duplicateParticipant": "Une personne apparaît deux fois."
     }
   }
 }

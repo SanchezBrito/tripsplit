@@ -23,18 +23,24 @@ type Props = {
   onChange: (range: DayRange) => void;
   locale: string;
   labels: { previousMonth: string; nextMonth: string };
+  /** 'single' picks one day (start = end), e.g. the date of an expense. */
+  mode?: 'range' | 'single';
 };
 
 /**
  * Month calendar to pick a trip's dates: the first tap sets the start, the second the
  * end. Tapping again starts a new range. Days are "YYYY-MM-DD" strings (no time zones).
  */
-export function DateRangePicker({ value, onChange, locale, labels }: Props) {
+export function DateRangePicker({ value, onChange, locale, labels, mode = 'range' }: Props) {
   const [visible, setVisible] = useState<CalendarMonth>(() => monthOf(value.start ?? today()));
   const weekdays = weekdayNames(locale);
   const dayFormat = new Intl.DateTimeFormat(locale, { timeZone: 'UTC', dateStyle: 'full' });
 
   const pick = (day: string) => {
+    if (mode === 'single') {
+      onChange({ start: day, end: day });
+      return;
+    }
     const { start, end } = value;
     if (!start || end || day < start) onChange({ start: day, end: null });
     else onChange({ start, end: day });
@@ -82,8 +88,8 @@ export function DateRangePicker({ value, onChange, locale, labels }: Props) {
                 style={[
                   styles.cell,
                   inRange && styles.inRange,
-                  isStart && value.end && styles.rangeStart,
-                  isEnd && styles.rangeEnd,
+                  mode === 'range' && isStart && value.end && styles.rangeStart,
+                  mode === 'range' && isEnd && styles.rangeEnd,
                 ]}
               >
                 <PressableScale
