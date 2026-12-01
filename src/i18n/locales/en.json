@@ -27,14 +27,17 @@
   "settings": {
     "title": "Settings",
     "close": "Close settings",
+    "preferences": "Preferences",
     "language": "Language",
     "languages": {
       "es": "Castellano",
       "en": "English",
-      "ca": "Català"
+      "ca": "Català",
+      "fr": "Français"
     },
     "currency": "Preferred currency",
-    "currencyHint": "You will also see each trip's spending in {{currency}}."
+    "currencyHint": "You will also see each trip's spending in this currency.",
+    "selected": "Selected"
   },
   "dev": {
     "showcaseTitle": "Design system",

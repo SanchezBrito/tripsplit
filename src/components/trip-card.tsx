@@ -3,11 +3,11 @@ import { useTranslation } from 'react-i18next';
 
 import type { TripSummary } from '@/features/trips/types';
 import { formatDateRange } from '@/lib/date';
-import { countryCodeToFlag } from '@/lib/flag';
 import { formatMoney } from '@/lib/money';
-import { colors, radius, spacing } from '@/theme';
+import { colors, radius, sizes, spacing } from '@/theme';
 
 import { AvatarStack } from './avatar';
+import { Flag } from './flag';
 import { PressableScale } from './pressable-scale';
 import { ProgressBar } from './progress-bar';
 import { Text } from './text';
@@ -21,7 +21,6 @@ export function TripCard({ trip, onPress }: Props) {
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
   const money = (minor: number) => formatMoney(minor, trip.currency, locale, { compact: true });
-  const flag = countryCodeToFlag(trip.countryCode);
   const dates = formatDateRange(trip.startDate, trip.endDate, locale);
   const progress = trip.budgetMinor > 0 ? trip.spentMinor / trip.budgetMinor : 0;
   const spentOf = t('trip.spentOf', {
@@ -39,11 +38,7 @@ export function TripCard({ trip, onPress }: Props) {
     >
       <View style={styles.top}>
         {/* Flags are content (the destination), not interface icons. */}
-        {flag ? (
-          <Text style={styles.flag} accessibilityElementsHidden importantForAccessibility="no">
-            {flag}
-          </Text>
-        ) : null}
+        <Flag code={trip.countryCode} size={sizes.flagLarge} />
         <View style={styles.titles}>
           <Text variant="headline" numberOfLines={1}>
             {trip.name}
@@ -71,7 +66,5 @@ const styles = StyleSheet.create({
     borderColor: colors.glassBorder,
   },
   top: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  // Emoji glyph size: the flag is an image-like glyph, not a text style.
-  flag: { fontSize: 28, lineHeight: 34 },
   titles: { flex: 1, gap: 2 },
 });

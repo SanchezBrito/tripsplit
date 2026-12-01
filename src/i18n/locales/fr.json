@@ -1,0 +1,46 @@
+{
+  "common": {
+    "appName": "TripSplit"
+  },
+  "header": {
+    "account": "Ton compte",
+    "friends": "Amis",
+    "addPeople": "Ajouter des personnes",
+    "createTrip": "Créer un voyage"
+  },
+  "home": {
+    "title": "Tes voyages",
+    "destinations_one": "{{count}} destination",
+    "destinations_other": "{{count}} destinations",
+    "globeSoon": "Le globe 3D tournera ici"
+  },
+  "trip": {
+    "open": "Ouvrir le voyage {{name}}",
+    "people_one": "{{count}} personne",
+    "people_other": "{{count}} personnes",
+    "spentOf": "{{spent}} sur {{budget}}"
+  },
+  "actions": {
+    "createTrip": "Créer un voyage",
+    "invite": "Inviter des amis"
+  },
+  "settings": {
+    "title": "Réglages",
+    "close": "Fermer les réglages",
+    "preferences": "Préférences",
+    "language": "Langue",
+    "languages": {
+      "es": "Castellano",
+      "en": "English",
+      "ca": "Català",
+      "fr": "Français"
+    },
+    "currency": "Devise préférée",
+    "currencyHint": "Tu verras aussi les dépenses de chaque voyage dans cette devise.",
+    "selected": "Sélectionné"
+  },
+  "dev": {
+    "showcaseTitle": "Système de design",
+    "buttons": "Boutons"
+  }
+}

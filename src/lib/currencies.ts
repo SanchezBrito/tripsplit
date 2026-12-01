@@ -35,6 +35,14 @@ export function pickDefaultCurrency(deviceCurrency: string | null | undefined): 
   return isSupportedCurrency(deviceCurrency) ? deviceCurrency : FALLBACK_CURRENCY;
 }
 
+/**
+ * The first two letters of an ISO 4217 code are the issuing country (USD -> US, JPY -> JP),
+ * and EUR gives "EU", which also has a flag. Used to show a flag next to each currency.
+ */
+export function currencyFlagCode(code: string): string {
+  return code.slice(0, 2);
+}
+
 /** "US Dollar" / "dólar estadounidense". Falls back to the code if Intl can't name it. */
 export function currencyName(code: string, locale: string): string {
   try {

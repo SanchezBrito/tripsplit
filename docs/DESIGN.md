@@ -73,14 +73,24 @@ Las fuentes son archivos estáticos por peso: el peso se elige con `fontFamily`,
 
 ## Componentes (`src/components/`)
 
-| Componente              | Para qué                                                           |
-| ----------------------- | ------------------------------------------------------------------ |
-| `Text`                  | Todo el texto, con `variant` y `color` opcional                    |
-| `PressableScale`        | Base de todo lo pulsable: escala con muelle + haptics              |
-| `Button`                | Variantes `primary` / `glass`, tamaños `md` / `lg`, icono opcional |
-| `IconButton`            | Botón cuadrado solo-icono (`glass` / `accent`), label obligatorio  |
-| `Avatar`, `AvatarStack` | Iniciales sobre color estable; pila con "+N"                       |
-| `ProgressBar`           | Gastado / previsto; en rojo si se pasa del presupuesto             |
-| `TripCard`              | Bandera, nombre, fechas, participantes y progreso del presupuesto  |
-| `HomeHeader`            | Cuenta, amigos, añadir gente y crear viaje                         |
-| `LanguageSwitcher`      | Selector de idioma en píldoras                                     |
+| Componente              | Para qué                                                                 |
+| ----------------------- | ------------------------------------------------------------------------ |
+| `Text`                  | Todo el texto, con `variant` y `color` opcional                          |
+| `PressableScale`        | Base de todo lo pulsable: escala con muelle + haptics                    |
+| `Button`                | Variantes `primary` / `glass`, tamaños `md` / `lg`, icono opcional       |
+| `IconButton`            | Botón cuadrado solo-icono (`glass` / `accent`), label obligatorio        |
+| `Avatar`, `AvatarStack` | Iniciales sobre color estable; pila con "+N"                             |
+| `ProgressBar`           | Gastado / previsto; en rojo si se pasa del presupuesto                   |
+| `TripCard`              | Bandera, nombre, fechas, participantes y progreso del presupuesto        |
+| `HomeHeader`            | Cuenta, amigos, añadir gente y crear viaje                               |
+| `Flag`                  | Bandera pequeña (emoji por código ISO; senyera dibujada en SVG)          |
+| `ListGroup`             | Panel de cristal con filas separadas por líneas finas (estilo iOS)       |
+| `Disclosure`            | Fila desplegable (acordeón) con valor actual y flecha animada            |
+| `OptionList`            | Lista de opciones de selección única con check, dentro de un desplegable |
+
+## Patrones
+
+- **Ajustes y formularios largos**: `ListGroup` + `Disclosure` (solo un desplegable abierto a la vez) en vez de mostrar
+  todas las opciones de golpe. Elegir una opción cierra el desplegable.
+- **Banderas**: junto a idiomas, monedas y destinos. En web sobre Windows los emoji de bandera se ven como letras
+  ("ES"): es una limitación de Windows, no de la app.

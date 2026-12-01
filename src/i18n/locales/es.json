@@ -27,14 +27,17 @@
   "settings": {
     "title": "Ajustes",
     "close": "Cerrar ajustes",
+    "preferences": "Preferencias",
     "language": "Idioma",
     "languages": {
       "es": "Castellano",
       "en": "English",
-      "ca": "Català"
+      "ca": "Català",
+      "fr": "Français"
     },
     "currency": "Moneda preferida",
-    "currencyHint": "Verás los gastos de cada viaje también en {{currency}}."
+    "currencyHint": "Verás los gastos de cada viaje también en esta moneda.",
+    "selected": "Seleccionado"
   },
   "dev": {
     "showcaseTitle": "Sistema de diseño",

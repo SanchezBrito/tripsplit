@@ -27,14 +27,17 @@
   "settings": {
     "title": "Configuració",
     "close": "Tancar la configuració",
+    "preferences": "Preferències",
     "language": "Idioma",
     "languages": {
       "es": "Castellano",
       "en": "English",
-      "ca": "Català"
+      "ca": "Català",
+      "fr": "Français"
     },
     "currency": "Moneda preferida",
-    "currencyHint": "També veuràs les despeses de cada viatge en {{currency}}."
+    "currencyHint": "També veuràs les despeses de cada viatge en aquesta moneda.",
+    "selected": "Seleccionat"
   },
   "dev": {
     "showcaseTitle": "Sistema de disseny",
