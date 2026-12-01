@@ -11,6 +11,7 @@ import { Flag } from './flag';
 import { PressableScale } from './pressable-scale';
 import { ProgressBar } from './progress-bar';
 import { Text } from './text';
+import { TripCover } from './trip-cover';
 
 type Props = {
   trip: TripSummary;
@@ -36,6 +37,7 @@ export function TripCard({ trip, onPress }: Props) {
       onPress={onPress}
       style={styles.card}
     >
+      <TripCover cover={trip.cover} style={styles.cover} />
       <View style={styles.top}>
         {/* Flags are content (the destination), not interface icons. */}
         <Flag code={trip.countryCode} size={sizes.flagLarge} />
@@ -49,14 +51,25 @@ export function TripCard({ trip, onPress }: Props) {
         </View>
         <AvatarStack people={trip.members} />
       </View>
-      <ProgressBar progress={progress} />
-      <Text variant="caption">{spentOf}</Text>
+      {trip.budgetMinor > 0 ? (
+        <>
+          <ProgressBar progress={progress} />
+          <Text variant="caption" color={colors.textPrimary}>
+            {spentOf}
+          </Text>
+        </>
+      ) : (
+        <Text variant="caption" color={colors.textPrimary}>
+          {t('trip.noBudgetYet')}
+        </Text>
+      )}
     </PressableScale>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
+    overflow: 'hidden',
     gap: spacing.md,
     padding: spacing.lg,
     borderRadius: radius.lg,
@@ -65,6 +78,8 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth * 2,
     borderColor: colors.glassBorder,
   },
+  // The art stays in the background: text on top must keep its contrast.
+  cover: { opacity: 0.55 },
   top: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   titles: { flex: 1, gap: 2 },
 });

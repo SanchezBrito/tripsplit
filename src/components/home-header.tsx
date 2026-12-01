@@ -1,4 +1,4 @@
-import { Plus, UserPlus, Users } from 'lucide-react-native';
+import { Plus, UserPlus } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -12,18 +12,11 @@ import { PressableScale } from './pressable-scale';
 type Props = {
   me: Person;
   onAccountPress?: () => void;
-  onFriendsPress?: () => void;
-  onAddPeoplePress?: () => void;
+  onJoinPress?: () => void;
   onCreateTripPress?: () => void;
 };
 
-export function HomeHeader({
-  me,
-  onAccountPress,
-  onFriendsPress,
-  onAddPeoplePress,
-  onCreateTripPress,
-}: Props) {
+export function HomeHeader({ me, onAccountPress, onJoinPress, onCreateTripPress }: Props) {
   const { t } = useTranslation();
   return (
     <View style={styles.row}>
@@ -36,12 +29,7 @@ export function HomeHeader({
         <Avatar person={me} size="md" />
       </PressableScale>
       <View style={styles.spacer} />
-      <IconButton icon={Users} accessibilityLabel={t('header.friends')} onPress={onFriendsPress} />
-      <IconButton
-        icon={UserPlus}
-        accessibilityLabel={t('header.addPeople')}
-        onPress={onAddPeoplePress}
-      />
+      <IconButton icon={UserPlus} accessibilityLabel={t('header.joinTrip')} onPress={onJoinPress} />
       <IconButton
         icon={Plus}
         variant="accent"

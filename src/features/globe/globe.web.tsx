@@ -2,7 +2,7 @@ import { createElement, useEffect, useMemo, useRef, useState } from 'react';
 
 import { colors, motion } from '@/theme';
 
-import { buildGlobeHtml, isValidCoordinate } from './globe-html';
+import { buildGlobeHtml, cleanPoints, isValidCoordinate } from './globe-html';
 import { GlobeShell } from './globe-shell';
 import type { GlobeProps } from './globe';
 
@@ -43,6 +43,15 @@ export function Globe({ points, focus, size, altitude, accessibilityLabel }: Glo
     if (!ready || !focus || !isValidCoordinate(focus.lat, focus.lng)) return;
     frame.current?.contentWindow?.postMessage({ type: 'flyTo', ...focus }, '*');
   }, [focus, ready]);
+
+  const pointsJson = JSON.stringify(cleanPoints(points));
+  useEffect(() => {
+    if (!ready) return;
+    frame.current?.contentWindow?.postMessage(
+      { type: 'setPoints', points: JSON.parse(pointsJson) as unknown },
+      '*',
+    );
+  }, [pointsJson, ready]);
 
   return (
     <GlobeShell size={size} ready={ready} accessibilityLabel={accessibilityLabel}>

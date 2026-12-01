@@ -37,6 +37,13 @@ export function isValidCoordinate(lat: number, lng: number): boolean {
   );
 }
 
+/** Only valid coordinates, and only the fields the page needs. */
+export function cleanPoints(points: GlobePoint[]): GlobePoint[] {
+  return points
+    .filter((point) => isValidCoordinate(point.lat, point.lng))
+    .map(({ id, lat, lng }) => ({ id, lat, lng }));
+}
+
 /** JSON that is safe to embed inside a <script> tag. */
 export function toScriptJson(value: unknown): string {
   return JSON.stringify(value).replace(/</g, '\\u003c');
@@ -54,7 +61,7 @@ export function buildGlobeHtml(config: GlobeHtmlConfig): string {
   const safeConfig = {
     ...config,
     initial: { ...config.initial, altitude: safeAltitude(config.initial.altitude) },
-    points: config.points.filter((point) => isValidCoordinate(point.lat, point.lng)),
+    points: cleanPoints(config.points),
     textures: TEXTURES,
   };
 
@@ -129,13 +136,26 @@ export function buildGlobeHtml(config: GlobeHtmlConfig): string {
     world.pointOfView({ lat: lat, lng: lng, altitude: 1.7 }, config.flightMs);
   }
 
-  // Native calls window.tripsplit.flyTo(...) through injectJavaScript.
-  window.tripsplit = { flyTo: flyTo };
+  // Trips change after the page is built (created, joined, deleted): swap the markers.
+  function setPoints(points) {
+    if (!Array.isArray(points)) return;
+    var clean = points
+      .filter(function (p) {
+        return p && typeof p.lat === "number" && typeof p.lng === "number" &&
+          isFinite(p.lat) && isFinite(p.lng) && Math.abs(p.lat) <= 90 && Math.abs(p.lng) <= 180;
+      })
+      .map(function (p) { return { id: String(p.id), lat: p.lat, lng: p.lng }; });
+    world.pointsData(clean).ringsData(clean);
+  }
+
+  // Native calls window.tripsplit.flyTo(...) / setPoints(...) through injectJavaScript.
+  window.tripsplit = { flyTo: flyTo, setPoints: setPoints };
 
   // Web (iframe) sends { type: 'flyTo', lat, lng } with postMessage.
   window.addEventListener('message', function (event) {
     var data = event.data;
     if (data && data.type === 'flyTo') flyTo(data.lat, data.lng);
+    if (data && data.type === 'setPoints') setPoints(data.points);
   });
 })();
 </script>

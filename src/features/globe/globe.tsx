@@ -4,7 +4,13 @@ import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 
 import { colors, motion } from '@/theme';
 
-import { buildGlobeHtml, isValidCoordinate, type GlobePoint } from './globe-html';
+import {
+  buildGlobeHtml,
+  cleanPoints,
+  isValidCoordinate,
+  toScriptJson,
+  type GlobePoint,
+} from './globe-html';
 import { GlobeShell } from './globe-shell';
 
 type WebViewHandle = { injectJavaScript: (script: string) => void };
@@ -70,6 +76,16 @@ export function Globe({ points, focus, size, altitude, accessibilityLabel }: Glo
       `window.tripsplit && window.tripsplit.flyTo(${focus.lat}, ${focus.lng}); true;`,
     );
   }, [focus, ready]);
+
+  // Later changes to the trips update the markers without reloading the page.
+  // A string, so the effect only runs when the points really change.
+  const pointsJson = toScriptJson(cleanPoints(points));
+  useEffect(() => {
+    if (!ready) return;
+    webView.current?.injectJavaScript(
+      `window.tripsplit && window.tripsplit.setPoints(${pointsJson}); true;`,
+    );
+  }, [pointsJson, ready]);
 
   const onMessage = (event: WebViewMessageEvent) => {
     if (event.nativeEvent.data === 'tripsplit-globe-ready') setReady(true);
