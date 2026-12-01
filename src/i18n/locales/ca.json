@@ -25,16 +25,19 @@
     "invite": "Convidar amics"
   },
   "settings": {
+    "title": "Configuració",
+    "close": "Tancar la configuració",
     "language": "Idioma",
     "languages": {
       "es": "Castellano",
       "en": "English",
       "ca": "Català"
-    }
+    },
+    "currency": "Moneda preferida",
+    "currencyHint": "També veuràs les despeses de cada viatge en {{currency}}."
   },
   "dev": {
     "showcaseTitle": "Sistema de disseny",
-    "buttons": "Botons",
-    "language": "Idioma"
+    "buttons": "Botons"
   }
 }

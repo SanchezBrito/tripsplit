@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { Plane, UserPlus } from 'lucide-react-native';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -6,7 +7,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
 import { HomeHeader } from '@/components/home-header';
-import { LanguageSwitcher } from '@/components/language-switcher';
 import { Text } from '@/components/text';
 import { TripCard } from '@/components/trip-card';
 import { mockMe, mockTrips } from '@/features/trips/mock-trips';
@@ -14,7 +14,7 @@ import { colors, motion, radius, screenPadding, shadows, spacing } from '@/theme
 
 /**
  * Phase 1 design showcase: the real home header and trip cards with mock data,
- * plus buttons and the language switcher. Becomes the real Home in phase 2.
+ * plus buttons. Language and currency live in Settings (tap the avatar). Becomes the real Home in phase 2.
  */
 export default function Index() {
   const { t } = useTranslation();
@@ -22,7 +22,7 @@ export default function Index() {
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScrollView contentContainerStyle={styles.content}>
-        <HomeHeader me={mockMe} />
+        <HomeHeader me={mockMe} onAccountPress={() => router.push('/settings')} />
 
         <View style={styles.titleBlock}>
           <Text variant="display">{t('home.title')}</Text>
@@ -52,11 +52,6 @@ export default function Index() {
             <Button label={t('actions.createTrip')} icon={Plane} size="lg" />
             <Button label={t('actions.invite')} icon={UserPlus} variant="glass" size="lg" />
           </View>
-        </View>
-
-        <View style={styles.section}>
-          <Text variant="title">{t('dev.language')}</Text>
-          <LanguageSwitcher />
         </View>
       </ScrollView>
     </SafeAreaView>

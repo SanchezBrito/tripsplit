@@ -16,7 +16,7 @@ export const resources = {
   ca: { translation: ca },
 } as const;
 
-function isSupported(code: string | null | undefined): code is Language {
+export function isSupportedLanguage(code: string | null | undefined): code is Language {
   return SUPPORTED_LANGUAGES.includes(code as Language);
 }
 
@@ -24,7 +24,7 @@ function isSupported(code: string | null | undefined): code is Language {
 export function detectDeviceLanguage(): Language {
   const match = getLocales()
     .map((locale) => locale.languageCode)
-    .find(isSupported);
+    .find(isSupportedLanguage);
   return match ?? DEFAULT_LANGUAGE;
 }
 

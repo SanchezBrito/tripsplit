@@ -72,3 +72,25 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
 
 - **Por qué:** el proyecto usa el React Compiler (activado en la plantilla de SDK 58). Su regla de lint no deja modificar
   `shared.value` dentro de componentes; `.set()` y `.get()` hacen lo mismo y son compatibles con el compilador.
+
+## 013 — Preferencias locales con Zustand + AsyncStorage
+
+- **Elegido:** un store de Zustand (`src/features/settings/preferences-store.ts`) con `persist` sobre AsyncStorage.
+- **Alternativas:** React Context + AsyncStorage a mano, guardarlas solo en Supabase.
+- **Por qué:** son datos del dispositivo (no del servidor) que leen varias pantallas; `persist` los guarda y los recupera solo.
+  Al leerlos se validan (`merge`): lo guardado en el móvil se trata como entrada no fiable.
+  En la fase 2 se sincronizarán con el perfil para que te sigan al cambiar de móvil.
+
+## 014 — Ajustes desde el avatar, no en un menú lateral
+
+- **Elegido:** pantalla modal de Ajustes que se abre al tocar el avatar.
+- **Alternativas:** menú lateral (drawer).
+- **Por qué:** en iOS los menús laterales casi han desaparecido; las apps actuales abren los ajustes desde el perfil.
+  Además ya teníamos el avatar como "tu cuenta" en la cabecera.
+
+## 015 — Conversión de moneda con Frankfurter (planificado, fase 4)
+
+- **Elegido:** API Frankfurter (tipos de referencia diarios del Banco Central Europeo).
+- **Alternativas:** APIs comerciales con clave (Open Exchange Rates, Fixer).
+- **Por qué:** gratis, sin clave (nada que proteger) y con datos oficiales. Limitación: solo ~30 monedas,
+  por eso la lista de monedas preferidas (`src/lib/currencies.ts`) se limita a las que publica el BCE.

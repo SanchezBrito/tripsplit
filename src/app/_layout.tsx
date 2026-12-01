@@ -8,6 +8,8 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+// Loads saved preferences (language, currency) as soon as the app starts.
+import '@/features/settings/preferences-store';
 import { colors } from '@/theme';
 
 // Keep the splash screen visible until the fonts are ready, so text never "jumps".
@@ -34,7 +36,9 @@ export default function RootLayout() {
       <StatusBar style="light" />
       <Stack
         screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}
-      />
+      >
+        <Stack.Screen name="settings" options={{ presentation: 'modal' }} />
+      </Stack>
     </GestureHandlerRootView>
   );
 }

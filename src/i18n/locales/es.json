@@ -25,16 +25,19 @@
     "invite": "Invitar amigos"
   },
   "settings": {
+    "title": "Ajustes",
+    "close": "Cerrar ajustes",
     "language": "Idioma",
     "languages": {
       "es": "Castellano",
       "en": "English",
       "ca": "Català"
-    }
+    },
+    "currency": "Moneda preferida",
+    "currencyHint": "Verás los gastos de cada viaje también en {{currency}}."
   },
   "dev": {
     "showcaseTitle": "Sistema de diseño",
-    "buttons": "Botones",
-    "language": "Idioma"
+    "buttons": "Botones"
   }
 }

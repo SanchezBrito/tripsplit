@@ -43,10 +43,22 @@ Grupos pequeños que viajan juntos. Todos los participantes de un viaje ven y ed
 
 - Foto del ticket → la IA extrae platos y precios → se arrastran los avatares a lo que pidió cada uno → se crea el gasto repartido.
 
+### 6. Ajustes (al tocar el avatar)
+
+- Idioma y **moneda preferida**, guardados en el móvil (y en el perfil cuando haya login).
+- Más adelante: apariencia (color de acento), cerrar sesión y cambiar de cuenta.
+
+### 7. Personalización (ideas de Alex)
+
+- **Portada de cada viaje**: foto propia de la galería o fondo prediseñado, compartida con el grupo (tras la fase 3).
+- **Color de acento personal**: cada persona elige entre varios colores diseñados para que siempre se vean bien (fase 7).
+
 ## Requisitos generales
 
 - **Multidioma** desde el día 1: castellano, inglés y catalán.
-- **Multimoneda**: cada viaje tiene su moneda; importes en enteros (céntimos).
+- **Multimoneda**: cada viaje tiene su moneda; importes en enteros (unidades menores de cada moneda).
+- **Conversión**: los importes se muestran también en la moneda preferida del usuario ("¥120.000 · ≈ 735 €"),
+  con los tipos oficiales del BCE (API Frankfurter). Se guarda el importe original y el tipo del día del gasto (fase 4).
 - **Responsive**: pensado para móvil, pero se ve bien en web.
 - Funciona en **Expo Go** (iPhone) y en el navegador.
 
