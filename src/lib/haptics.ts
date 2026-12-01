@@ -1,0 +1,24 @@
+import * as Haptics from 'expo-haptics';
+import { Platform } from 'react-native';
+
+/**
+ * Thin wrapper so components never call expo-haptics directly.
+ * Web has no haptic engine, and a failed vibration must never break a tap.
+ */
+const enabled = Platform.OS !== 'web';
+
+export const haptics = {
+  /** Light tap: buttons, cards. */
+  tap: () => {
+    if (enabled) void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+  },
+  /** Selection change: pickers, language switch. */
+  select: () => {
+    if (enabled) void Haptics.selectionAsync().catch(() => {});
+  },
+  /** Something was saved. */
+  success: () => {
+    if (enabled)
+      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+  },
+};
