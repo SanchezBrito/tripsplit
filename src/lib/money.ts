@@ -34,3 +34,39 @@ export function formatMoney(
     ...(options.compact ? { maximumFractionDigits: 0, minimumFractionDigits: 0 } : {}),
   }).format(fromMinorUnits(minor, currency));
 }
+
+/**
+ * Reads what the user typed in an amount field and returns minor units, or null if it
+ * isn't a valid amount. Accepts both decimal separators ("12,50" and "12.50") and
+ * thousands separators ("1.250,00"). A separator followed by more digits than the
+ * currency has decimals is a thousands separator: "1.500" EUR is 1500 €, not 1,50 €.
+ */
+export function parseAmountInput(text: string, currency: string): number | null {
+  const decimals = currencyDecimals(currency);
+  const clean = text.replace(/\s/g, '');
+  if (!/^\d[\d.,]*$/.test(clean)) return null;
+
+  const lastSeparator = Math.max(clean.lastIndexOf('.'), clean.lastIndexOf(','));
+  let integerPart = clean;
+  let fraction = '';
+  if (lastSeparator !== -1 && decimals > 0) {
+    const after = clean.slice(lastSeparator + 1);
+    if (after.length <= decimals) {
+      integerPart = clean.slice(0, lastSeparator);
+      fraction = after;
+    }
+  }
+
+  const digits = integerPart.replace(/[.,]/g, '');
+  if (digits === '') return null;
+  const minor = Number(digits) * 10 ** decimals + Number(fraction.padEnd(decimals, '0') || '0');
+  return Number.isSafeInteger(minor) ? minor : null;
+}
+
+/** Minor units as editable text without grouping: (65050, 'EUR', 'es') -> "650,5". */
+export function formatAmountInput(minor: number, currency: string, locale: string): string {
+  return new Intl.NumberFormat(locale, {
+    useGrouping: false,
+    maximumFractionDigits: currencyDecimals(currency),
+  }).format(fromMinorUnits(minor, currency));
+}

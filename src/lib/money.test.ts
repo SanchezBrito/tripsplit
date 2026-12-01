@@ -1,6 +1,13 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { currencyDecimals, formatMoney, fromMinorUnits, toMinorUnits } from './money';
+import {
+  currencyDecimals,
+  formatAmountInput,
+  formatMoney,
+  fromMinorUnits,
+  parseAmountInput,
+  toMinorUnits,
+} from './money';
 
 describe('currencyDecimals', () => {
   it('knows EUR uses 2 decimals and JPY none', () => {
@@ -39,5 +46,41 @@ describe('formatMoney', () => {
 
   it('formats JPY without decimals', () => {
     expect(formatMoney(1500, 'JPY', 'en')).toBe('¥1,500');
+  });
+});
+
+describe('parseAmountInput', () => {
+  it('reads both decimal separators', () => {
+    expect(parseAmountInput('12,50', 'EUR')).toBe(1250);
+    expect(parseAmountInput('12.5', 'EUR')).toBe(1250);
+    expect(parseAmountInput('12,', 'EUR')).toBe(1200);
+    expect(parseAmountInput(' 300 ', 'EUR')).toBe(30000);
+  });
+
+  it('treats long groups as thousands separators', () => {
+    expect(parseAmountInput('1.500', 'EUR')).toBe(150000);
+    expect(parseAmountInput('1.250,75', 'EUR')).toBe(125075);
+    expect(parseAmountInput('1,250.75', 'USD')).toBe(125075);
+  });
+
+  it('knows JPY has no decimals', () => {
+    expect(parseAmountInput('1.500', 'JPY')).toBe(1500);
+    expect(parseAmountInput('90000', 'JPY')).toBe(90000);
+  });
+
+  it('rejects anything that is not an amount', () => {
+    expect(parseAmountInput('', 'EUR')).toBeNull();
+    expect(parseAmountInput('-5', 'EUR')).toBeNull();
+    expect(parseAmountInput('12a', 'EUR')).toBeNull();
+    expect(parseAmountInput(',50', 'EUR')).toBeNull();
+    expect(parseAmountInput('9'.repeat(30), 'EUR')).toBeNull();
+  });
+});
+
+describe('formatAmountInput', () => {
+  it('round-trips with parseAmountInput', () => {
+    expect(formatAmountInput(65050, 'EUR', 'es')).toBe('650,5');
+    expect(parseAmountInput(formatAmountInput(65050, 'EUR', 'es'), 'EUR')).toBe(65050);
+    expect(formatAmountInput(150000, 'EUR', 'en')).toBe('1500');
   });
 });

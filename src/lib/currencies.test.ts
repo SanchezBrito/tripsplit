@@ -2,6 +2,7 @@ import { describe, expect, it } from '@jest/globals';
 
 import {
   currencyFlagCode,
+  currencyForCountry,
   currencyName,
   isSupportedCurrency,
   pickDefaultCurrency,
@@ -38,5 +39,19 @@ describe('currencyFlagCode', () => {
 describe('currencyName', () => {
   it('names the currency in the given language', () => {
     expect(currencyName('USD', 'en')).toBe('US Dollar');
+  });
+});
+
+describe('currencyForCountry', () => {
+  it('suggests the local currency of the destination', () => {
+    expect(currencyForCountry('PT', 'USD')).toBe('EUR');
+    expect(currencyForCountry('jp', 'EUR')).toBe('JPY');
+    expect(currencyForCountry('GB', 'EUR')).toBe('GBP');
+    expect(currencyForCountry('TH', 'EUR')).toBe('THB');
+  });
+
+  it('falls back when the local currency is not supported', () => {
+    expect(currencyForCountry('MA', 'EUR')).toBe('EUR');
+    expect(currencyForCountry('PE', 'USD')).toBe('USD');
   });
 });

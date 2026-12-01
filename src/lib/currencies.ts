@@ -51,3 +51,52 @@ export function currencyName(code: string, locale: string): string {
     return code;
   }
 }
+
+/** Countries (and territories) that use the euro, ISO 3166-1 alpha-2. */
+const EURO_COUNTRIES = new Set([
+  'AT',
+  'BE',
+  'BG',
+  'CY',
+  'DE',
+  'EE',
+  'ES',
+  'FI',
+  'FR',
+  'GR',
+  'HR',
+  'IE',
+  'IT',
+  'LT',
+  'LU',
+  'LV',
+  'MT',
+  'NL',
+  'PT',
+  'SI',
+  'SK',
+  'AD',
+  'MC',
+  'SM',
+  'VA',
+  'ME',
+  'XK',
+  'GP',
+  'MQ',
+  'GF',
+  'RE',
+  'YT',
+  'PM',
+  'BL',
+  'MF',
+]);
+
+/**
+ * Suggested currency for a destination: the local one when we support it
+ * (Lisbon -> EUR, Tokyo -> JPY), otherwise the fallback (the user's preferred currency).
+ */
+export function currencyForCountry(countryCode: string, fallback: Currency): Currency {
+  const country = countryCode.toUpperCase();
+  if (EURO_COUNTRIES.has(country)) return 'EUR';
+  return SUPPORTED_CURRENCIES.find((code) => currencyFlagCode(code) === country) ?? fallback;
+}
