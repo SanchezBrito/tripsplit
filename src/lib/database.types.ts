@@ -1,7 +1,3 @@
-/**
- * Generated from the live database schema. Do not edit by hand. Regenerate with:
- *   npm run db:types
- */
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export type Database = {
@@ -47,6 +43,124 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: 'budget_blocks_trip_id_fkey';
+            columns: ['trip_id'];
+            isOneToOne: false;
+            referencedRelation: 'trips';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      expense_shares: {
+        Row: {
+          expense_id: string;
+          share_minor: number;
+          user_id: string;
+          weight: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          expense_id: string;
+          share_minor: number;
+          user_id: string;
+          weight: number;
+        };
+        Update: {
+          expense_id?: string;
+          share_minor?: number;
+          user_id?: string;
+          weight?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'expense_shares_expense_id_fkey';
+            columns: ['expense_id'];
+            isOneToOne: false;
+            referencedRelation: 'expenses';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'expense_shares_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      expenses: {
+        Row: {
+          amount_minor: number;
+          block_id: string | null;
+          created_at: string;
+          created_by: string;
+          currency: string;
+          description: string;
+          id: string;
+          paid_by: string;
+          rate: number;
+          spent_on: string;
+          split_mode: string;
+          trip_amount_minor: number;
+          trip_id: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_minor: number;
+          block_id?: string | null;
+          created_at?: string;
+          created_by?: string;
+          currency: string;
+          description: string;
+          id?: string;
+          paid_by: string;
+          rate?: number;
+          spent_on?: string;
+          split_mode: string;
+          trip_amount_minor: number;
+          trip_id: string;
+          updated_at?: string;
+        };
+        Update: {
+          amount_minor?: number;
+          block_id?: string | null;
+          created_at?: string;
+          created_by?: string;
+          currency?: string;
+          description?: string;
+          id?: string;
+          paid_by?: string;
+          rate?: number;
+          spent_on?: string;
+          split_mode?: string;
+          trip_amount_minor?: number;
+          trip_id?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'expenses_block_id_fkey';
+            columns: ['block_id'];
+            isOneToOne: false;
+            referencedRelation: 'budget_blocks';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'expenses_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'expenses_paid_by_fkey';
+            columns: ['paid_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'expenses_trip_id_fkey';
             columns: ['trip_id'];
             isOneToOne: false;
             referencedRelation: 'trips';
@@ -188,6 +302,23 @@ export type Database = {
     };
     Functions: {
       join_trip: { Args: { code: string }; Returns: string };
+      save_expense: {
+        Args: {
+          p_amount_minor: number;
+          p_block_id: string;
+          p_currency: string;
+          p_description: string;
+          p_id: string;
+          p_paid_by: string;
+          p_rate: number;
+          p_shares: Json;
+          p_spent_on: string;
+          p_split_mode: string;
+          p_trip_amount_minor: number;
+          p_trip_id: string;
+        };
+        Returns: string;
+      };
     };
     Enums: {
       [_ in never]: never;
