@@ -36,7 +36,7 @@ export function TextField({
         {Icon ? (
           <Icon
             size={sizes.icon.sm}
-            color={focused ? colors.accent : colors.textSecondary}
+            color={focused ? colors.accentText : colors.textSecondary}
             strokeWidth={sizes.iconStroke}
           />
         ) : null}

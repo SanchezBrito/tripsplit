@@ -5,7 +5,7 @@ import type { TripSummary } from '@/features/trips/types';
 import { ConvertedAmount } from '@/features/rates/converted-amount';
 import { formatDateRange } from '@/lib/date';
 import { formatMoney } from '@/lib/money';
-import { colors, radius, sizes, spacing } from '@/theme';
+import { colors, isLight, radius, sizes, spacing } from '@/theme';
 
 import { AvatarStack } from './avatar';
 import { Flag } from './flag';
@@ -83,7 +83,7 @@ const styles = StyleSheet.create({
     borderColor: colors.glassBorder,
   },
   // The art stays in the background: text on top must keep its contrast.
-  cover: { opacity: 0.55 },
+  cover: { opacity: isLight ? 0.16 : 0.55 },
   top: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   titles: { flex: 1, gap: 2 },
   spentRow: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm },

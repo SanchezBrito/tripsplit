@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
-import { LogOut, X } from 'lucide-react-native';
+import { reloadAppAsync } from 'expo';
+import { Check, LogOut, Moon, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -17,9 +18,27 @@ import { useUpdatePreferences } from '@/features/profile/use-profile';
 import { usePreferences } from '@/features/settings/preferences-store';
 import { isSupportedLanguage, LANGUAGE_FLAGS, SUPPORTED_LANGUAGES } from '@/i18n';
 import { currencyFlagCode, currencyName, SUPPORTED_CURRENCIES } from '@/lib/currencies';
-import { colors, screenPadding, sizes, spacing } from '@/theme';
+import {
+  ACCENT_KEYS,
+  ACCENTS,
+  colors,
+  radius,
+  screenPadding,
+  sizes,
+  spacing,
+  THEME_MODES,
+  themePreference,
+  writeThemePreference,
+  type ThemePreference,
+} from '@/theme';
 
-type Section = 'language' | 'currency' | null;
+type Section = 'language' | 'currency' | 'theme' | null;
+
+/** The theme is built at startup, so a change is saved and the app restarts. */
+function applyTheme(next: ThemePreference) {
+  writeThemePreference(next);
+  void reloadAppAsync();
+}
 
 export default function SettingsScreen() {
   const { t, i18n } = useTranslation();
@@ -97,6 +116,60 @@ export default function SettingsScreen() {
         </Disclosure>
       </ListGroup>
 
+      <ListGroup title={t('settings.appearance')} footer={t('settings.appearanceHint')}>
+        <Disclosure
+          title={t('settings.theme')}
+          value={t(`settings.themes.${themePreference.mode}`)}
+          leading={
+            <Moon size={sizes.icon.md} color={colors.textPrimary} strokeWidth={sizes.iconStroke} />
+          }
+          open={open === 'theme'}
+          onToggle={() => toggle('theme')}
+        >
+          <OptionList
+            accessibilityLabel={t('settings.theme')}
+            selected={themePreference.mode}
+            onSelect={(mode) => {
+              setOpen(null);
+              if (mode !== themePreference.mode) applyTheme({ ...themePreference, mode });
+            }}
+            options={THEME_MODES.map((mode) => ({
+              value: mode,
+              label: t(`settings.themes.${mode}`),
+            }))}
+          />
+        </Disclosure>
+        <View style={styles.accentBlock}>
+          <Text variant="bodyStrong">{t('settings.accent')}</Text>
+          <View style={styles.swatches} accessibilityRole="radiogroup">
+            {ACCENT_KEYS.map((key) => {
+              const selected = key === themePreference.accent;
+              return (
+                <PressableScale
+                  key={key}
+                  haptic="select"
+                  accessibilityRole="radio"
+                  accessibilityLabel={t(`settings.accents.${key}`)}
+                  accessibilityState={{ selected }}
+                  onPress={() => {
+                    if (!selected) applyTheme({ ...themePreference, accent: key });
+                  }}
+                  style={[
+                    styles.swatch,
+                    { backgroundColor: ACCENTS[key].fill },
+                    selected && styles.swatchOn,
+                  ]}
+                >
+                  {selected ? (
+                    <Check size={sizes.icon.sm} color={colors.onAccent} strokeWidth={2.5} />
+                  ) : null}
+                </PressableScale>
+              );
+            })}
+          </View>
+        </View>
+      </ListGroup>
+
       {isDemoMode ? (
         <ListGroup title={t('settings.account')} footer={t('settings.demoModeHint')}>
           <View style={styles.row}>
@@ -145,4 +218,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
   },
   signOut: { justifyContent: 'flex-start' },
+  accentBlock: { gap: spacing.md, padding: spacing.lg },
+  swatches: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
+  swatch: {
+    width: sizes.touchTarget,
+    height: sizes.touchTarget,
+    borderRadius: radius.full,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  swatchOn: { borderWidth: 3, borderColor: colors.textPrimary },
 });

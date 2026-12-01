@@ -20,7 +20,7 @@ export function EmptyState({ icon: Icon, title, body, action }: Props) {
     <Animated.View entering={FadeIn.duration(motion.duration.slow)} style={styles.wrapper}>
       {/* A small "city light" orbiting a planet: the app's visual language. */}
       <View style={styles.planet} importantForAccessibility="no-hide-descendants">
-        <Icon size={sizes.icon.lg} color={colors.accent} strokeWidth={sizes.iconStroke} />
+        <Icon size={sizes.icon.lg} color={colors.accentText} strokeWidth={sizes.iconStroke} />
         <View style={styles.light} />
       </View>
       <Text variant="title" style={styles.center}>

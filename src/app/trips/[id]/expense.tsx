@@ -274,7 +274,11 @@ function ExpenseForm({ trip, expense }: { trip: TripSummary; expense?: Expense }
           onPress={() => setCalendarOpen((open) => !open)}
           style={styles.dateRow}
         >
-          <CalendarDays size={sizes.icon.md} color={colors.accent} strokeWidth={sizes.iconStroke} />
+          <CalendarDays
+            size={sizes.icon.md}
+            color={colors.accentText}
+            strokeWidth={sizes.iconStroke}
+          />
           <Text variant="bodyStrong" style={styles.flex}>
             {dateLabel}
           </Text>

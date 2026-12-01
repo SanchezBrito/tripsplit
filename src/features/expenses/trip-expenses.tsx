@@ -136,7 +136,7 @@ function Balances({ trip, expenses }: { trip: TripSummary; expenses: Expense[] }
               })}
             >
               <Avatar person={person(transfer.from)} size="sm" />
-              <ArrowRight size={sizes.icon.sm} color={colors.accent} strokeWidth={2} />
+              <ArrowRight size={sizes.icon.sm} color={colors.accentText} strokeWidth={2} />
               <Avatar person={person(transfer.to)} size="sm" />
               <Text variant="body" style={styles.flex} numberOfLines={2}>
                 {t('balances.transfer', { from: label(transfer.from), to: label(transfer.to) })}
@@ -183,7 +183,7 @@ function ExpenseList({ trip, expenses }: { trip: TripSummary; expenses: Expense[
             style={styles.row}
           >
             <View style={styles.iconCircle}>
-              <Icon size={sizes.icon.sm} color={colors.accent} strokeWidth={sizes.iconStroke} />
+              <Icon size={sizes.icon.sm} color={colors.accentText} strokeWidth={sizes.iconStroke} />
             </View>
             <View style={styles.flex}>
               <Text variant="bodyStrong" numberOfLines={1}>

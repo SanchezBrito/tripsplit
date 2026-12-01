@@ -3,7 +3,7 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Circle, Defs, G, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
 import type { TripCover as TripCoverKey } from '@/features/trips/types';
-import { colors, palette } from '@/theme';
+import { palette } from '@/theme';
 
 type Props = {
   cover: TripCoverKey;
@@ -24,7 +24,7 @@ export function TripCover({ cover, style }: Props) {
       style={[StyleSheet.absoluteFill, style]}
     >
       <Svg width="100%" height="100%" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">
-        <Rect width="400" height="200" fill={colors.backgroundDeep} />
+        <Rect width="400" height="200" fill={palette.nightDeep} />
         {ART[cover]}
       </Svg>
     </View>
@@ -94,7 +94,7 @@ const ART: Record<TripCoverKey, ReactNode> = {
       <Stars opacity={0.25} />
       <Circle cx={300} cy={190} r={70} fill={palette.cityLight} opacity={0.22} />
       <Circle cx={300} cy={190} r={42} fill={palette.cityLight} opacity={0.45} />
-      <Path d="M 0 182 L 400 182 L 400 200 L 0 200 Z" fill={colors.backgroundDeep} />
+      <Path d="M 0 182 L 400 182 L 400 200 L 0 200 Z" fill={palette.nightDeep} />
     </G>
   ),
   /** Northern lights over the night. */

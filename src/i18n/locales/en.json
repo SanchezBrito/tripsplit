@@ -69,7 +69,23 @@
     "selected": "Selected",
     "account": "Account",
     "signOut": "Sign out",
-    "demoModeHint": "You are looking at sample data. Connect Supabase to create your account."
+    "demoModeHint": "You are looking at sample data. Connect Supabase to create your account.",
+    "appearance": "Appearance",
+    "theme": "Theme",
+    "themes": {
+      "system": "Match phone",
+      "dark": "Night flight",
+      "light": "Day flight"
+    },
+    "accent": "Accent color",
+    "accents": {
+      "cityLight": "City light",
+      "aurora": "Aurora",
+      "coral": "Coral",
+      "sky": "Sky",
+      "rose": "Rose"
+    },
+    "appearanceHint": "Changing the appearance restarts the app to apply it."
   },
   "auth": {
     "tagline": "Group travel budgets, without the hassle.",

@@ -142,7 +142,7 @@ export function TripForm({ initial, submitLabel, onSubmit, footer, header }: Pro
                 onPress={() => setDestination(null)}
                 style={styles.change}
               >
-                <Text variant="label" color={colors.accent}>
+                <Text variant="label" color={colors.accentText}>
                   {t('trips.change')}
                 </Text>
               </PressableScale>
@@ -191,7 +191,7 @@ export function TripForm({ initial, submitLabel, onSubmit, footer, header }: Pro
         <View style={[styles.panel, errors.dates ? styles.panelInvalid : null]}>
           <Text
             variant="bodyStrong"
-            color={dates.start && dates.end ? colors.textPrimary : colors.accent}
+            color={dates.start && dates.end ? colors.textPrimary : colors.accentText}
             accessibilityLiveRegion="polite"
           >
             {datesSummary}

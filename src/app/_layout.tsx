@@ -14,7 +14,7 @@ import { AuthProvider, useAuth } from '@/features/auth/auth-provider';
 import '@/features/settings/preferences-store';
 import { PreferencesSync } from '@/features/settings/preferences-sync';
 import { RealtimeSync } from '@/features/trips/realtime-sync';
-import { colors } from '@/theme';
+import { colors, isLight } from '@/theme';
 
 // Keep the splash screen visible until fonts and session are ready, so nothing "jumps".
 void SplashScreen.preventAutoHideAsync();
@@ -36,7 +36,7 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.background }}>
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
-          <StatusBar style="light" />
+          <StatusBar style={isLight ? 'dark' : 'light'} />
           <PreferencesSync />
           <RealtimeSync />
           <RootNavigator />

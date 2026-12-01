@@ -109,7 +109,7 @@ export default function ScanScreen() {
           <View style={styles.hero}>
             <ScanLine
               size={sizes.icon.lg * 2}
-              color={colors.accent}
+              color={colors.accentText}
               strokeWidth={sizes.iconStroke}
             />
             <Text variant="body" color={colors.textSecondary} style={styles.center}>
@@ -213,7 +213,7 @@ function AssignLines({ trip, scanned }: { trip: TripSummary; scanned: Scanned })
         </Text>
         <Text variant="display">{money(amountMinor)}</Text>
         {differs && scanned.printedTotal !== null ? (
-          <Text variant="caption" color={colors.accent}>
+          <Text variant="caption" color={colors.accentText}>
             {t('receipts.printedTotal', { total: money(scanned.printedTotal) })}
           </Text>
         ) : null}

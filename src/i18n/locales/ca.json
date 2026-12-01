@@ -69,7 +69,23 @@
     "selected": "Seleccionat",
     "account": "Compte",
     "signOut": "Tancar la sessió",
-    "demoModeHint": "Estàs veient dades d'exemple. Connecta Supabase per crear el teu compte."
+    "demoModeHint": "Estàs veient dades d'exemple. Connecta Supabase per crear el teu compte.",
+    "appearance": "Aparença",
+    "theme": "Tema",
+    "themes": {
+      "system": "Com el mòbil",
+      "dark": "Vol nocturn",
+      "light": "Vol de dia"
+    },
+    "accent": "Color d'accent",
+    "accents": {
+      "cityLight": "Llum de ciutat",
+      "aurora": "Aurora",
+      "coral": "Corall",
+      "sky": "Cel",
+      "rose": "Rosa"
+    },
+    "appearanceHint": "En canviar l'aparença, l'app es reinicia per aplicar-la."
   },
   "auth": {
     "tagline": "Pressupostos de viatge en grup, sense embolics.",

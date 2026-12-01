@@ -48,6 +48,13 @@ export function cleanPoints(points: GlobePoint[]): GlobePoint[] {
     .map(({ id, lat, lng }) => ({ id, lat, lng }));
 }
 
+/** "#FFB547" -> "255, 181, 71". Invalid input falls back to the default amber. */
+export function hexToRgb(hex: string): string {
+  if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return '255, 181, 71';
+  const value = Number.parseInt(hex.slice(1), 16);
+  return `${(value >> 16) & 255}, ${(value >> 8) & 255}, ${value & 255}`;
+}
+
 /** JSON that is safe to embed inside a <script> tag. */
 export function toScriptJson(value: unknown): string {
   return JSON.stringify(value).replace(/</g, '\\u003c');
@@ -67,6 +74,8 @@ export function buildGlobeHtml(config: GlobeHtmlConfig): string {
     initial: { ...config.initial, altitude: safeAltitude(config.initial.altitude) },
     points: cleanPoints(config.points),
     textures: TEXTURES,
+    // "255, 181, 71": the accent as RGB numbers, for the fading rings.
+    ringRgb: hexToRgb(config.accent),
   };
 
   return `<!doctype html>
@@ -126,7 +135,7 @@ export function buildGlobeHtml(config: GlobeHtmlConfig): string {
     .ringLat('lat')
     .ringLng('lng')
     .ringColor(function () {
-      return function (t) { return 'rgba(255,181,71,' + (1 - t) + ')'; };
+      return function (t) { return 'rgba(' + config.ringRgb + ',' + (1 - t) + ')'; };
     })
     .ringMaxRadius(4)
     .ringPropagationSpeed(2)

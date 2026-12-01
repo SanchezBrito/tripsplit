@@ -50,7 +50,7 @@ export function OptionList<T extends string>({
             {option.detail ? <Text variant="caption">{option.detail}</Text> : null}
             <View style={styles.check}>
               {isSelected ? (
-                <Check size={sizes.icon.md} color={colors.accent} strokeWidth={2.2} />
+                <Check size={sizes.icon.md} color={colors.accentText} strokeWidth={2.2} />
               ) : null}
             </View>
           </PressableScale>

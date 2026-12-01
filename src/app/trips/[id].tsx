@@ -170,7 +170,7 @@ function BlocksSection({ trip }: { trip: TripSummary }) {
         <View style={[styles.iconCircle, styles.addCircle]}>
           <Plus size={sizes.icon.sm} color={colors.onAccent} strokeWidth={2.5} />
         </View>
-        <Text variant="bodyStrong" color={colors.accent}>
+        <Text variant="bodyStrong" color={colors.accentText}>
           {t('trip.addBlock')}
         </Text>
       </PressableScale>
@@ -202,7 +202,7 @@ function BlockRow({
       style={styles.row}
     >
       <View style={styles.iconCircle}>
-        <Icon size={sizes.icon.sm} color={colors.accent} strokeWidth={sizes.iconStroke} />
+        <Icon size={sizes.icon.sm} color={colors.accentText} strokeWidth={sizes.iconStroke} />
       </View>
       <View style={styles.flex}>
         <Text variant="bodyStrong" numberOfLines={1}>

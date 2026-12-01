@@ -69,7 +69,23 @@
     "selected": "Sélectionné",
     "account": "Compte",
     "signOut": "Se déconnecter",
-    "demoModeHint": "Tu vois des données d’exemple. Connecte Supabase pour créer ton compte."
+    "demoModeHint": "Tu vois des données d’exemple. Connecte Supabase pour créer ton compte.",
+    "appearance": "Apparence",
+    "theme": "Thème",
+    "themes": {
+      "system": "Comme le téléphone",
+      "dark": "Vol de nuit",
+      "light": "Vol de jour"
+    },
+    "accent": "Couleur d'accent",
+    "accents": {
+      "cityLight": "Lumière de ville",
+      "aurora": "Aurore",
+      "coral": "Corail",
+      "sky": "Ciel",
+      "rose": "Rose"
+    },
+    "appearanceHint": "Changer l'apparence redémarre l'app pour l'appliquer."
   },
   "auth": {
     "tagline": "Les budgets de voyage en groupe, sans prise de tête.",
