@@ -1,0 +1,17 @@
+{
+  "common": {
+    "appName": "TripSplit"
+  },
+  "settings": {
+    "language": "Idioma",
+    "languages": {
+      "es": "Castellano",
+      "en": "English",
+      "ca": "Català"
+    }
+  },
+  "dev": {
+    "welcome": "Hola, viajero",
+    "subtitle": "Organiza el presupuesto de tu próximo viaje en grupo."
+  }
+}
