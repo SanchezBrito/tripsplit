@@ -3,10 +3,40 @@ export type Person = {
   name: string;
 };
 
-/** Shape the UI needs for a trip summary. Will be mapped from Supabase rows in phase 3. */
+/** Background art of a trip card. Must match the `cover` check in the database. */
+export const TRIP_COVERS = ['route', 'dusk', 'aurora', 'ember', 'stars'] as const;
+export type TripCover = (typeof TRIP_COVERS)[number];
+
+/** Must match the `category` check of budget_blocks in the database. */
+export const BUDGET_CATEGORIES = [
+  'lodging',
+  'transport',
+  'food',
+  'activities',
+  'shopping',
+  'other',
+] as const;
+export type BudgetCategory = (typeof BUDGET_CATEGORIES)[number];
+
+export type MemberRole = 'owner' | 'member';
+
+export type TripMember = Person & { role: MemberRole };
+
+export type BudgetBlock = {
+  id: string;
+  name: string;
+  category: BudgetCategory;
+  /** Minor units of the trip currency. */
+  amountMinor: number;
+  position: number;
+};
+
+/** What the UI needs to show a trip. Mapped from Supabase rows in `api.ts`. */
 export type TripSummary = {
   id: string;
   name: string;
+  /** "Lisboa", as picked in the destination search. */
+  destinationName: string;
   /** ISO 3166-1 alpha-2, e.g. "PT". */
   countryCode: string;
   /** Destination coordinates, for the globe. */
@@ -17,7 +47,22 @@ export type TripSummary = {
   endDate: string;
   /** ISO 4217, e.g. "EUR". */
   currency: string;
+  cover: TripCover;
+  /** Sum of the budget blocks, in minor units. */
   budgetMinor: number;
+  /** Sum of the expenses (phase 4), in minor units. */
   spentMinor: number;
-  members: Person[];
+  members: TripMember[];
+  blocks: BudgetBlock[];
+  /** My role in this trip. */
+  myRole: MemberRole;
+  inviteCode: string;
+};
+
+/** A destination picked in the search. */
+export type Destination = {
+  name: string;
+  countryCode: string;
+  lat: number;
+  lng: number;
 };
