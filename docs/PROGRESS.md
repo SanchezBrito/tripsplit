@@ -15,7 +15,7 @@
 - [x] Ajustes rediseñados con desplegables y banderas; francés añadido (4 idiomas)
 - [x] Revisión de seguridad (ver `docs/SECURITY.md`)
 
-## Fase 2 — Auth + Home (Supabase conectado; falta probar registro/login)
+## Fase 2 — Auth + Home ✅
 
 - [x] Cliente de Supabase + validación de `.env` con Zod + **modo demo** sin claves
 - [x] Migración `profiles` con RLS, permisos por columna y trigger de alta
@@ -25,8 +25,8 @@
 - [x] Home con estado vacío para usuarios reales y datos de ejemplo en modo demo
 - [x] Preferencias sincronizadas con el perfil
 - [x] Proyecto de Supabase creado, `.env` relleno y migración aplicada (`npx supabase db push --remote`; la CLI 3.x apunta a local por defecto)
-- [ ] **Siguiente:** revisar el login nuevo en el iPhone y probar registro + confirmación por email
-- [ ] `supabase db advisors` y cerrar la revisión de seguridad de la fase 2
+- [x] Registro + confirmación por email + login probados en el iPhone
+- [x] `supabase db advisors --remote` y revisión de seguridad cerrada (ver `docs/SECURITY.md`)
 
 ## Fase 3 — Viajes y bloques
 

@@ -46,18 +46,21 @@ Alcance: todo el repositorio (código, configuración, dependencias e historial 
   **nunca** para decidir permisos.
 - Pendiente (fase 3): política para leer el perfil de las personas con las que compartes un viaje.
 
-## Revisión — Fase 2 (parcial, sin proyecto de Supabase todavía)
+## Revisión — Fase 2 (2026-12-01, cerrada)
 
-| Comprobación                                                                     | Resultado                    |
-| -------------------------------------------------------------------------------- | ---------------------------- |
-| Solo URL + clave publishable en `EXPO_PUBLIC_*`, validadas con Zod               | ✅                           |
-| RLS activado en `profiles` y sin acceso anónimo                                  | ✅                           |
-| `UPDATE` con `USING` + `WITH CHECK` y permisos por columna                       | ✅                           |
-| Funciones `SECURITY DEFINER` con `search_path` vacío y `EXECUTE` revocado        | ✅                           |
-| Errores de Auth traducidos a mensajes propios (no se muestra texto del servidor) | ✅                           |
-| Contraseñas: 8+ caracteres con letras y números (cliente y servidor)             | ✅                           |
-| Probar las políticas contra una base de datos real                               | ⏳ cuando exista el proyecto |
-| `supabase db advisors` (avisos de seguridad de Supabase)                         | ⏳ cuando exista el proyecto |
+| Comprobación                                                                                       | Resultado                     |
+| -------------------------------------------------------------------------------------------------- | ----------------------------- |
+| Solo URL + clave publishable en `EXPO_PUBLIC_*`, validadas con Zod                                 | ✅                            |
+| RLS activado en `profiles` y sin acceso anónimo                                                    | ✅                            |
+| `UPDATE` con `USING` + `WITH CHECK` y permisos por columna                                         | ✅                            |
+| Funciones `SECURITY DEFINER` con `search_path` vacío y `EXECUTE` revocado                          | ✅                            |
+| Errores de Auth traducidos a mensajes propios (no se muestra texto del servidor)                   | ✅                            |
+| Contraseñas: 8+ caracteres con letras y números (cliente y servidor)                               | ✅                            |
+| En la BD real: RLS activo, 2 políticas, `anon` sin `SELECT`, `authenticated` sin `INSERT`/`DELETE` | ✅ (consulta de solo lectura) |
+| Registro, confirmación por email, login y guardado de preferencias probados en el iPhone           | ✅                            |
+| `supabase db advisors --remote`: sin errores; 1 aviso (ver abajo)                                  | ✅                            |
+
+**Aviso aceptado:** _Leaked Password Protection Disabled_ (comprobar contraseñas filtradas contra HaveIBeenPwned). Es una función de los planes de pago de Supabase. Mitigación actual: mínimo 8 caracteres con letras y números en cliente y servidor. Activarla si el proyecto pasa a un plan de pago.
 
 ## Globo 3D (fase 5)
 
