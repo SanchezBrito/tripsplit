@@ -55,7 +55,7 @@ Grupos pequeños que viajan juntos. Todos los participantes de un viaje ven y ed
 
 ## Requisitos generales
 
-- **Multidioma** desde el día 1: castellano, inglés y catalán.
+- **Multidioma** desde el día 1: castellano, inglés, catalán y francés.
 - **Multimoneda**: cada viaje tiene su moneda; importes en enteros (unidades menores de cada moneda).
 - **Conversión**: los importes se muestran también en la moneda preferida del usuario ("¥120.000 · ≈ 735 €"),
   con los tipos oficiales del BCE (API Frankfurter). Se guarda el importe original y el tipo del día del gasto (fase 4).

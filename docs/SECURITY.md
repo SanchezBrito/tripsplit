@@ -1,0 +1,29 @@
+# Seguridad
+
+Reglas del proyecto en `CLAUDE.md` (sección "Seguridad"). Aquí, el resultado de cada revisión por fase.
+
+## Revisión — Fase 1 (2026-12-01)
+
+Alcance: todo el repositorio (código, configuración, dependencias e historial de git).
+
+| #   | Comprobación                                                       | Resultado    |
+| --- | ------------------------------------------------------------------ | ------------ |
+| 1   | Ningún `.env` ni archivo de claves en git (ni en el historial)     | ✅           |
+| 2   | `.env`, `.env.local`, `.env.production`, `supabase/.env` ignorados | ✅           |
+| 3   | `.env.example` sin valores reales                                  | ✅           |
+| 4   | Ninguna clave con patrón de secreto en el código                   | ✅           |
+| 5   | `EXPO_PUBLIC_*` solo para URL y clave pública de Supabase          | ✅           |
+| 6   | Datos guardados en el móvil (preferencias) validados al leerlos    | ✅           |
+| 7   | Sin llamadas de red todavía (nada que exponer)                     | ✅           |
+| 8   | Dependencias: `npm audit --omit=dev`                               | ⚠️ ver abajo |
+
+### Hallazgos
+
+1. **`minimatch` (moderada, ReDoS)** dentro de `@expo/fingerprint`, una herramienta de build de Expo.
+   - Riesgo real: muy bajo. No va dentro de la app; solo se ejecuta en tu PC con patrones que controlamos nosotros.
+   - `npm audit fix --force` propone bajar Expo a la versión 52, que rompería el proyecto. **Decisión: aceptar**
+     y revisar cuando Expo publique un parche (`npx expo install --fix`).
+2. **Las reglas `deny` de Claude solo bloquean la herramienta `Read`**: un comando de terminal (`cat .env`) podría
+   leer el archivo. Mitigación: la regla está escrita en `CLAUDE.md` y Claude no debe leer `.env` por ningún medio.
+3. **Para la fase 2**: la sesión de Supabase se guardará en el almacenamiento del móvil. Es lo estándar en apps
+   Expo; los tokens caducan y se renuevan. Se valorará `expo-secure-store` si se guardan datos más sensibles.

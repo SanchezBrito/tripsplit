@@ -1,6 +1,6 @@
 # Progreso
 
-## Fase 1 — Setup (en curso: falta la revisión de seguridad)
+## Fase 1 — Setup ✅ (cerrada el 2026-12-01)
 
 - [x] Entorno comprobado (Node 26, npm 11, Git 2.56) y plugins (Expo, Supabase, frontend-design)
 - [x] Proyecto Expo SDK 58 + TS + Expo Router, estructura de carpetas
@@ -12,7 +12,8 @@
 - [x] Sistema de diseño en `src/theme/` + componentes + pantalla de prueba con datos de ejemplo
 - [x] Probado en iPhone con Expo Go (cuenta de Expo creada, `npx expo login`)
 - [x] Pantalla de Ajustes (tocar el avatar): idioma y moneda preferida, guardados en el móvil
-- [ ] **Siguiente:** `/security-review` de la fase y cerrar la fase 1
+- [x] Ajustes rediseñados con desplegables y banderas; francés añadido (4 idiomas)
+- [x] Revisión de seguridad (ver `docs/SECURITY.md`)
 
 ## Fase 2 — Auth + Home
 
