@@ -34,6 +34,8 @@
 
 ## Fase 4 — Gastos y balances
 
+- [x] Lógica de repartos (iguales, porcentajes, importes) y mínimo de transferencias, con tests
+
 - [ ] Conversión a la moneda preferida con Frankfurter (tipos del BCE), guardando el tipo del día del gasto
 
 ## Fase 5 — Globo 3D

@@ -120,3 +120,15 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
 - **Elegido:** `grant update (display_name, avatar_url, preferred_language, preferred_currency)` en vez de `grant update`.
 - **Por qué:** aunque la política RLS ya limita la fila, así ni siquiera tu propio usuario puede cambiar `id` o `created_at`.
   Defensa en profundidad: RLS decide **qué filas**, los grants deciden **qué columnas**.
+
+## 020 — Repartos y "quién debe a quién" (lógica pura, fase 4)
+
+- **Repartos** (`src/features/expenses/split.ts`): todo en enteros. Los céntimos sobrantes se reparten con el
+  **método del resto mayor**, así la suma de las partes es siempre exactamente el total (10 € entre 3 = 3,34 + 3,33 + 3,33).
+  Los porcentajes van en **puntos básicos** (33,33 % = 3333) para que sumen exactamente 10 000 sin decimales.
+- **Mínimo de transferencias** (`settle-up.ts`): el método típico ("el que más debe paga al que más se le debe")
+  usa como mucho n − 1 transferencias, pero **no siempre el mínimo**. El mínimo real = personas − (máximo número de
+  subgrupos cuyos saldos suman 0). Encontrarlo es NP-difícil, pero con **programación dinámica sobre máscaras de bits**
+  (2^n estados) es instantáneo para grupos de viaje (hasta 16 personas con saldo pendiente). Por encima, se usa el voraz.
+- **Tests**: casos concretos, el ejemplo donde el voraz falla (4 vs 3 transferencias) y 200 casos aleatorios que
+  comprueban que todo el mundo queda a 0.
