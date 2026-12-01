@@ -24,7 +24,7 @@
 - [x] Home con estado vacío para usuarios reales y datos de ejemplo en modo demo
 - [x] Preferencias sincronizadas con el perfil
 - [ ] **Siguiente (Alex):** crear el proyecto de Supabase y pegar las claves en `.env`
-- [ ] Aplicar la migración (`npx supabase link` + `npx supabase db push`) y probar registro/login en el iPhone
+- [ ] Aplicar la migración (`npx supabase link` + `npx supabase db push --remote`; la CLI 3.x apunta a local por defecto) y probar registro/login en el iPhone
 - [ ] `supabase db advisors` y cerrar la revisión de seguridad de la fase 2
 
 ## Fase 3 — Viajes y bloques
