@@ -34,7 +34,7 @@ Alcance: todo el repositorio (código, configuración, dependencias e historial 
 
 | Acción            | Quién               | Regla                                                                                                                                        |
 | ----------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Leer (`select`)   | Usuarios con sesión | Solo su propio perfil: `auth.uid() = id`                                                                                                     |
+| Leer (`select`)   | Usuarios con sesión | Su propio perfil **y el de quien comparte viaje contigo** (`private.shares_trip_with(id)`)                                                   |
 | Editar (`update`) | Usuarios con sesión | Solo su propio perfil (`USING` + `WITH CHECK`), y solo las columnas `display_name`, `avatar_url`, `preferred_language`, `preferred_currency` |
 | Crear (`insert`)  | Nadie desde la app  | Lo crea el trigger `on_auth_user_created` al registrarse                                                                                     |
 | Borrar (`delete`) | Nadie desde la app  | Se borra en cascada al eliminar el usuario de Auth                                                                                           |
@@ -44,7 +44,51 @@ Alcance: todo el repositorio (código, configuración, dependencias e historial 
   `search_path = ''`, solo inserta la fila del usuario recién creado y nadie puede ejecutarla directamente.
 - `raw_user_meta_data` (editable por el usuario) solo se usa como nombre inicial, recortado a 50 caracteres,
   **nunca** para decidir permisos.
-- Pendiente (fase 3): política para leer el perfil de las personas con las que compartes un viaje.
+- Desde la fase 3, tus compañeros de viaje ven tu nombre y también tu idioma y moneda preferidos (no es información sensible).
+
+### Funciones auxiliares (esquema `private`, migración `20261201213507_create_trips.sql`)
+
+`private.is_trip_member(trip)`, `private.is_trip_owner(trip)` y `private.shares_trip_with(user)` responden **solo
+sobre el usuario actual** y devuelven un booleano. Son `SECURITY DEFINER` para que la política de `trip_members`
+pueda mirar `trip_members` sin llamarse a sí misma en bucle (recursión infinita). Viven en un esquema que la API no
+expone, así que no se pueden llamar por HTTP.
+
+### `trips`
+
+| Acción   | Quién               | Regla                                                                                |
+| -------- | ------------------- | ------------------------------------------------------------------------------------ |
+| Leer     | Miembros del viaje  | `is_trip_member(id)` (o quien lo creó, para que `insert … returning` funcione)       |
+| Crear    | Usuarios con sesión | Solo a tu nombre: `created_by = auth.uid()`. Un trigger te añade como `owner`        |
+| Editar   | Solo quien organiza | `is_trip_owner(id)` en `USING` y `WITH CHECK`; solo las columnas de datos del viaje  |
+| Borrar   | Solo quien organiza | `is_trip_owner(id)`. Miembros y bloques se borran en cascada                         |
+| Columnas | Nadie desde la app  | `invite_code`, `created_by`, `id` y fechas de control no tienen permiso de escritura |
+
+### `trip_members`
+
+| Acción | Quién                     | Regla                                                                                  |
+| ------ | ------------------------- | -------------------------------------------------------------------------------------- |
+| Leer   | Miembros del viaje        | Ves a las personas de tus viajes                                                       |
+| Crear  | Nadie directamente        | Solo el trigger (owner) y `join_trip(code)` (member)                                   |
+| Editar | Nadie                     | Sin permiso de `update`: nadie puede ascenderse a `owner`                              |
+| Borrar | Tú mismo o quien organiza | Solo filas `member`: puedes salir o te pueden quitar; el `owner` borra el viaje entero |
+
+### `budget_blocks`
+
+| Acción                         | Quién              | Regla                                                                             |
+| ------------------------------ | ------------------ | --------------------------------------------------------------------------------- |
+| Leer / crear / editar / borrar | Miembros del viaje | `is_trip_member(trip_id)`; `trip_id` no se puede cambiar (sin permiso de columna) |
+
+### `join_trip(code)` (RPC)
+
+`SECURITY DEFINER` porque antes de unirte la RLS te oculta el viaje. Solo añade **al propio usuario** como
+`member`, solo devuelve el id del viaje y `anon` no puede llamarla. El código tiene 10 caracteres hexadecimales
+(unos 1,1 billones de combinaciones).
+
+### Tests
+
+`supabase/tests/trips_rls.test.sql` (`npm run db:test`) crea 3 usuarios falsos dentro de una transacción que se
+deshace al final y comprueba más de 30 reglas: un extraño no ve nada, un miembro no puede editar el viaje ni
+ascenderse, nadie mueve un bloque a otro viaje, al salir pierdes el acceso, `anon` no puede ni preguntar… Todas pasan.
 
 ## Revisión — Fase 2 (2026-12-01, cerrada)
 
@@ -61,6 +105,25 @@ Alcance: todo el repositorio (código, configuración, dependencias e historial 
 | `supabase db advisors --remote`: sin errores; 1 aviso (ver abajo)                                  | ✅                            |
 
 **Aviso aceptado:** _Leaked Password Protection Disabled_ (comprobar contraseñas filtradas contra HaveIBeenPwned). Es una función de los planes de pago de Supabase. Mitigación actual: mínimo 8 caracteres con letras y números en cliente y servidor. Activarla si el proyecto pasa a un plan de pago.
+
+## Revisión — Fase 3 (2026-12-01)
+
+| Comprobación                                                                                        | Resultado |
+| --------------------------------------------------------------------------------------------------- | --------- |
+| RLS activado en `trips`, `trip_members`, `budget_blocks` + permisos por columna                     | ✅        |
+| Tests de RLS contra el proyecto real (`npm run db:test`)                                            | ✅        |
+| Realtime aplica las mismas políticas: cada usuario solo recibe cambios de sus viajes                | ✅        |
+| Entradas validadas con Zod (formularios) y `check` en la BD (longitudes, fechas, importes, monedas) | ✅        |
+| Respuestas del buscador de destinos validadas con Zod; solo se envía el texto buscado               | ✅        |
+| `supabase db advisors`: arreglados un índice y políticas duplicadas (`tune_trips_policies`)         | ✅        |
+
+**Avisos aceptados:**
+
+- _authenticated_security_definer_function_executable_ en `join_trip`: es intencionado (ver arriba).
+- _Leaked Password Protection_: igual que en la fase 2 (plan de pago).
+- Un código de invitación no caduca: quien lo tenga puede unirse. Mejora futura: que quien organiza pueda regenerarlo.
+- Si quien organiza borra su cuenta, el viaje se borra en cascada. Mejora futura: traspasar la organización.
+- El buscador usa la API gratuita de Open-Meteo (uso no comercial). Si la app se publicara, cambiar de plan o de proveedor.
 
 ## Globo 3D (fase 5)
 

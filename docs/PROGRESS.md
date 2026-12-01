@@ -28,10 +28,19 @@
 - [x] Registro + confirmación por email + login probados en el iPhone
 - [x] `supabase db advisors --remote` y revisión de seguridad cerrada (ver `docs/SECURITY.md`)
 
-## Fase 3 — Viajes y bloques
+## Fase 3 — Viajes y bloques ✅ (falta probarla en el iPhone)
 
-- [ ] CRUD compartido y en tiempo real
-- [ ] Portada personalizable de cada viaje (foto propia o fondo prediseñado)
+- [x] Tablas `trips`, `trip_members` y `budget_blocks` con RLS, permisos por columna y Realtime
+- [x] Tests de RLS en SQL (`npm run db:test`) pasando contra el proyecto real
+- [x] Crear viaje: buscador de destino, nombre automático, calendario de fechas, moneda local sugerida, portada
+- [x] Detalle del viaje: portada, presupuesto total, bloques por categoría, personas, invitar con código
+- [x] Editar / borrar viaje (owner), salir del viaje (member), unirse con código
+- [x] Bloques de presupuesto: crear, editar y borrar (todos los miembros)
+- [x] Tiempo real: los cambios de otros aparecen solos
+- [x] Home con viajes reales, esqueletos de carga y estado de error; el globo gira al destino que abres
+- [x] Revisión de seguridad + advisors (ver `docs/SECURITY.md`)
+- [ ] **Siguiente (Alex):** probar en el iPhone con otra cuenta (crear viaje, invitar, unirse, editar bloques a la vez)
+- [ ] Más adelante: foto propia de portada (Storage), regenerar el código de invitación, quitar miembros desde la app
 
 ## Fase 4 — Gastos y balances
 
@@ -44,7 +53,7 @@
 - [x] Globo `globe.gl` con textura NASA, atmósfera, destinos con anillos ámbar, giro automático y con el dedo
 - [x] Al tocar una tarjeta de viaje, el globo vuela hasta el destino
 - [ ] **Probar en el iPhone** (rendimiento de WebGL en Expo Go)
-- [ ] Buscador de destino al crear viaje + animación de giro (necesita la fase 3)
+- [x] Buscador de destino al crear viaje (fase 3); el globo gira al viaje que abres
 
 ## Fase 7 — Pulido
 

@@ -81,6 +81,12 @@ Las fuentes son archivos estáticos por peso: el peso se elige con `fontFamily`,
 | `Button`                | Variantes `primary` / `glass`, tamaños `md` / `lg`, icono, `loading` (el texto "respira", sin spinner) |
 | `SegmentedControl`      | Opciones excluyentes con una píldora de cristal que se desliza                                         |
 | `TextField`             | Label + campo de cristal, icono que se ilumina al enfocar, `trailing`                                  |
+| `TripCover`             | Arte SVG de fondo de un viaje (5 portadas con la paleta)                                               |
+| `CoverPicker`           | Tira de miniaturas de portada; la elegida con marco ámbar                                              |
+| `DateRangePicker`       | Calendario mensual: primer toque ida, segundo vuelta; banda de cristal                                 |
+| `ChoiceChips`           | Píldoras con icono; la elegida en ámbar (categorías)                                                   |
+| `Skeleton`              | Placeholders que "respiran" mientras cargan los datos                                                  |
+| `ScreenHeader`          | Título grande + botón cerrar (modal) o volver                                                          |
 | `EdgeFade`              | Funde el borde inferior de una imagen (el globo) con la noche                                          |
 | `IconButton`            | Botón cuadrado solo-icono (`glass` / `accent`), label obligatorio                                      |
 | `Avatar`, `AvatarStack` | Iniciales sobre color estable; pila con "+N"                                                           |

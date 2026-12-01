@@ -146,3 +146,40 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
   Mejora futura: empaquetar la textura en la app.
 - **Tipos:** los tipos de `react-native-webview` 14 se rompen con React Native 0.88 (`props: never`), así que
   `globe.tsx` declara solo las props que usamos. Revisar al actualizar la librería.
+
+## 022 — Permisos de viaje: el owner edita el viaje, todos editan el presupuesto
+
+- **Elegido:** solo quien organiza (`owner`) cambia nombre, destino, fechas, moneda o portada, y solo esa persona
+  borra el viaje. Cualquier miembro puede crear, editar y borrar bloques de presupuesto.
+- **Por qué:** el presupuesto es cosa de todos; los datos base del viaje, no. Evita que alguien cambie la moneda o
+  borre el viaje por accidente.
+- Las comprobaciones viven en funciones `private.*` `SECURITY DEFINER` para evitar la recursión infinita de RLS
+  (una política de `trip_members` que consulta `trip_members`).
+
+## 023 — Invitaciones con código en vez de email o enlace
+
+- **Elegido:** cada viaje tiene un `invite_code` de 10 caracteres generado por la BD; se comparte con el menú nativo
+  (`Share`) y se canjea con la RPC `join_trip`.
+- **Alternativas:** invitar por email (hay que enviar correos y el invitado debe tener cuenta), enlaces profundos
+  (en Expo Go la URL `exp://` cambia según la red; con una build propia se podrá usar `tripsplit://join?code=`).
+- **Por qué:** funciona hoy en Expo Go, por WhatsApp o donde sea, y es fácil de entender.
+
+## 024 — Buscador de destinos con Open-Meteo
+
+- **Elegido:** API de geocodificación de Open-Meteo: gratis, sin clave y con nombres en el idioma del usuario.
+- **Alternativas:** Google Places / Mapbox (necesitan clave y facturación), lista fija de ciudades (se queda corta).
+- **Coste:** uso no comercial. Si TripSplit se publicara, cambiar de proveedor (el código está aislado en `search.ts`).
+
+## 025 — Portadas dibujadas en SVG
+
+- **Elegido:** 5 portadas (`route`, `dusk`, `aurora`, `ember`, `stars`) dibujadas con `react-native-svg` y la
+  paleta de la app. En la BD solo se guarda la clave, validada con un `check`.
+- **Por qué:** pesan 0 KB, son coherentes con el diseño y funcionan sin conexión. Las fotos propias
+  (Supabase Storage + `expo-image-picker`) quedan para el pulido.
+
+## 026 — Tests de RLS en SQL contra el proyecto real
+
+- **Elegido:** `supabase/tests/trips_rls.test.sql` crea usuarios falsos, actúa como cada uno
+  (`set local role authenticated` + `request.jwt.claims`) y comprueba con `assert`. Todo va dentro de una
+  transacción que acaba en `rollback`, así que no deja rastro.
+- **Por qué:** sin Docker no hay base de datos local; así las políticas se prueban de verdad antes de cada cambio.
