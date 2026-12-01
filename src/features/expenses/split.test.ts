@@ -1,6 +1,13 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { splitByAmounts, splitByPercentages, splitEqually, SplitError, type Share } from './split';
+import {
+  splitByAmounts,
+  splitByPercentages,
+  splitEqually,
+  SplitError,
+  splitProportionally,
+  type Share,
+} from './split';
 
 const total = (shares: Share[]) => shares.reduce((sum, share) => sum + share.amount, 0);
 
@@ -71,5 +78,32 @@ describe('splitByAmounts', () => {
         { userId: 'b', amount: 400 },
       ]),
     ).toThrow(expect.objectContaining({ key: 'split.errors.amountsMustSumTotal' }));
+  });
+});
+
+describe('splitProportionally', () => {
+  it('keeps the proportions and adds up exactly to the new total', () => {
+    // 1000 JPY split 700 / 300 becomes 6,20 € split 70 % / 30 %.
+    const shares = splitProportionally(620, [
+      { userId: 'a', amount: 700 },
+      { userId: 'b', amount: 300 },
+    ]);
+    expect(shares).toEqual([
+      { userId: 'a', amount: 434 },
+      { userId: 'b', amount: 186 },
+    ]);
+  });
+
+  it('never loses a cent', () => {
+    const shares = splitProportionally(100, [
+      { userId: 'a', amount: 1 },
+      { userId: 'b', amount: 1 },
+      { userId: 'c', amount: 1 },
+    ]);
+    expect(shares.reduce((sum, share) => sum + share.amount, 0)).toBe(100);
+  });
+
+  it('needs at least one positive weight', () => {
+    expect(() => splitProportionally(100, [{ userId: 'a', amount: 0 }])).toThrow(SplitError);
   });
 });

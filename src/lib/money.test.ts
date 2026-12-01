@@ -6,6 +6,7 @@ import {
   formatMoney,
   fromMinorUnits,
   parseAmountInput,
+  convertMinor,
   toMinorUnits,
 } from './money';
 
@@ -82,5 +83,17 @@ describe('formatAmountInput', () => {
     expect(formatAmountInput(65050, 'EUR', 'es')).toBe('650,5');
     expect(parseAmountInput(formatAmountInput(65050, 'EUR', 'es'), 'EUR')).toBe(65050);
     expect(formatAmountInput(150000, 'EUR', 'en')).toBe('1500');
+  });
+});
+
+describe('convertMinor', () => {
+  it('converts between currencies with different decimals', () => {
+    expect(convertMinor(100000, 'JPY', 'EUR', 0.0062)).toBe(62000);
+    expect(convertMinor(1000, 'EUR', 'JPY', 161.5)).toBe(1615);
+    expect(convertMinor(1234, 'EUR', 'USD', 1.08)).toBe(1333);
+  });
+
+  it('keeps the amount when the currency is the same', () => {
+    expect(convertMinor(999, 'EUR', 'EUR', 3)).toBe(999);
   });
 });

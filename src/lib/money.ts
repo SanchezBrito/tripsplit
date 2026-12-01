@@ -70,3 +70,12 @@ export function formatAmountInput(minor: number, currency: string, locale: strin
     maximumFractionDigits: currencyDecimals(currency),
   }).format(fromMinorUnits(minor, currency));
 }
+
+/**
+ * Converts minor units between currencies with a rate (1 `from` = rate `to`), rounding
+ * to the nearest minor unit of the target: (1000 JPY, rate 0.0062 EUR) -> 620 cents.
+ */
+export function convertMinor(minor: number, from: string, to: string, rate: number): number {
+  if (from === to) return minor;
+  return Math.round(fromMinorUnits(minor, from) * rate * 10 ** currencyDecimals(to));
+}

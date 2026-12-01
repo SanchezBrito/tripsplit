@@ -102,3 +102,23 @@ export function splitByAmounts(total: number, parts: readonly Share[]): Share[] 
   if (!valid || sum !== total) throw new SplitError('split.errors.amountsMustSumTotal');
   return parts.map((part) => ({ ...part }));
 }
+
+/**
+ * Splits a total in proportion to some weights, without losing a cent. Used to move a
+ * split typed in one currency (the receipt) into another (the trip): the shares keep
+ * their proportions and still add up exactly to the converted total.
+ */
+export function splitProportionally(total: number, weights: readonly Share[]): Share[] {
+  assertValidTotal(total);
+  assertUnique(weights.map((weight) => weight.userId));
+  const valid = weights.every(
+    (weight) => Number.isSafeInteger(weight.amount) && weight.amount >= 0,
+  );
+  const sum = weights.reduce((acc, weight) => acc + weight.amount, 0);
+  if (!valid || sum <= 0) throw new SplitError('split.errors.noParticipants');
+  return distribute(
+    total,
+    weights.map((weight) => weight.userId),
+    weights.map((weight) => weight.amount),
+  );
+}
