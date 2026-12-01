@@ -183,3 +183,25 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
   (`set local role authenticated` + `request.jwt.claims`) y comprueba con `assert`. Todo va dentro de una
   transacción que acaba en `rollback`, así que no deja rastro.
 - **Por qué:** sin Docker no hay base de datos local; así las políticas se prueban de verdad antes de cada cambio.
+
+## 027 — Gastos multimoneda: se guarda el cambio del día
+
+- **Elegido:** cada gasto guarda su importe en la moneda del ticket, el importe en la moneda del viaje y el tipo de
+  cambio usado (del día del gasto, BCE vía Frankfurter). Saldos y presupuesto se calculan en la moneda del viaje.
+- **Alternativa:** convertir siempre al cambio actual. Los saldos cambiarían solos cada día: confuso e injusto.
+- **Al editar** un gasto sin cambiar la moneda se mantiene el cambio guardado.
+
+## 028 — "Las partes suman el total" lo garantiza la base de datos
+
+- **Elegido:** _constraint trigger_ `deferrable initially deferred` en `expenses` y `expense_shares`, más la RPC
+  `save_expense` (`SECURITY INVOKER`) que escribe todo en una transacción.
+- **Alternativa:** RPC `SECURITY DEFINER` sin permisos directos sobre las tablas. Funciona, pero salta la RLS y hay
+  que repetir las comprobaciones a mano. Con _invoker_ + triggers, la regla se cumple venga de donde venga la escritura.
+- **Peso (`weight`):** cada parte guarda lo que se escribió (1, puntos básicos o importe del ticket) para que el
+  formulario se pueda reabrir tal cual.
+
+## 029 — Conversión a la moneda preferida solo para mostrar
+
+- **Elegido:** `<ConvertedAmount>` muestra "≈ 13,33 $" con el cambio de hoy junto al presupuesto y al gastado.
+  No se guarda nada: es orientativo.
+- **Por qué:** cada persona del grupo puede tener otra moneda preferida; los datos guardados son de todos.

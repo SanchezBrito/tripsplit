@@ -42,11 +42,14 @@
 - [ ] **Siguiente (Alex):** probar en el iPhone con otra cuenta (crear viaje, invitar, unirse, editar bloques a la vez)
 - [ ] Más adelante: foto propia de portada (Storage), regenerar el código de invitación, quitar miembros desde la app
 
-## Fase 4 — Gastos y balances
+## Fase 4 — Gastos y balances ✅ (falta probarla en el iPhone)
 
 - [x] Lógica de repartos (iguales, porcentajes, importes) y mínimo de transferencias, con tests
-
-- [ ] Conversión a la moneda preferida con Frankfurter (tipos del BCE), guardando el tipo del día del gasto
+- [x] Tablas `expenses` y `expense_shares` con RLS, triggers de integridad y RPC `save_expense`; tests SQL
+- [x] Formulario de gasto: importe, moneda del ticket, concepto, quién pagó, reparto, bloque y fecha
+- [x] Gastos en otra moneda convertidos al cambio del día (Frankfurter / BCE), guardando el cambio
+- [x] Saldos por persona, "para quedar en paz" con el mínimo de transferencias y lista de gastos
+- [x] Gastado por bloque con barra de progreso; "≈" en la moneda preferida en tarjetas y presupuesto
 
 ## Fase 5 — Globo 3D (prototipo hecho)
 

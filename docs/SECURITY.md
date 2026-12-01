@@ -90,6 +90,27 @@ expone, así que no se pueden llamar por HTTP.
 deshace al final y comprueba más de 30 reglas: un extraño no ve nada, un miembro no puede editar el viaje ni
 ascenderse, nadie mueve un bloque a otro viaje, al salir pierdes el acceso, `anon` no puede ni preguntar… Todas pasan.
 
+### `expenses` y `expense_shares` (migración `20261201223714_create_expenses.sql`)
+
+| Acción                         | Quién              | Regla                                                                             |
+| ------------------------------ | ------------------ | --------------------------------------------------------------------------------- |
+| Leer / crear / editar / borrar | Miembros del viaje | `is_trip_member(trip_id)`; las partes, con `can_access_expense(expense_id)`       |
+| Crear                          | Miembros           | `created_by = auth.uid()` (se rellena solo; no hay permiso para escribirlo)       |
+| Columnas                       | Nadie              | `trip_id` de un gasto no se puede cambiar; las partes no se editan, se reemplazan |
+
+**Integridad (triggers, protegen cualquier camino, no solo la app):**
+
+- Quien paga y cada persona con una parte **tienen que ser miembros del viaje**.
+- El bloque elegido tiene que ser **del mismo viaje**.
+- **Las partes suman exactamente el total** del gasto. Es un _constraint trigger_ diferido: se comprueba al
+  hacer COMMIT, así el gasto y sus partes se pueden escribir en varias sentencias dentro de una transacción.
+- `save_expense` es `SECURITY INVOKER`: escribe gasto + partes en una sola transacción con los permisos de
+  quien llama, así que la RLS y los triggers se aplican igual que en una llamada directa.
+
+**Limitaciones conocidas:** el tipo de cambio lo calcula la app (Frankfurter); un miembro malicioso podría guardar
+un cambio falso. Entre amigos es aceptable; se ve en el gasto (importe original y convertido). Borrar una cuenta
+con gastos fallaría por la regla de las partes (no existe esa función todavía).
+
 ## Revisión — Fase 2 (2026-12-01, cerrada)
 
 | Comprobación                                                                                       | Resultado                     |
@@ -124,6 +145,16 @@ ascenderse, nadie mueve un bloque a otro viaje, al salir pierdes el acceso, `ano
 - Un código de invitación no caduca: quien lo tenga puede unirse. Mejora futura: que quien organiza pueda regenerarlo.
 - Si quien organiza borra su cuenta, el viaje se borra en cascada. Mejora futura: traspasar la organización.
 - El buscador usa la API gratuita de Open-Meteo (uso no comercial). Si la app se publicara, cambiar de plan o de proveedor.
+
+## Revisión — Fase 4 (2026-12-01)
+
+| Comprobación                                                                                                       | Resultado |
+| ------------------------------------------------------------------------------------------------------------------ | --------- |
+| RLS + permisos por columna en `expenses` y `expense_shares`                                                        | ✅        |
+| Tests SQL (`supabase/tests/expenses_rls.test.sql`): partes que no suman, personas o bloques ajenos, extraños, anon | ✅        |
+| Respuestas de Frankfurter validadas con Zod; solo se envían códigos de moneda y una fecha                          | ✅        |
+| Importes como enteros en unidades mínimas; repartos sin perder céntimos (tests)                                    | ✅        |
+| `supabase db advisors`: sin avisos nuevos (solo índices aún sin usar)                                              | ✅        |
 
 ## Globo 3D (fase 5)
 

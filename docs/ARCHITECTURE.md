@@ -19,24 +19,24 @@ tripsplit/
 └── docs/               # El "cerebro" del proyecto
 ```
 
-## Modelo de datos (`profiles`, `trips`, `trip_members` y `budget_blocks` creadas; el resto, propuesta para la fase 4)
+## Modelo de datos (todas creadas salvo `receipts`, fase 6)
 
-| Tabla            | Para qué                              | Campos clave                                                                                                                                   |
-| ---------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `profiles`       | Datos públicos del usuario            | `id` (= `auth.users.id`), `display_name`, `avatar_url`, `preferred_language`, `preferred_currency`                                             |
-| `trips`          | Un viaje                              | `id`, `name`, `destination_name`, `country_code`, `lat`, `lng`, `start_date`, `end_date`, `currency`, `cover`, `invite_code`, `created_by`     |
-| `trip_members`   | Quién participa en cada viaje         | `trip_id`, `user_id`, `role` (`owner`/`member`)                                                                                                |
-| `budget_blocks`  | Bloques de presupuesto                | `id`, `trip_id`, `name`, `category` (lodging, transport, food, activities, shopping, other), `amount_minor`, `position`                        |
-| `expenses`       | Un gasto                              | `id`, `trip_id`, `block_id` (nullable), `paid_by`, `amount_cents`, `is_shared`, `split_mode` (equal/percent/amount), `description`, `spent_at` |
-| `expense_shares` | Cuánto le toca a cada uno de un gasto | `expense_id`, `user_id`, `share_cents`                                                                                                         |
-| `receipts`       | Fotos de tickets (fase 6)             | `id`, `trip_id`, `storage_path`, `parsed_items` (jsonb)                                                                                        |
+| Tabla            | Para qué                              | Campos clave                                                                                                                                                           |
+| ---------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `profiles`       | Datos públicos del usuario            | `id` (= `auth.users.id`), `display_name`, `avatar_url`, `preferred_language`, `preferred_currency`                                                                     |
+| `trips`          | Un viaje                              | `id`, `name`, `destination_name`, `country_code`, `lat`, `lng`, `start_date`, `end_date`, `currency`, `cover`, `invite_code`, `created_by`                             |
+| `trip_members`   | Quién participa en cada viaje         | `trip_id`, `user_id`, `role` (`owner`/`member`)                                                                                                                        |
+| `budget_blocks`  | Bloques de presupuesto                | `id`, `trip_id`, `name`, `category` (lodging, transport, food, activities, shopping, other), `amount_minor`, `position`                                                |
+| `expenses`       | Un gasto                              | `id`, `trip_id`, `block_id`, `paid_by`, `description`, `amount_minor` + `currency` (ticket), `trip_amount_minor` + `rate` (moneda del viaje), `split_mode`, `spent_on` |
+| `expense_shares` | Cuánto le toca a cada uno de un gasto | `expense_id`, `user_id`, `share_minor` (moneda del viaje), `weight` (lo que se escribió: 1, puntos básicos o importe)                                                  |
+| `receipts`       | Fotos de tickets (fase 6)             | `id`, `trip_id`, `storage_path`, `parsed_items` (jsonb)                                                                                                                |
 
 Relaciones: un `trip` tiene muchos `trip_members`, `budget_blocks` y `expenses`. Un `expense` tiene muchos `expense_shares`.
 
 **Regla de oro de RLS:** un usuario solo puede leer/escribir filas de viajes donde existe `trip_members(trip_id, auth.uid())`.
 
 **Dinero:** todos los importes son `bigint` en unidades mínimas de la moneda del viaje (`amount_minor`), con `check` de rango.
-La suma de `expense_shares.share_cents` de un gasto debe ser igual a `expenses.amount_cents`.
+La suma de `expense_shares.share_minor` de un gasto es siempre igual a `expenses.trip_amount_minor` (lo comprueba la BD).
 
 ## Flujo de datos
 
@@ -87,3 +87,24 @@ src/app/join.tsx              Modal: unirse con código (RPC join_trip)
 - Una sola consulta trae el viaje con sus miembros (con sus nombres) y sus bloques: PostgREST sigue las claves foráneas.
 - `src/features/destinations/`: buscador con la API de geocodificación de Open-Meteo (sin clave), con debounce y caché.
 - El globo recibe los destinos nuevos con `setPoints` sin recargar la página.
+
+## Gastos y saldos (fase 4)
+
+```
+src/app/trips/[id]/expense.tsx     Modal: crear / editar / borrar gasto (?expenseId=)
+src/features/expenses/
+  split.ts, settle-up.ts           Lógica pura: repartos sin perder céntimos y mínimo de transferencias
+  build-shares.ts                  Formulario → partes en la moneda del viaje (+ peso para poder editar)
+  split-state.ts, split-editor.tsx Estado y UI del reparto (iguales / % / importes)
+  trip-expenses.tsx                Sección del viaje: añadir, saldos, "para quedar en paz", lista
+  api.ts, use-expenses.ts          Supabase (RPC save_expense) + TanStack Query
+src/features/rates/                Tipos de cambio del BCE (Frankfurter) + <ConvertedAmount>
+```
+
+**Un gasto en otra moneda** (100 USD en un viaje en euros):
+
+1. Se busca el cambio del día del gasto (`useRate`, caché de 12 h).
+2. `trip_amount_minor = convertMinor(amount_minor, USD, EUR, rate)`.
+3. El reparto se calcula en la moneda del ticket y se lleva a euros con `splitProportionally`, que mantiene las
+   proporciones y suma exactamente el total convertido.
+4. Se guardan el importe original, el convertido y el cambio usado: el saldo no cambia aunque el euro suba mañana.
