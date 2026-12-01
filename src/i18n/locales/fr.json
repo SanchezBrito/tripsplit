@@ -249,5 +249,28 @@
       "amountsMustSumTotal": "Les montants doivent totaliser la dépense.",
       "duplicateParticipant": "Une personne apparaît deux fois."
     }
+  },
+  "receipts": {
+    "scan": "Ticket",
+    "title": "Scanner un ticket",
+    "intro": "Prenez le ticket en photo et l'IA lira chaque ligne. Touchez ensuite qui a pris quoi.",
+    "takePhoto": "Prendre une photo",
+    "fromLibrary": "Choisir dans la galerie",
+    "privacy": "La photo n'est pas conservée : elle sert seulement à lire le ticket.",
+    "reading": "Lecture du ticket…",
+    "printedTotal": "Le ticket indique {{total}} : vérifiez les lignes.",
+    "assignHint": "Touchez les avatars pour ajouter ou retirer qui a pris chaque article.",
+    "perPerson": "Part de chacun",
+    "save": "Enregistrer la dépense",
+    "defaultDescription": "Ticket",
+    "errors": {
+      "demo": "Impossible de scanner des tickets en mode démo.",
+      "unreadable": "Impossible de lire le ticket. Essayez une autre photo, droite et bien éclairée.",
+      "dailyLimit": "Vous avez atteint la limite de tickets du jour. Vous pouvez ajouter la dépense à la main.",
+      "notConfigured": "Le scanner n'est pas encore activé sur le serveur.",
+      "permission": "Pas d'accès à l'appareil photo. Autorisez-le dans les réglages ou choisissez une photo dans la galerie.",
+      "nothingAssigned": "Attribuez au moins une ligne à quelqu’un.",
+      "generic": "Échec du scan. Vérifiez votre connexion et réessayez."
+    }
   }
 }

@@ -249,5 +249,28 @@
       "amountsMustSumTotal": "Los importes tienen que sumar el total del gasto.",
       "duplicateParticipant": "Hay una persona repetida."
     }
+  },
+  "receipts": {
+    "scan": "Ticket",
+    "title": "Escanear ticket",
+    "intro": "Haz una foto al ticket y la IA leerá cada línea. Luego tocas quién ha tomado qué.",
+    "takePhoto": "Hacer foto",
+    "fromLibrary": "Elegir de la galería",
+    "privacy": "La foto no se guarda: solo se usa para leer el ticket.",
+    "reading": "Leyendo el ticket…",
+    "printedTotal": "El ticket dice {{total}}: revisa las líneas.",
+    "assignHint": "Toca los avatares para quitar o poner a quien ha tomado cada cosa.",
+    "perPerson": "A cada uno le toca",
+    "save": "Guardar gasto",
+    "defaultDescription": "Ticket",
+    "errors": {
+      "demo": "En modo demo no se pueden escanear tickets.",
+      "unreadable": "No se ha podido leer el ticket. Prueba con otra foto, recta y con buena luz.",
+      "dailyLimit": "Has llegado al límite de tickets de hoy. Puedes añadir el gasto a mano.",
+      "notConfigured": "El escáner todavía no está activado en el servidor.",
+      "permission": "Sin permiso para usar la cámara. Actívalo en los ajustes del móvil o elige una foto de la galería.",
+      "nothingAssigned": "Asigna al menos una línea a alguien.",
+      "generic": "No se ha podido escanear. Revisa tu conexión y vuelve a probar."
+    }
   }
 }

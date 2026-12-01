@@ -249,5 +249,28 @@
       "amountsMustSumTotal": "Amounts must add up to the total of the expense.",
       "duplicateParticipant": "Someone appears twice."
     }
+  },
+  "receipts": {
+    "scan": "Receipt",
+    "title": "Scan receipt",
+    "intro": "Take a photo of the receipt and the AI reads every line. Then tap who had what.",
+    "takePhoto": "Take photo",
+    "fromLibrary": "Choose from library",
+    "privacy": "The photo is not stored: it is only used to read the receipt.",
+    "reading": "Reading the receipt…",
+    "printedTotal": "The receipt says {{total}}: check the lines.",
+    "assignHint": "Tap the avatars to add or remove who had each item.",
+    "perPerson": "Each person pays",
+    "save": "Save expense",
+    "defaultDescription": "Receipt",
+    "errors": {
+      "demo": "Receipts can't be scanned in demo mode.",
+      "unreadable": "The receipt couldn't be read. Try another photo, straight and well lit.",
+      "dailyLimit": "You've reached today's receipt limit. You can add the expense by hand.",
+      "notConfigured": "The scanner isn't enabled on the server yet.",
+      "permission": "No permission to use the camera. Allow it in the phone settings or pick a photo from the library.",
+      "nothingAssigned": "Assign at least one line to someone.",
+      "generic": "Couldn't scan. Check your connection and try again."
+    }
   }
 }

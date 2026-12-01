@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { ArrowRight, Plus, ReceiptText } from 'lucide-react-native';
+import { ArrowRight, Plus, ReceiptText, ScanLine } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -30,7 +30,22 @@ export function ExpensesSection({ trip }: { trip: TripSummary }) {
 
   return (
     <>
-      <Button label={t('expenses.add')} icon={Plus} size="lg" onPress={addExpense} />
+      <View style={styles.actions}>
+        <Button
+          label={t('expenses.add')}
+          icon={Plus}
+          size="lg"
+          onPress={addExpense}
+          style={styles.flex}
+        />
+        <Button
+          label={t('receipts.scan')}
+          icon={ScanLine}
+          size="lg"
+          variant="glass"
+          onPress={() => router.push({ pathname: '/trips/[id]/scan', params: { id: trip.id } })}
+        />
+      </View>
       {isPending ? (
         <Skeleton>
           <SkeletonBox height={sizes.row * 3} />
@@ -195,6 +210,7 @@ function ExpenseList({ trip, expenses }: { trip: TripSummary; expenses: Expense[
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
+  actions: { flexDirection: 'row', gap: spacing.sm },
   row: {
     flexDirection: 'row',
     alignItems: 'center',

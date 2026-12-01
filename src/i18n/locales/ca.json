@@ -249,5 +249,28 @@
       "amountsMustSumTotal": "Els imports han de sumar el total de la despesa.",
       "duplicateParticipant": "Hi ha una persona repetida."
     }
+  },
+  "receipts": {
+    "scan": "Tiquet",
+    "title": "Escaneja un tiquet",
+    "intro": "Fes una foto al tiquet i la IA en llegirà cada línia. Després toques qui ha pres què.",
+    "takePhoto": "Fes una foto",
+    "fromLibrary": "Tria de la galeria",
+    "privacy": "La foto no es desa: només serveix per llegir el tiquet.",
+    "reading": "Llegint el tiquet…",
+    "printedTotal": "El tiquet diu {{total}}: revisa les línies.",
+    "assignHint": "Toca els avatars per treure o posar qui ha pres cada cosa.",
+    "perPerson": "A cadascú li toca",
+    "save": "Desa la despesa",
+    "defaultDescription": "Tiquet",
+    "errors": {
+      "demo": "En mode demo no es poden escanejar tiquets.",
+      "unreadable": "No s'ha pogut llegir el tiquet. Prova amb una altra foto, recta i amb bona llum.",
+      "dailyLimit": "Has arribat al límit de tiquets d'avui. Pots afegir la despesa a mà.",
+      "notConfigured": "L'escàner encara no està activat al servidor.",
+      "permission": "Sense permís per fer servir la càmera. Activa-ho als ajustos del mòbil o tria una foto de la galeria.",
+      "nothingAssigned": "Assigna almenys una línia a algú.",
+      "generic": "No s'ha pogut escanejar. Revisa la connexió i torna-ho a provar."
+    }
   }
 }
