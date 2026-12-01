@@ -13,6 +13,7 @@ import { AuthProvider, useAuth } from '@/features/auth/auth-provider';
 // Loads saved preferences (language, currency) as soon as the app starts.
 import '@/features/settings/preferences-store';
 import { PreferencesSync } from '@/features/settings/preferences-sync';
+import { RealtimeSync } from '@/features/trips/realtime-sync';
 import { colors } from '@/theme';
 
 // Keep the splash screen visible until fonts and session are ready, so nothing "jumps".
@@ -37,6 +38,7 @@ export default function RootLayout() {
         <AuthProvider>
           <StatusBar style="light" />
           <PreferencesSync />
+          <RealtimeSync />
           <RootNavigator />
         </AuthProvider>
       </QueryClientProvider>
@@ -66,6 +68,11 @@ function RootNavigator() {
       <Stack.Protected guard={canUseApp}>
         <Stack.Screen name="index" />
         <Stack.Screen name="settings" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="join" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="trips/new" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="trips/[id]" />
+        <Stack.Screen name="trips/[id]/edit" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="trips/[id]/block" options={{ presentation: 'modal' }} />
       </Stack.Protected>
       <Stack.Protected guard={!canUseApp}>
         <Stack.Screen name="sign-in" />

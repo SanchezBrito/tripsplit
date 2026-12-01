@@ -1,0 +1,354 @@
+import { router, useLocalSearchParams } from 'expo-router';
+import { ChevronLeft, LogOut, Pencil, Plus, Share2 } from 'lucide-react-native';
+import { ScrollView, Share, StyleSheet, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import Animated, { FadeInDown } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { Avatar } from '@/components/avatar';
+import { Button } from '@/components/button';
+import { EdgeFade } from '@/components/edge-fade';
+import { Flag } from '@/components/flag';
+import { IconButton } from '@/components/icon-button';
+import { ListGroup } from '@/components/list-group';
+import { PressableScale } from '@/components/pressable-scale';
+import { ProgressBar } from '@/components/progress-bar';
+import { Skeleton, SkeletonBox } from '@/components/skeleton';
+import { Text } from '@/components/text';
+import { TripCover } from '@/components/trip-cover';
+import { useAuth } from '@/features/auth/auth-provider';
+import { TripError } from '@/features/trips/api';
+import { CATEGORY_ICONS } from '@/features/trips/category-icons';
+import type { BudgetBlock, TripSummary } from '@/features/trips/types';
+import { useLeaveTrip, useTrip } from '@/features/trips/use-trips';
+import { confirmDestructive } from '@/lib/confirm';
+import { formatDateRange } from '@/lib/date';
+import { formatMoney } from '@/lib/money';
+import { colors, motion, radius, screenPadding, sizes, spacing } from '@/theme';
+
+const HERO_HEIGHT = 220;
+const MAX_WIDTH = 520;
+
+export default function TripScreen() {
+  const { t, i18n } = useTranslation();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const { data: trip, error, refetch, isPending } = useTrip(id);
+  const insets = useSafeAreaInsets();
+
+  const back = (
+    <View style={[styles.topBar, { top: insets.top + spacing.sm }]}>
+      <IconButton
+        icon={ChevronLeft}
+        accessibilityLabel={t('trip.back')}
+        onPress={() => router.back()}
+      />
+      {trip ? <TopActions trip={trip} /> : null}
+    </View>
+  );
+
+  if (isPending) {
+    return (
+      <View style={styles.screen}>
+        <View style={[styles.hero, { height: HERO_HEIGHT + insets.top }]} />
+        {back}
+        <View style={styles.body}>
+          <Skeleton>
+            <View style={styles.section}>
+              <SkeletonBox width="60%" height={sizes.flagLarge} />
+              <SkeletonBox width="40%" height={sizes.icon.sm} />
+              <SkeletonBox height={sizes.row * 2} />
+            </View>
+          </Skeleton>
+        </View>
+      </View>
+    );
+  }
+
+  if (!trip) {
+    const key = error instanceof TripError ? error.key : 'trips.errors.generic';
+    return (
+      <View
+        style={[styles.screen, styles.body, { paddingTop: insets.top + sizes.touchTarget * 2 }]}
+      >
+        {back}
+        <Text variant="body">{t(key)}</Text>
+        <Button label={t('home.retry')} variant="glass" onPress={() => void refetch()} />
+      </View>
+    );
+  }
+
+  return (
+    <View style={styles.screen}>
+      <ScrollView contentContainerStyle={styles.scroll}>
+        <View style={[styles.hero, { height: HERO_HEIGHT + insets.top }]}>
+          <TripCover cover={trip.cover} />
+          <EdgeFade height={HERO_HEIGHT * 0.6} />
+        </View>
+
+        <View style={styles.body}>
+          <Animated.View entering={FadeInDown.duration(motion.duration.base)} style={styles.titles}>
+            <Flag code={trip.countryCode} size={sizes.flagLarge} />
+            <Text variant="display" accessibilityRole="header">
+              {trip.name}
+            </Text>
+            <Text variant="body" color={colors.textSecondary}>
+              {trip.destinationName} ·{' '}
+              {formatDateRange(trip.startDate, trip.endDate, i18n.language)}
+            </Text>
+          </Animated.View>
+
+          <BudgetSummary trip={trip} />
+          <BlocksSection trip={trip} />
+          <PeopleSection trip={trip} />
+        </View>
+      </ScrollView>
+      {back}
+    </View>
+  );
+}
+
+function TopActions({ trip }: { trip: TripSummary }) {
+  const { t } = useTranslation();
+  if (trip.myRole !== 'owner') return null;
+  return (
+    <IconButton
+      icon={Pencil}
+      accessibilityLabel={t('trip.edit')}
+      onPress={() => router.push({ pathname: '/trips/[id]/edit', params: { id: trip.id } })}
+    />
+  );
+}
+
+function BudgetSummary({ trip }: { trip: TripSummary }) {
+  const { t, i18n } = useTranslation();
+  const money = (minor: number) => formatMoney(minor, trip.currency, i18n.language);
+  const hasBudget = trip.budgetMinor > 0;
+
+  return (
+    <View style={styles.panel}>
+      <Text variant="captionStrong" color={colors.textSecondary}>
+        {t('trip.budget')}
+      </Text>
+      <Text variant="display" color={hasBudget ? colors.textPrimary : colors.textSecondary}>
+        {hasBudget ? money(trip.budgetMinor) : t('trip.noBudgetYet')}
+      </Text>
+      {hasBudget ? (
+        <>
+          <ProgressBar progress={trip.spentMinor / trip.budgetMinor} />
+          <Text variant="caption">
+            {t('trip.spentOf', { spent: money(trip.spentMinor), budget: money(trip.budgetMinor) })}
+          </Text>
+        </>
+      ) : null}
+    </View>
+  );
+}
+
+function BlocksSection({ trip }: { trip: TripSummary }) {
+  const { t } = useTranslation();
+  const openBlock = (block?: BudgetBlock) =>
+    router.push({
+      pathname: '/trips/[id]/block',
+      params: block ? { id: trip.id, blockId: block.id } : { id: trip.id },
+    });
+
+  return (
+    <ListGroup
+      title={t('trip.blocks')}
+      footer={trip.blocks.length === 0 ? t('trip.blocksEmpty') : undefined}
+    >
+      {trip.blocks.map((block) => (
+        <BlockRow key={block.id} block={block} trip={trip} onPress={() => openBlock(block)} />
+      ))}
+      <PressableScale accessibilityRole="button" onPress={() => openBlock()} style={styles.row}>
+        <View style={[styles.iconCircle, styles.addCircle]}>
+          <Plus size={sizes.icon.sm} color={colors.onAccent} strokeWidth={2.5} />
+        </View>
+        <Text variant="bodyStrong" color={colors.accent}>
+          {t('trip.addBlock')}
+        </Text>
+      </PressableScale>
+    </ListGroup>
+  );
+}
+
+function BlockRow({
+  block,
+  trip,
+  onPress,
+}: {
+  block: BudgetBlock;
+  trip: TripSummary;
+  onPress: () => void;
+}) {
+  const { t, i18n } = useTranslation();
+  const Icon = CATEGORY_ICONS[block.category];
+  const percent =
+    trip.budgetMinor > 0 ? Math.round((block.amountMinor / trip.budgetMinor) * 100) : 0;
+  const amount = formatMoney(block.amountMinor, trip.currency, i18n.language, { compact: true });
+
+  return (
+    <PressableScale
+      haptic={false}
+      accessibilityRole="button"
+      accessibilityLabel={`${block.name}, ${amount}`}
+      onPress={onPress}
+      style={styles.row}
+    >
+      <View style={styles.iconCircle}>
+        <Icon size={sizes.icon.sm} color={colors.accent} strokeWidth={sizes.iconStroke} />
+      </View>
+      <View style={styles.flex}>
+        <Text variant="bodyStrong" numberOfLines={1}>
+          {block.name}
+        </Text>
+        <Text variant="caption">
+          {t(`blocks.categories.${block.category}`)} · {t('trip.shareOfBudget', { percent })}
+        </Text>
+      </View>
+      <Text variant="bodyStrong">{amount}</Text>
+    </PressableScale>
+  );
+}
+
+function PeopleSection({ trip }: { trip: TripSummary }) {
+  const { t } = useTranslation();
+  const { session } = useAuth();
+  const leaveTrip = useLeaveTrip();
+
+  const invite = () =>
+    void Share.share({
+      message: t('trip.inviteMessage', { name: trip.name, code: trip.inviteCode }),
+    });
+
+  const leave = async () => {
+    const confirmed = await confirmDestructive({
+      title: t('trip.leaveTitle', { name: trip.name }),
+      message: t('trip.leaveBody'),
+      confirmLabel: t('trip.leaveConfirm'),
+      cancelLabel: t('common.cancel'),
+    });
+    if (!confirmed) return;
+    await leaveTrip.mutateAsync(trip.id);
+    router.dismissTo('/');
+  };
+
+  return (
+    <>
+      <ListGroup title={t('trip.members')}>
+        {trip.members.map((member) => {
+          const isMe = member.id === session?.user.id;
+          return (
+            <View key={member.id} style={styles.row}>
+              <Avatar person={member} size="sm" />
+              <Text variant="bodyStrong" style={styles.flex} numberOfLines={1}>
+                {isMe ? `${member.name} (${t('trip.you')})` : member.name}
+              </Text>
+              {member.role === 'owner' ? (
+                <View style={styles.tag}>
+                  <Text variant="captionStrong" color={colors.route}>
+                    {t('trip.owner')}
+                  </Text>
+                </View>
+              ) : null}
+            </View>
+          );
+        })}
+      </ListGroup>
+
+      <View style={styles.panel}>
+        <Text variant="captionStrong" color={colors.textSecondary}>
+          {t('trip.invite')}
+        </Text>
+        <Text
+          variant="title"
+          selectable
+          accessibilityLabel={trip.inviteCode.split('').join(' ')}
+          style={styles.code}
+        >
+          {trip.inviteCode}
+        </Text>
+        <Text variant="caption">{t('trip.inviteHint')}</Text>
+        <Button label={t('trip.invite')} icon={Share2} onPress={invite} />
+      </View>
+
+      {trip.myRole === 'member' ? (
+        <PressableScale
+          accessibilityRole="button"
+          onPress={() => void leave()}
+          style={styles.leave}
+        >
+          <LogOut size={sizes.icon.md} color={colors.danger} strokeWidth={sizes.iconStroke} />
+          <Text variant="label" color={colors.danger}>
+            {t('trip.leave')}
+          </Text>
+        </PressableScale>
+      ) : null}
+    </>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: colors.background },
+  scroll: { paddingBottom: spacing.huge },
+  hero: { overflow: 'hidden', backgroundColor: colors.backgroundDeep },
+  topBar: {
+    position: 'absolute',
+    left: screenPadding,
+    right: screenPadding,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  body: {
+    width: '100%',
+    maxWidth: MAX_WIDTH,
+    alignSelf: 'center',
+    marginTop: -spacing.huge,
+    paddingHorizontal: screenPadding,
+    gap: spacing.xxl,
+  },
+  section: { gap: spacing.md },
+  titles: { gap: spacing.sm, alignItems: 'flex-start' },
+  panel: {
+    gap: spacing.sm,
+    padding: spacing.lg,
+    borderRadius: radius.lg,
+    borderCurve: 'continuous',
+    backgroundColor: colors.glass,
+    borderWidth: StyleSheet.hairlineWidth * 2,
+    borderColor: colors.glassBorder,
+  },
+  flex: { flex: 1 },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    minHeight: sizes.row,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
+  },
+  iconCircle: {
+    width: sizes.touchTarget - spacing.sm,
+    height: sizes.touchTarget - spacing.sm,
+    borderRadius: radius.full,
+    backgroundColor: colors.glassPressed,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  addCircle: { backgroundColor: colors.accent },
+  tag: {
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 2,
+    borderRadius: radius.full,
+    borderWidth: 1,
+    borderColor: colors.route,
+  },
+  code: { letterSpacing: 3 },
+  leave: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.sm,
+    minHeight: sizes.touchTarget,
+  },
+});

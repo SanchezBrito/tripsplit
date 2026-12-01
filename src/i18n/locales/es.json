@@ -1,12 +1,13 @@
 {
   "common": {
-    "appName": "TripSplit"
+    "appName": "TripSplit",
+    "cancel": "Cancelar",
+    "close": "Cerrar"
   },
   "header": {
     "account": "Tu cuenta",
-    "friends": "Amigos",
-    "addPeople": "Añadir gente",
-    "createTrip": "Crear viaje"
+    "createTrip": "Crear viaje",
+    "joinTrip": "Unirme a un viaje"
   },
   "home": {
     "title": "Tus viajes",
@@ -17,13 +18,34 @@
       "title": "Tu primer viaje empieza aquí",
       "body": "Crea un viaje, invita a tu gente y repartid el presupuesto sin líos."
     },
-    "globeLabel": "Globo terráqueo con tus destinos"
+    "globeLabel": "Globo terráqueo con tus destinos",
+    "loadError": "No se han podido cargar tus viajes.",
+    "retry": "Reintentar",
+    "joinWithCode": "Tengo un código"
   },
   "trip": {
     "open": "Abrir el viaje {{name}}",
     "people_one": "{{count}} persona",
     "people_other": "{{count}} personas",
-    "spentOf": "{{spent}} de {{budget}}"
+    "spentOf": "{{spent}} de {{budget}}",
+    "back": "Volver",
+    "budget": "Presupuesto",
+    "noBudgetYet": "Aún sin presupuesto",
+    "blocks": "Bloques del presupuesto",
+    "addBlock": "Añadir bloque",
+    "blocksEmpty": "Divide el presupuesto en bloques: alojamiento, transporte, comida…",
+    "shareOfBudget": "{{percent}} % del total",
+    "members": "Personas",
+    "owner": "Organiza",
+    "you": "Tú",
+    "invite": "Invitar",
+    "inviteHint": "Comparte este código para que tu gente se una al viaje.",
+    "inviteMessage": "Únete a mi viaje «{{name}}» en TripSplit con este código: {{code}}",
+    "edit": "Editar viaje",
+    "leave": "Salir del viaje",
+    "leaveTitle": "¿Salir de «{{name}}»?",
+    "leaveBody": "Dejarás de ver el viaje y su presupuesto. Puedes volver con el código.",
+    "leaveConfirm": "Salir"
   },
   "actions": {
     "createTrip": "Crear viaje",
@@ -74,6 +96,88 @@
       "weakPassword": "Esa contraseña es demasiado fácil. Prueba otra.",
       "rateLimited": "Demasiados intentos. Espera un minuto y vuelve a probar.",
       "generic": "No se ha podido completar. Revisa tu conexión y vuelve a probar."
+    }
+  },
+  "trips": {
+    "newTitle": "Nuevo viaje",
+    "editTitle": "Editar viaje",
+    "destination": "Destino",
+    "destinationPlaceholder": "Busca una ciudad",
+    "searching": "Buscando…",
+    "noResults": "Sin resultados para «{{query}}».",
+    "searchError": "No se ha podido buscar. Revisa tu conexión.",
+    "change": "Cambiar",
+    "name": "Nombre del viaje",
+    "defaultName": "Viaje a {{destination}}",
+    "dates": "Fechas",
+    "pickStart": "Toca el día de ida",
+    "pickEnd": "Ahora toca el día de vuelta",
+    "nights_one": "{{count}} noche",
+    "nights_other": "{{count}} noches",
+    "previousMonth": "Mes anterior",
+    "nextMonth": "Mes siguiente",
+    "currency": "Moneda del viaje",
+    "currencyHint": "El presupuesto y los gastos se apuntan en esta moneda.",
+    "cover": "Portada",
+    "covers": {
+      "route": "Ruta",
+      "dusk": "Atardecer",
+      "aurora": "Aurora",
+      "ember": "Brasa",
+      "stars": "Estrellas"
+    },
+    "create": "Crear viaje",
+    "save": "Guardar cambios",
+    "delete": "Borrar viaje",
+    "deleteTitle": "¿Borrar «{{name}}»?",
+    "deleteBody": "Se borrará para todas las personas del viaje, con su presupuesto. No se puede deshacer.",
+    "deleteConfirm": "Borrar",
+    "errors": {
+      "nameRequired": "Ponle un nombre al viaje.",
+      "nameTooLong": "Máximo 80 caracteres.",
+      "destinationRequired": "Elige un destino de la lista.",
+      "datesRequired": "Elige el día de ida y el de vuelta.",
+      "datesOrder": "La vuelta no puede ser antes que la ida.",
+      "demo": "En modo demo no se guarda nada. Conecta Supabase para crear viajes.",
+      "notFound": "Este viaje no existe o ya no tienes acceso.",
+      "invalid": "Algún dato no es válido. Revísalo.",
+      "forbidden": "No tienes permiso para hacer esto.",
+      "generic": "No se ha podido guardar. Revisa tu conexión y vuelve a probar."
+    }
+  },
+  "blocks": {
+    "newTitle": "Nuevo bloque",
+    "editTitle": "Editar bloque",
+    "name": "Nombre",
+    "category": "Categoría",
+    "amount": "Importe en {{currency}}",
+    "save": "Guardar",
+    "delete": "Borrar bloque",
+    "deleteTitle": "¿Borrar «{{name}}»?",
+    "deleteBody": "Se quitará del presupuesto del viaje.",
+    "deleteConfirm": "Borrar",
+    "categories": {
+      "lodging": "Alojamiento",
+      "transport": "Transporte",
+      "food": "Comida",
+      "activities": "Actividades",
+      "shopping": "Compras",
+      "other": "Otros"
+    },
+    "errors": {
+      "nameRequired": "Ponle un nombre al bloque.",
+      "nameTooLong": "Máximo 40 caracteres.",
+      "amountInvalid": "Escribe un importe válido, por ejemplo 120,50."
+    }
+  },
+  "join": {
+    "title": "Unirme a un viaje",
+    "body": "Pide el código a quien organiza el viaje y escríbelo aquí.",
+    "code": "Código de invitación",
+    "submit": "Unirme",
+    "errors": {
+      "invalidFormat": "El código tiene 10 letras y números.",
+      "notFound": "No hay ningún viaje con ese código."
     }
   }
 }

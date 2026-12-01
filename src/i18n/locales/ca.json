@@ -1,12 +1,13 @@
 {
   "common": {
-    "appName": "TripSplit"
+    "appName": "TripSplit",
+    "cancel": "Cancel·la",
+    "close": "Tanca"
   },
   "header": {
     "account": "El teu compte",
-    "friends": "Amics",
-    "addPeople": "Afegir gent",
-    "createTrip": "Crear viatge"
+    "createTrip": "Crear viatge",
+    "joinTrip": "Uneix-me a un viatge"
   },
   "home": {
     "title": "Els teus viatges",
@@ -17,13 +18,34 @@
       "title": "El teu primer viatge comença aquí",
       "body": "Crea un viatge, convida la teva gent i repartiu el pressupost sense embolics."
     },
-    "globeLabel": "Globus terraqüi amb les teves destinacions"
+    "globeLabel": "Globus terraqüi amb les teves destinacions",
+    "loadError": "No s'han pogut carregar els teus viatges.",
+    "retry": "Torna-ho a provar",
+    "joinWithCode": "Tinc un codi"
   },
   "trip": {
     "open": "Obrir el viatge {{name}}",
     "people_one": "{{count}} persona",
     "people_other": "{{count}} persones",
-    "spentOf": "{{spent}} de {{budget}}"
+    "spentOf": "{{spent}} de {{budget}}",
+    "back": "Enrere",
+    "budget": "Pressupost",
+    "noBudgetYet": "Encara sense pressupost",
+    "blocks": "Blocs del pressupost",
+    "addBlock": "Afegeix un bloc",
+    "blocksEmpty": "Divideix el pressupost en blocs: allotjament, transport, menjar…",
+    "shareOfBudget": "{{percent}} % del total",
+    "members": "Persones",
+    "owner": "Organitza",
+    "you": "Tu",
+    "invite": "Convida",
+    "inviteHint": "Comparteix aquest codi perquè la teva gent s’uneixi al viatge.",
+    "inviteMessage": "Uneix-te al meu viatge «{{name}}» a TripSplit amb aquest codi: {{code}}",
+    "edit": "Edita el viatge",
+    "leave": "Surt del viatge",
+    "leaveTitle": "Vols sortir de «{{name}}»?",
+    "leaveBody": "Deixaràs de veure el viatge i el seu pressupost. Pots tornar amb el codi.",
+    "leaveConfirm": "Surt"
   },
   "actions": {
     "createTrip": "Crear viatge",
@@ -74,6 +96,88 @@
       "weakPassword": "Aquesta contrasenya és massa fàcil. Prova’n una altra.",
       "rateLimited": "Massa intents. Espera un minut i torna-ho a provar.",
       "generic": "No s'ha pogut completar. Revisa la connexió i torna-ho a provar."
+    }
+  },
+  "trips": {
+    "newTitle": "Nou viatge",
+    "editTitle": "Edita el viatge",
+    "destination": "Destinació",
+    "destinationPlaceholder": "Cerca una ciutat",
+    "searching": "Cercant…",
+    "noResults": "Cap resultat per a «{{query}}».",
+    "searchError": "No s'ha pogut cercar. Revisa la connexió.",
+    "change": "Canvia",
+    "name": "Nom del viatge",
+    "defaultName": "Viatge a {{destination}}",
+    "dates": "Dates",
+    "pickStart": "Toca el dia d'anada",
+    "pickEnd": "Ara toca el dia de tornada",
+    "nights_one": "{{count}} nit",
+    "nights_other": "{{count}} nits",
+    "previousMonth": "Mes anterior",
+    "nextMonth": "Mes següent",
+    "currency": "Moneda del viatge",
+    "currencyHint": "El pressupost i les despeses s'apunten en aquesta moneda.",
+    "cover": "Portada",
+    "covers": {
+      "route": "Ruta",
+      "dusk": "Capvespre",
+      "aurora": "Aurora",
+      "ember": "Brasa",
+      "stars": "Estrelles"
+    },
+    "create": "Crea el viatge",
+    "save": "Desa els canvis",
+    "delete": "Esborra el viatge",
+    "deleteTitle": "Vols esborrar «{{name}}»?",
+    "deleteBody": "S'esborrarà per a totes les persones del viatge, amb el seu pressupost. No es pot desfer.",
+    "deleteConfirm": "Esborra",
+    "errors": {
+      "nameRequired": "Posa-li un nom al viatge.",
+      "nameTooLong": "Màxim 80 caràcters.",
+      "destinationRequired": "Tria una destinació de la llista.",
+      "datesRequired": "Tria el dia d'anada i el de tornada.",
+      "datesOrder": "La tornada no pot ser abans de l'anada.",
+      "demo": "En mode demo no es desa res. Connecta Supabase per crear viatges.",
+      "notFound": "Aquest viatge no existeix o ja no hi tens accés.",
+      "invalid": "Alguna dada no és vàlida. Revisa-la.",
+      "forbidden": "No tens permís per fer això.",
+      "generic": "No s'ha pogut desar. Revisa la connexió i torna-ho a provar."
+    }
+  },
+  "blocks": {
+    "newTitle": "Nou bloc",
+    "editTitle": "Edita el bloc",
+    "name": "Nom",
+    "category": "Categoria",
+    "amount": "Import en {{currency}}",
+    "save": "Desa",
+    "delete": "Esborra el bloc",
+    "deleteTitle": "Vols esborrar «{{name}}»?",
+    "deleteBody": "Es traurà del pressupost del viatge.",
+    "deleteConfirm": "Esborra",
+    "categories": {
+      "lodging": "Allotjament",
+      "transport": "Transport",
+      "food": "Menjar",
+      "activities": "Activitats",
+      "shopping": "Compres",
+      "other": "Altres"
+    },
+    "errors": {
+      "nameRequired": "Posa-li un nom al bloc.",
+      "nameTooLong": "Màxim 40 caràcters.",
+      "amountInvalid": "Escriu un import vàlid, per exemple 120,50."
+    }
+  },
+  "join": {
+    "title": "Uneix-me a un viatge",
+    "body": "Demana el codi a qui organitza el viatge i escriu-lo aquí.",
+    "code": "Codi d'invitació",
+    "submit": "Uneix-m'hi",
+    "errors": {
+      "invalidFormat": "El codi té 10 lletres i números.",
+      "notFound": "No hi ha cap viatge amb aquest codi."
     }
   }
 }

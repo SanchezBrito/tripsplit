@@ -1,12 +1,13 @@
 {
   "common": {
-    "appName": "TripSplit"
+    "appName": "TripSplit",
+    "cancel": "Annuler",
+    "close": "Fermer"
   },
   "header": {
     "account": "Ton compte",
-    "friends": "Amis",
-    "addPeople": "Ajouter des personnes",
-    "createTrip": "Créer un voyage"
+    "createTrip": "Créer un voyage",
+    "joinTrip": "Rejoindre un voyage"
   },
   "home": {
     "title": "Tes voyages",
@@ -17,13 +18,34 @@
       "title": "Ton premier voyage commence ici",
       "body": "Crée un voyage, invite tes proches et partagez le budget sans prise de tête."
     },
-    "globeLabel": "Globe avec tes destinations"
+    "globeLabel": "Globe avec tes destinations",
+    "loadError": "Impossible de charger vos voyages.",
+    "retry": "Réessayer",
+    "joinWithCode": "J'ai un code"
   },
   "trip": {
     "open": "Ouvrir le voyage {{name}}",
     "people_one": "{{count}} personne",
     "people_other": "{{count}} personnes",
-    "spentOf": "{{spent}} sur {{budget}}"
+    "spentOf": "{{spent}} sur {{budget}}",
+    "back": "Retour",
+    "budget": "Budget",
+    "noBudgetYet": "Pas encore de budget",
+    "blocks": "Blocs du budget",
+    "addBlock": "Ajouter un bloc",
+    "blocksEmpty": "Divisez le budget en blocs : logement, transport, repas…",
+    "shareOfBudget": "{{percent}} % du total",
+    "members": "Participants",
+    "owner": "Organise",
+    "you": "Vous",
+    "invite": "Inviter",
+    "inviteHint": "Partagez ce code pour que vos proches rejoignent le voyage.",
+    "inviteMessage": "Rejoins mon voyage « {{name}} » sur TripSplit avec ce code : {{code}}",
+    "edit": "Modifier le voyage",
+    "leave": "Quitter le voyage",
+    "leaveTitle": "Quitter « {{name}} » ?",
+    "leaveBody": "Vous ne verrez plus le voyage ni son budget. Vous pourrez revenir avec le code.",
+    "leaveConfirm": "Quitter"
   },
   "actions": {
     "createTrip": "Créer un voyage",
@@ -74,6 +96,88 @@
       "weakPassword": "Ce mot de passe est trop facile. Essaies-en un autre.",
       "rateLimited": "Trop de tentatives. Attends une minute et réessaie.",
       "generic": "Ça n’a pas marché. Vérifie ta connexion et réessaie."
+    }
+  },
+  "trips": {
+    "newTitle": "Nouveau voyage",
+    "editTitle": "Modifier le voyage",
+    "destination": "Destination",
+    "destinationPlaceholder": "Cherchez une ville",
+    "searching": "Recherche…",
+    "noResults": "Aucun résultat pour « {{query}} ».",
+    "searchError": "La recherche a échoué. Vérifiez votre connexion.",
+    "change": "Changer",
+    "name": "Nom du voyage",
+    "defaultName": "Voyage à {{destination}}",
+    "dates": "Dates",
+    "pickStart": "Touchez le jour du départ",
+    "pickEnd": "Touchez maintenant le jour du retour",
+    "nights_one": "{{count}} nuit",
+    "nights_other": "{{count}} nuits",
+    "previousMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "currency": "Devise du voyage",
+    "currencyHint": "Le budget et les dépenses sont notés dans cette devise.",
+    "cover": "Couverture",
+    "covers": {
+      "route": "Itinéraire",
+      "dusk": "Crépuscule",
+      "aurora": "Aurore",
+      "ember": "Braise",
+      "stars": "Étoiles"
+    },
+    "create": "Créer le voyage",
+    "save": "Enregistrer",
+    "delete": "Supprimer le voyage",
+    "deleteTitle": "Supprimer « {{name}} » ?",
+    "deleteBody": "Il sera supprimé pour tous les participants, avec son budget. Action irréversible.",
+    "deleteConfirm": "Supprimer",
+    "errors": {
+      "nameRequired": "Donnez un nom au voyage.",
+      "nameTooLong": "80 caractères maximum.",
+      "destinationRequired": "Choisissez une destination dans la liste.",
+      "datesRequired": "Choisissez le jour du départ et celui du retour.",
+      "datesOrder": "Le retour ne peut pas précéder le départ.",
+      "demo": "Rien n'est enregistré en mode démo. Connectez Supabase pour créer des voyages.",
+      "notFound": "Ce voyage n'existe pas ou vous n'y avez plus accès.",
+      "invalid": "Certaines données ne sont pas valides. Vérifiez-les.",
+      "forbidden": "Vous n'avez pas le droit de faire cela.",
+      "generic": "Impossible d'enregistrer. Vérifiez votre connexion et réessayez."
+    }
+  },
+  "blocks": {
+    "newTitle": "Nouveau bloc",
+    "editTitle": "Modifier le bloc",
+    "name": "Nom",
+    "category": "Catégorie",
+    "amount": "Montant en {{currency}}",
+    "save": "Enregistrer",
+    "delete": "Supprimer le bloc",
+    "deleteTitle": "Supprimer « {{name}} » ?",
+    "deleteBody": "Il sera retiré du budget du voyage.",
+    "deleteConfirm": "Supprimer",
+    "categories": {
+      "lodging": "Logement",
+      "transport": "Transport",
+      "food": "Repas",
+      "activities": "Activités",
+      "shopping": "Shopping",
+      "other": "Autres"
+    },
+    "errors": {
+      "nameRequired": "Donnez un nom au bloc.",
+      "nameTooLong": "40 caractères maximum.",
+      "amountInvalid": "Saisissez un montant valide, par exemple 120,50."
+    }
+  },
+  "join": {
+    "title": "Rejoindre un voyage",
+    "body": "Demandez le code à la personne qui organise le voyage et saisissez-le ici.",
+    "code": "Code d'invitation",
+    "submit": "Rejoindre",
+    "errors": {
+      "invalidFormat": "Le code contient 10 lettres et chiffres.",
+      "notFound": "Aucun voyage n'a ce code."
     }
   }
 }

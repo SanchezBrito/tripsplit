@@ -1,12 +1,13 @@
 {
   "common": {
-    "appName": "TripSplit"
+    "appName": "TripSplit",
+    "cancel": "Cancel",
+    "close": "Close"
   },
   "header": {
     "account": "Your account",
-    "friends": "Friends",
-    "addPeople": "Add people",
-    "createTrip": "Create trip"
+    "createTrip": "Create trip",
+    "joinTrip": "Join a trip"
   },
   "home": {
     "title": "Your trips",
@@ -17,13 +18,34 @@
       "title": "Your first trip starts here",
       "body": "Create a trip, invite your people and split the budget without the hassle."
     },
-    "globeLabel": "Globe with your destinations"
+    "globeLabel": "Globe with your destinations",
+    "loadError": "Your trips couldn't be loaded.",
+    "retry": "Try again",
+    "joinWithCode": "I have a code"
   },
   "trip": {
     "open": "Open trip {{name}}",
     "people_one": "{{count}} person",
     "people_other": "{{count}} people",
-    "spentOf": "{{spent}} of {{budget}}"
+    "spentOf": "{{spent}} of {{budget}}",
+    "back": "Back",
+    "budget": "Budget",
+    "noBudgetYet": "No budget yet",
+    "blocks": "Budget blocks",
+    "addBlock": "Add block",
+    "blocksEmpty": "Split the budget into blocks: lodging, transport, food…",
+    "shareOfBudget": "{{percent}}% of the total",
+    "members": "People",
+    "owner": "Organiser",
+    "you": "You",
+    "invite": "Invite",
+    "inviteHint": "Share this code so your people can join the trip.",
+    "inviteMessage": "Join my trip \"{{name}}\" on TripSplit with this code: {{code}}",
+    "edit": "Edit trip",
+    "leave": "Leave trip",
+    "leaveTitle": "Leave \"{{name}}\"?",
+    "leaveBody": "You'll stop seeing the trip and its budget. You can come back with the code.",
+    "leaveConfirm": "Leave"
   },
   "actions": {
     "createTrip": "Create trip",
@@ -74,6 +96,88 @@
       "weakPassword": "That password is too easy to guess. Try another one.",
       "rateLimited": "Too many attempts. Wait a minute and try again.",
       "generic": "That did not work. Check your connection and try again."
+    }
+  },
+  "trips": {
+    "newTitle": "New trip",
+    "editTitle": "Edit trip",
+    "destination": "Destination",
+    "destinationPlaceholder": "Search for a city",
+    "searching": "Searching…",
+    "noResults": "No results for \"{{query}}\".",
+    "searchError": "Search failed. Check your connection.",
+    "change": "Change",
+    "name": "Trip name",
+    "defaultName": "Trip to {{destination}}",
+    "dates": "Dates",
+    "pickStart": "Tap the day you leave",
+    "pickEnd": "Now tap the day you come back",
+    "nights_one": "{{count}} night",
+    "nights_other": "{{count}} nights",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "currency": "Trip currency",
+    "currencyHint": "The budget and expenses are recorded in this currency.",
+    "cover": "Cover",
+    "covers": {
+      "route": "Route",
+      "dusk": "Dusk",
+      "aurora": "Aurora",
+      "ember": "Ember",
+      "stars": "Stars"
+    },
+    "create": "Create trip",
+    "save": "Save changes",
+    "delete": "Delete trip",
+    "deleteTitle": "Delete \"{{name}}\"?",
+    "deleteBody": "It will be deleted for everyone in the trip, with its budget. This can't be undone.",
+    "deleteConfirm": "Delete",
+    "errors": {
+      "nameRequired": "Give the trip a name.",
+      "nameTooLong": "80 characters maximum.",
+      "destinationRequired": "Pick a destination from the list.",
+      "datesRequired": "Pick the day you leave and the day you come back.",
+      "datesOrder": "You can't come back before you leave.",
+      "demo": "Nothing is saved in demo mode. Connect Supabase to create trips.",
+      "notFound": "This trip doesn't exist or you no longer have access.",
+      "invalid": "Some data is not valid. Please check it.",
+      "forbidden": "You're not allowed to do this.",
+      "generic": "Couldn't save. Check your connection and try again."
+    }
+  },
+  "blocks": {
+    "newTitle": "New block",
+    "editTitle": "Edit block",
+    "name": "Name",
+    "category": "Category",
+    "amount": "Amount in {{currency}}",
+    "save": "Save",
+    "delete": "Delete block",
+    "deleteTitle": "Delete \"{{name}}\"?",
+    "deleteBody": "It will be removed from the trip's budget.",
+    "deleteConfirm": "Delete",
+    "categories": {
+      "lodging": "Lodging",
+      "transport": "Transport",
+      "food": "Food",
+      "activities": "Activities",
+      "shopping": "Shopping",
+      "other": "Other"
+    },
+    "errors": {
+      "nameRequired": "Give the block a name.",
+      "nameTooLong": "40 characters maximum.",
+      "amountInvalid": "Enter a valid amount, for example 120.50."
+    }
+  },
+  "join": {
+    "title": "Join a trip",
+    "body": "Ask the trip organiser for the code and type it here.",
+    "code": "Invite code",
+    "submit": "Join",
+    "errors": {
+      "invalidFormat": "The code has 10 letters and numbers.",
+      "notFound": "There is no trip with that code."
     }
   }
 }

@@ -1,13 +1,7 @@
 import { router } from 'expo-router';
 import { Plane } from 'lucide-react-native';
-import { useRef, useState } from 'react';
-import {
-  ScrollView,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-  type ScrollViewInstance,
-} from 'react-native';
+import { useState } from 'react';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -15,14 +9,16 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '@/components/button';
 import { EmptyState } from '@/components/empty-state';
 import { HomeHeader } from '@/components/home-header';
+import { Skeleton, TripCardSkeleton } from '@/components/skeleton';
 import { Text } from '@/components/text';
 import { TripCard } from '@/components/trip-card';
 import { useAuth } from '@/features/auth/auth-provider';
 import { Globe } from '@/features/globe/globe';
 import { useProfile } from '@/features/profile/use-profile';
-import { mockMe, mockTrips } from '@/features/trips/mock-trips';
+import { mockMe } from '@/features/trips/mock-trips';
 import type { Person, TripSummary } from '@/features/trips/types';
-import { colors, radius, motion, screenPadding, spacing } from '@/theme';
+import { useTrips } from '@/features/trips/use-trips';
+import { colors, motion, radius, screenPadding, spacing } from '@/theme';
 
 /** Content column width; the globe never grows past it. */
 const MAX_CONTENT_WIDTH = 520;
@@ -31,33 +27,39 @@ export default function HomeScreen() {
   const { t } = useTranslation();
   const { isDemoMode, session } = useAuth();
   const { data: profile } = useProfile();
+  const { data: trips, isPending, isError, refetch } = useTrips();
   const { width } = useWindowDimensions();
-  const scroll = useRef<ScrollViewInstance>(null);
   const [focus, setFocus] = useState<{ lat: number; lng: number } | null>(null);
 
   const me: Person = isDemoMode
     ? mockMe
     : { id: session?.user.id ?? 'me', name: profile?.display_name ?? '' };
-  // Real trips arrive in phase 3. Until then a signed-in user sees the empty state.
-  const trips: TripSummary[] = isDemoMode ? mockTrips : [];
   const globeSize = Math.min(width, MAX_CONTENT_WIDTH) - screenPadding * 2;
 
-  /** Tapping a trip scrolls up and flies the globe to the destination. */
-  const showOnGlobe = (trip: TripSummary) => {
-    scroll.current?.scrollTo({ y: 0, animated: true });
+  const createTrip = () => router.push('/trips/new');
+  const joinTrip = () => router.push('/join');
+
+  /** Opens the trip; meanwhile the globe turns to it, so it's there when you come back. */
+  const openTrip = (trip: TripSummary) => {
     setFocus({ lat: trip.lat, lng: trip.lng });
+    router.push({ pathname: '/trips/[id]', params: { id: trip.id } });
   };
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
-      <ScrollView ref={scroll} contentContainerStyle={styles.content}>
-        <HomeHeader me={me} onAccountPress={() => router.push('/settings')} />
+      <ScrollView contentContainerStyle={styles.content}>
+        <HomeHeader
+          me={me}
+          onAccountPress={() => router.push('/settings')}
+          onJoinPress={joinTrip}
+          onCreateTripPress={createTrip}
+        />
 
         <View style={styles.titleBlock}>
           <Text variant="display" accessibilityRole="header">
             {t('home.title')}
           </Text>
-          {trips.length > 0 ? (
+          {trips && trips.length > 0 ? (
             <Text variant="caption">{t('home.destinations', { count: trips.length })}</Text>
           ) : null}
           {isDemoMode ? (
@@ -69,12 +71,34 @@ export default function HomeScreen() {
           ) : null}
         </View>
 
-        {trips.length === 0 ? (
+        {isPending ? (
+          <Skeleton>
+            <View style={styles.list}>
+              <TripCardSkeleton />
+              <TripCardSkeleton />
+            </View>
+          </Skeleton>
+        ) : isError ? (
+          <View style={styles.error}>
+            <Text variant="body">{t('home.loadError')}</Text>
+            <Button label={t('home.retry')} variant="glass" onPress={() => void refetch()} />
+          </View>
+        ) : trips.length === 0 ? (
           <EmptyState
             icon={Plane}
             title={t('home.empty.title')}
             body={t('home.empty.body')}
-            action={<Button label={t('actions.createTrip')} icon={Plane} size="lg" />}
+            action={
+              <View style={styles.actions}>
+                <Button
+                  label={t('actions.createTrip')}
+                  icon={Plane}
+                  size="lg"
+                  onPress={createTrip}
+                />
+                <Button label={t('home.joinWithCode')} variant="glass" onPress={joinTrip} />
+              </View>
+            }
           />
         ) : (
           <>
@@ -93,7 +117,7 @@ export default function HomeScreen() {
                   key={trip.id}
                   entering={FadeInDown.delay(index * motion.stagger).springify()}
                 >
-                  <TripCard trip={trip} onPress={() => showOnGlobe(trip)} />
+                  <TripCard trip={trip} onPress={() => openTrip(trip)} />
                 </Animated.View>
               ))}
             </View>
@@ -125,4 +149,6 @@ const styles = StyleSheet.create({
   },
   globeSlot: { alignItems: 'center', marginVertical: -spacing.lg },
   list: { gap: spacing.md },
+  actions: { gap: spacing.sm },
+  error: { gap: spacing.md, alignItems: 'flex-start' },
 });
