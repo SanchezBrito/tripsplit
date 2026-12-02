@@ -83,6 +83,10 @@
 - [x] Con varios viajes: el primer toque gira el globo, el segundo abre el viaje
 - [x] Foto emblemática del destino (Wikimedia) en las tarjetas y en la cabecera del viaje
 - [x] Chat rápido del grupo dentro de cada viaje (tiempo real, respuestas rápidas)
+- [x] Código de invitación en un pop-up pequeño, abierto con un icono junto al nombre del viaje
+- [x] El globo vuela como un avión y hace zoom cerca del destino elegido
+- [x] Avisos de chat dentro de la app (banner arriba + contadores de no leídos)
+- [ ] Notificaciones push con la app cerrada (necesita build propia + cuenta de Apple Developer)
 - [ ] **Siguiente:** más dinamismo y claridad de uso en el diseño (lo pidió Alex)
 - [ ] "¿Olvidaste la contraseña?" con código por email
 

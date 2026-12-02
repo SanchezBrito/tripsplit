@@ -257,3 +257,12 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
 - **Elegido:** tabla `trip_messages` con RLS (miembros leen y escriben como ellos mismos; cada uno borra solo lo suyo;
   no se editan), suscripción Realtime filtrada por viaje y envío optimista (el mensaje aparece al instante).
 - **Por qué:** reutiliza la misma seguridad que el resto del viaje y no necesita otro servicio.
+
+## 036 — Avisos de chat dentro de la app (no push, por ahora)
+
+- **Elegido:** `ChatNotifier` escucha por Realtime los mensajes nuevos de mis viajes (la RLS filtra) y, si no estoy en
+  ese chat, muestra un banner (`ChatToast`) que lleva al chat. Contadores de no leídos con una consulta de solo
+  recuento (`head: true`) desde la última vez que abrí cada chat (guardado en el móvil).
+- **Por qué no push:** las notificaciones con la app cerrada en iPhone necesitan una build propia (no Expo Go) y una
+  cuenta de Apple Developer de pago. Cuando exista la build, se añade `expo-notifications` + una Edge Function que
+  envíe el push al insertar un mensaje.
