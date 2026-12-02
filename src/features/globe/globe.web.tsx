@@ -71,7 +71,13 @@ export function Globe({
   }, [paused, ready]);
 
   useEffect(() => {
-    if (!ready || !focus || !isValidCoordinate(focus.lat, focus.lng)) return;
+    if (!ready) return;
+    // No focus: back to the starting view, nothing selected.
+    if (!focus) {
+      frame.current?.contentWindow?.postMessage({ type: 'reset', animate: false }, '*');
+      return;
+    }
+    if (!isValidCoordinate(focus.lat, focus.lng)) return;
     frame.current?.contentWindow?.postMessage({ type: 'flyTo', ...focus }, '*');
   }, [focus, ready]);
 

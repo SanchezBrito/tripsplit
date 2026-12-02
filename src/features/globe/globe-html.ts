@@ -162,27 +162,40 @@ export function buildGlobeHtml(config: GlobeHtmlConfig): string {
     world.width(window.innerWidth).height(window.innerHeight);
   });
 
-  // Camera flight in two moves, like a plane: pull back a little while turning towards the
-  // destination, then descend close to it. A new flight cancels the one in progress.
-  var CRUISE_ALTITUDE = 2.0;
-  var LANDING_ALTITUDE = 0.35;
-  var landingTimer = null;
+  // One smooth move to a gentle close-up. Hopping between trips keeps that height, so the
+  // globe only slides sideways (no zooming in and out that makes you dizzy). Short hops
+  // are quick, long ones take a bit longer, never more than flightMs.
+  var FOCUS_ALTITUDE = 1.35;
+  var MIN_FLIGHT_MS = 500;
+
+  function angularDistance(a, b) {
+    var rad = Math.PI / 180;
+    var h = Math.pow(Math.sin(((b.lat - a.lat) * rad) / 2), 2) +
+      Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.pow(Math.sin(((b.lng - a.lng) * rad) / 2), 2);
+    return (2 * Math.asin(Math.min(1, Math.sqrt(h)))) / rad;
+  }
 
   function flyTo(lat, lng) {
     if (typeof lat !== 'number' || typeof lng !== 'number') return;
     if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return;
     controls.autoRotate = false;
-    clearTimeout(landingTimer);
+    var target = { lat: lat, lng: lng, altitude: FOCUS_ALTITUDE };
     if (config.reduceMotion) {
-      world.pointOfView({ lat: lat, lng: lng, altitude: LANDING_ALTITUDE }, 0);
+      world.pointOfView(target, 0);
       return;
     }
-    var current = world.pointOfView();
-    var cruise = Math.max(current.altitude, CRUISE_ALTITUDE);
-    world.pointOfView({ lat: lat, lng: lng, altitude: cruise }, config.flightMs);
-    landingTimer = setTimeout(function () {
-      world.pointOfView({ lat: lat, lng: lng, altitude: LANDING_ALTITUDE }, config.flightMs);
-    }, config.flightMs);
+    var distance = angularDistance(world.pointOfView(), target);
+    var ms = Math.min(config.flightMs, MIN_FLIGHT_MS + distance * 5);
+    world.pointOfView(target, ms);
+  }
+
+  // Back to the starting view, spinning again: nothing selected.
+  function reset(animate) {
+    world.pointOfView(
+      { lat: config.initial.lat, lng: config.initial.lng, altitude: config.initial.altitude },
+      animate && !config.reduceMotion ? config.flightMs : 0
+    );
+    controls.autoRotate = !config.reduceMotion;
   }
 
   // Trips change after the page is built (created, joined, deleted): swap the markers.
@@ -204,7 +217,7 @@ export function buildGlobeHtml(config: GlobeHtmlConfig): string {
   }
 
   // Native calls window.tripsplit.*(...) through injectJavaScript.
-  window.tripsplit = { flyTo: flyTo, setPoints: setPoints, setPaused: setPaused };
+  window.tripsplit = { flyTo: flyTo, reset: reset, setPoints: setPoints, setPaused: setPaused };
 
   // Web (iframe) sends { type: 'flyTo', lat, lng } with postMessage.
   window.addEventListener('message', function (event) {
@@ -212,6 +225,7 @@ export function buildGlobeHtml(config: GlobeHtmlConfig): string {
     if (data && data.type === 'flyTo') flyTo(data.lat, data.lng);
     if (data && data.type === 'setPoints') setPoints(data.points);
     if (data && data.type === 'setPaused') setPaused(data.paused === true);
+    if (data && data.type === 'reset') reset(data.animate === true);
   });
 })();
 </script>

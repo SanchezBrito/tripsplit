@@ -88,7 +88,13 @@ export function Globe({
   );
 
   useEffect(() => {
-    if (!ready || !focus || !isValidCoordinate(focus.lat, focus.lng)) return;
+    if (!ready) return;
+    // No focus: back to the starting view, nothing selected.
+    if (!focus) {
+      webView.current?.injectJavaScript('window.tripsplit && window.tripsplit.reset(false); true;');
+      return;
+    }
+    if (!isValidCoordinate(focus.lat, focus.lng)) return;
     // Only validated numbers are interpolated into the injected code.
     webView.current?.injectJavaScript(
       `window.tripsplit && window.tripsplit.flyTo(${focus.lat}, ${focus.lng}); true;`,

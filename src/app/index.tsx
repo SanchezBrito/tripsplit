@@ -29,6 +29,9 @@ import { confirmDestructive, showMessage } from '@/lib/confirm';
 import { haptics } from '@/lib/haptics';
 import { colors, motion, radius, screenPadding, spacing } from '@/theme';
 
+/** Wait for the push animation to finish before resetting the (now hidden) globe. */
+const RESET_AFTER_OPEN_MS = 600;
+
 /** Content column width; the globe never grows past it. */
 const MAX_CONTENT_WIDTH = 520;
 
@@ -93,10 +96,16 @@ export default function HomeScreen() {
     openTrip(trip);
   };
 
-  /** Opens the trip; meanwhile the globe turns to it, so it's there when you come back. */
+  /**
+   * Opens the trip. Once the trip screen covers the home, the selection is cleared and the
+   * globe goes back to its starting view, so coming back starts from zero.
+   */
   const openTrip = (trip: TripSummary) => {
-    setFocus({ lat: trip.lat, lng: trip.lng });
     router.push({ pathname: '/trips/[id]', params: { id: trip.id } });
+    setTimeout(() => {
+      setSelectedId(null);
+      setFocus(null);
+    }, RESET_AFTER_OPEN_MS);
   };
 
   return (
