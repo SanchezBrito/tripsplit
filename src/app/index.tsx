@@ -17,7 +17,10 @@ import { Globe } from '@/features/globe/globe';
 import { useProfile } from '@/features/profile/use-profile';
 import { mockMe } from '@/features/trips/mock-trips';
 import type { Person, TripSummary } from '@/features/trips/types';
-import { useTrips } from '@/features/trips/use-trips';
+import { TripError } from '@/features/trips/api';
+import { useDeleteTrip, useLeaveTrip, useTrips } from '@/features/trips/use-trips';
+import { confirmDestructive, showMessage } from '@/lib/confirm';
+import { haptics } from '@/lib/haptics';
 import { colors, motion, radius, screenPadding, spacing } from '@/theme';
 
 /** Content column width; the globe never grows past it. */
@@ -46,6 +49,29 @@ export default function HomeScreen() {
 
   const createTrip = () => router.push('/trips/new');
   const joinTrip = () => router.push('/join');
+
+  const deleteTrip = useDeleteTrip();
+  const leaveTrip = useLeaveTrip();
+
+  /** Long press on a card: the organiser can delete the trip, anyone else can leave it. */
+  const removeTrip = async (trip: TripSummary) => {
+    haptics.press();
+    const isOwner = trip.myRole === 'owner';
+    const confirmed = await confirmDestructive({
+      title: t(isOwner ? 'trips.deleteTitle' : 'trip.leaveTitle', { name: trip.name }),
+      message: t(isOwner ? 'trips.deleteBody' : 'trip.leaveBody'),
+      confirmLabel: t(isOwner ? 'trips.deleteConfirm' : 'trip.leaveConfirm'),
+      cancelLabel: t('common.cancel'),
+    });
+    if (!confirmed) return;
+    try {
+      await (isOwner ? deleteTrip : leaveTrip).mutateAsync(trip.id);
+      haptics.success();
+    } catch (error) {
+      const key = error instanceof TripError ? error.key : 'trips.errors.generic';
+      showMessage(trip.name, t(key));
+    }
+  };
 
   /** Opens the trip; meanwhile the globe turns to it, so it's there when you come back. */
   const openTrip = (trip: TripSummary) => {
@@ -130,7 +156,11 @@ export default function HomeScreen() {
                   key={trip.id}
                   entering={FadeInDown.delay(index * motion.stagger).springify()}
                 >
-                  <TripCard trip={trip} onPress={() => openTrip(trip)} />
+                  <TripCard
+                    trip={trip}
+                    onPress={() => openTrip(trip)}
+                    onLongPress={() => void removeTrip(trip)}
+                  />
                 </Animated.View>
               ))}
             </View>

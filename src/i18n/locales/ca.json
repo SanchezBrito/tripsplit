@@ -47,7 +47,9 @@
     "leaveBody": "Deixaràs de veure el viatge i el seu pressupost. Pots tornar amb el codi.",
     "leaveConfirm": "Surt",
     "spentOnly": "{{spent}} gastat",
-    "spentShort": "{{spent}} gastat"
+    "spentShort": "{{spent}} gastat",
+    "longPressDelete": "Mantén premut per esborrar-lo.",
+    "longPressLeave": "Mantén premut per sortir del viatge."
   },
   "actions": {
     "createTrip": "Crear viatge",

@@ -12,6 +12,10 @@ export const haptics = {
   tap: () => {
     if (enabled) void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
   },
+  /** Long press: a firmer bump that says "more options". */
+  press: () => {
+    if (enabled) void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
+  },
   /** Selection change: pickers, language switch. */
   select: () => {
     if (enabled) void Haptics.selectionAsync().catch(() => {});

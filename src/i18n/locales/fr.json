@@ -47,7 +47,9 @@
     "leaveBody": "Vous ne verrez plus le voyage ni son budget. Vous pourrez revenir avec le code.",
     "leaveConfirm": "Quitter",
     "spentOnly": "{{spent}} dépensés",
-    "spentShort": "{{spent}} dépensés"
+    "spentShort": "{{spent}} dépensés",
+    "longPressDelete": "Appui long pour le supprimer.",
+    "longPressLeave": "Appui long pour quitter le voyage."
   },
   "actions": {
     "createTrip": "Créer un voyage",

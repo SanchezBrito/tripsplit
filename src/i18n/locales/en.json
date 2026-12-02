@@ -47,7 +47,9 @@
     "leaveBody": "You'll stop seeing the trip and its budget. You can come back with the code.",
     "leaveConfirm": "Leave",
     "spentOnly": "{{spent}} spent",
-    "spentShort": "{{spent}} spent"
+    "spentShort": "{{spent}} spent",
+    "longPressDelete": "Press and hold to delete it.",
+    "longPressLeave": "Press and hold to leave the trip."
   },
   "actions": {
     "createTrip": "Create trip",

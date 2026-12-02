@@ -7,6 +7,15 @@ type ConfirmOptions = {
   cancelLabel: string;
 };
 
+/** Shows a short message with an OK button (native alert, or the browser dialog on web). */
+export function showMessage(title: string, message: string): void {
+  if (Platform.OS === 'web') {
+    window.alert(`${title}\n\n${message}`);
+    return;
+  }
+  Alert.alert(title, message);
+}
+
 /**
  * Asks before something that can't be undone (deleting, leaving).
  * Native: the system alert with a red "destructive" button. Web: the browser dialog,

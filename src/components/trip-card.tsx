@@ -14,12 +14,17 @@ import { ProgressBar } from './progress-bar';
 import { Text } from './text';
 import { TripCover } from './trip-cover';
 
+/** Long enough not to fire while scrolling, short enough to feel responsive. */
+const LONG_PRESS_MS = 450;
+
 type Props = {
   trip: TripSummary;
   onPress?: () => void;
+  /** Long press: delete (organiser) or leave (member). */
+  onLongPress?: () => void;
 };
 
-export function TripCard({ trip, onPress }: Props) {
+export function TripCard({ trip, onPress, onLongPress }: Props) {
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
   const money = (minor: number) => formatMoney(minor, trip.currency, locale, { compact: true });
@@ -34,8 +39,16 @@ export function TripCard({ trip, onPress }: Props) {
     <PressableScale
       accessibilityRole="button"
       accessibilityLabel={t('trip.open', { name: trip.name })}
-      accessibilityHint={`${dates}. ${spentOf}`}
+      accessibilityHint={`${dates}. ${spentOf}. ${t(trip.myRole === 'owner' ? 'trip.longPressDelete' : 'trip.longPressLeave')}`}
+      accessibilityActions={[
+        { name: 'longpress', label: t(trip.myRole === 'owner' ? 'trips.delete' : 'trip.leave') },
+      ]}
+      onAccessibilityAction={(event) => {
+        if (event.nativeEvent.actionName === 'longpress') onLongPress?.();
+      }}
       onPress={onPress}
+      onLongPress={onLongPress}
+      delayLongPress={LONG_PRESS_MS}
       style={styles.card}
     >
       <TripCover cover={trip.cover} style={styles.cover} />
