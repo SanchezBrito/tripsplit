@@ -204,3 +204,14 @@ encajar en un esquema fijo, y la persona revisa y asigna cada línea antes de gu
 | Borrar | Autor              | Solo tus propios mensajes                                                 |
 
 Tests: `supabase/tests/messages_rls.test.sql` (incluido en `npm run db:test`).
+
+### Chat completo (migración `20261202211353_chat_reactions_replies_themes.sql`)
+
+| Tabla / columna          | Regla                                                                                   |
+| ------------------------ | --------------------------------------------------------------------------------------- |
+| `trip_messages.body`     | Editar: solo el autor; `edited_at` lo pone la BD; ninguna otra columna se puede cambiar |
+| `trip_messages.reply_to` | Solo puede citar un mensaje del mismo viaje (trigger)                                   |
+| `message_reactions`      | Leer: miembros; crear/cambiar/quitar: solo la tuya; emoji de una lista cerrada          |
+| `trip_chat_settings`     | Leer y cambiar: miembros; tema de una lista cerrada; `updated_by` lo pone la BD         |
+
+Tests: `supabase/tests/chat_extras_rls.test.sql` (incluido en `npm run db:test`). Advisors: sin avisos nuevos.

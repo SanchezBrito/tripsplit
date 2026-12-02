@@ -89,6 +89,9 @@
 - [x] Carrusel de viajes bajo el globo: deslizar gira el globo, un toque abre el viaje
 - [x] Fotos también para países enteros (capital, sin mapas ni satélite)
 - [x] Web: altura real de la pantalla y sin rebote; sin rebote en Home y viaje
+- [x] Tres plantillas (A Día, B Costa, C Noche) + editor de colores con vista previa y "Restablecer"
+- [x] Globo "real ilustrado": países reales (Natural Earth, incluidos en la app) pintados con los colores del tema
+- [x] Chat tipo Instagram: reacciones (doble toque ❤️ / mantener pulsado), responder deslizando, editar, deshacer envío y 8 temas compartidos por viaje
 - [ ] Notificaciones push con la app cerrada (necesita build propia + cuenta de Apple Developer)
 - [ ] **Siguiente:** más dinamismo y claridad de uso en el diseño (lo pidió Alex)
 - [ ] "¿Olvidaste la contraseña?" con código por email

@@ -273,3 +273,28 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
   el globo a su destino (vuelo suave, deslizamiento a la misma altura entre viajes) y un toque la abre.
 - **Alternativas:** lista vertical con doble toque (había que subir para ver el globo con muchos viajes) o globo solo
   decorativo (perdía su utilidad). El carrusel es el patrón mapa + tarjetas de Airbnb o Google Maps.
+
+## 038 — Plantillas de apariencia con colores derivados
+
+- **Elegido:** tres plantillas completas (`src/theme/theme-options.ts`). El usuario puede cambiar fondo, tarjetas,
+  color principal, cabecera y los dos colores del globo; los colores de texto, cristal y "texto sobre acento" se
+  **derivan** con la fórmula de contraste WCAG, así que una paleta personalizada nunca queda ilegible (tests).
+- **Restablecer:** se guardan solo los colores cambiados (`overrides`); vaciarlos vuelve a la plantilla.
+- Sigue aplicándose al arrancar (decisión 032): el editor tiene vista previa en directo y "Aplicar" reinicia la app.
+
+## 039 — Globo con los países reales, dibujados
+
+- **Elegido:** contornos de Natural Earth 1:110m (dominio público), simplificados a 118 KB y **empaquetados en la app**
+  (`src/features/globe/countries.json`): sin descargas extra ni riesgo de que alguien cambie el archivo. globe.gl los
+  pinta como polígonos planos con los colores del tema; el mar es un material mate del color de la plantilla.
+- **Por qué:** el usuario quería la Tierra real pero con el estilo de la app; la foto de satélite chocaba con el diseño.
+
+## 040 — Chat completo (reacciones, respuestas, edición, temas)
+
+- **Base de datos:** `reply_to` (debe ser del mismo viaje, trigger), `edited_at` (lo pone la BD), `message_reactions`
+  (una por persona y mensaje, lista cerrada de 8 emojis) y `trip_chat_settings` (tema compartido; quién y cuándo lo
+  pone la BD). Todo con RLS y tests SQL (`chat_extras_rls.test.sql`).
+- **Gestos (Gesture Handler 3, API de hooks):** doble toque = ❤️, mantener pulsado = menú de reacciones y acciones,
+  deslizar a la derecha = responder. Los gestos son simultáneos con el scroll vertical (`failOffsetY`).
+- **Sin upsert:** los permisos por columna no dejan a PostgREST hacer `insert … on conflict update` de todas las
+  columnas, así que la app decide entre insertar, actualizar o borrar (sabe cuál es su reacción actual).
