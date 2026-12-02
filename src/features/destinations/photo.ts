@@ -1,0 +1,273 @@
+import { z } from 'zod';
+
+/**
+ * Emblematic photo of a destination, from Wikimedia (free, no API key):
+ *  1. Find the city's Wikidata item through its Wikipedia article (in the user's language,
+ *     then English). Disambiguation pages are skipped.
+ *  2. Check the item's coordinates are near the trip (so "Córdoba" is the right one).
+ *  3. Take the item's image (P18): Wikidata keeps a representative photo of each city —
+ *     the Sagrada Família for Barcelona, the Eiffel Tower for Paris. If there's none,
+ *     use the lead image of the English article.
+ *  4. Ask Wikimedia Commons for a resized version and the author and license, which we show.
+ * Only the destination name and its coordinates are sent; nothing about the user.
+ */
+
+export type DestinationPhoto = {
+  /** Resized JPEG served by Wikimedia (upload. or thumb.wikimedia.org). */
+  url: string;
+  author: string;
+  license: string;
+  /** Commons page of the file, for the credit link. */
+  sourceUrl: string;
+};
+
+const HEADERS = { 'Api-User-Agent': 'TripSplit/1.0 (portfolio app)' };
+/** The city item must be this close to the trip's coordinates. */
+const MAX_DISTANCE_KM = 60;
+const WIDTH = 1200;
+
+// ---------------------------------------------------------------------------
+// Pure helpers (tested)
+// ---------------------------------------------------------------------------
+
+const articleSchema = z.object({
+  query: z.object({
+    pages: z.array(
+      z.object({
+        missing: z.boolean().optional(),
+        pageimage: z.string().optional(),
+        pageprops: z
+          .object({ wikibase_item: z.string().optional(), disambiguation: z.string().optional() })
+          .optional(),
+      }),
+    ),
+  }),
+});
+
+export type ArticleInfo = { itemId: string; leadImage: string | null };
+
+/** Wikidata id and lead image of a Wikipedia article; null for missing or ambiguous pages. */
+export function parseArticle(json: unknown): ArticleInfo | null {
+  const parsed = articleSchema.safeParse(json);
+  const page = parsed.success ? parsed.data.query.pages[0] : undefined;
+  if (!page || page.missing || page.pageprops?.disambiguation !== undefined) return null;
+  const itemId = page.pageprops?.wikibase_item;
+  if (!itemId || !/^Q\d+$/.test(itemId)) return null;
+  return { itemId, leadImage: page.pageimage ?? null };
+}
+
+const claimsSchema = z.object({
+  claims: z.record(
+    z.string(),
+    z.array(
+      z.object({ mainsnak: z.object({ datavalue: z.object({ value: z.unknown() }).optional() }) }),
+    ),
+  ),
+});
+
+/** Values of one property in a wbgetclaims answer. */
+export function claimValues(json: unknown, property: string): unknown[] {
+  const parsed = claimsSchema.safeParse(json);
+  if (!parsed.success) return [];
+  return (parsed.data.claims[property] ?? []).flatMap((claim) =>
+    claim.mainsnak.datavalue ? [claim.mainsnak.datavalue.value] : [],
+  );
+}
+
+/** Great-circle distance in km. */
+export function distanceKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
+  const rad = (deg: number) => (deg * Math.PI) / 180;
+  const dLat = rad(b.lat - a.lat);
+  const dLng = rad(b.lng - a.lng);
+  const h =
+    Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+}
+
+const isPhoto = (file: string) => /\.(jpe?g|webp)$/i.test(file);
+
+/** Prefers the item's own photos (P18), then the article's lead image. Maps, flags, SVGs and PNGs are skipped. */
+export function pickImage(itemImages: unknown[], leadImage: string | null): string | null {
+  const files = itemImages.filter((value): value is string => typeof value === 'string');
+  return files.find(isPhoto) ?? (leadImage && isPhoto(leadImage) ? leadImage : null);
+}
+
+const imageInfoSchema = z.object({
+  query: z.object({
+    pages: z.array(
+      z.object({
+        imageinfo: z
+          .array(
+            z.object({
+              thumburl: z.string(),
+              descriptionurl: z.string(),
+              extmetadata: z
+                .object({
+                  Artist: z.object({ value: z.string() }).optional(),
+                  LicenseShortName: z.object({ value: z.string() }).optional(),
+                })
+                .optional(),
+            }),
+          )
+          .optional(),
+      }),
+    ),
+  }),
+});
+
+/** Turns "<a href=...>Jane Doe</a>" into "Jane Doe". */
+export function stripHtml(html: string): string {
+  return html
+    .replace(/<[^>]*>/g, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** Wikimedia's own image hosts: nothing else is ever loaded. */
+const IMAGE_HOSTS = /^https:\/\/(upload|thumb)\.wikimedia\.org\//;
+
+/** Thumbnail URL and credit from Commons; only https URLs on Wikimedia's image hosts are accepted. */
+export function parseImageInfo(json: unknown): DestinationPhoto | null {
+  const parsed = imageInfoSchema.safeParse(json);
+  const info = parsed.success ? parsed.data.query.pages[0]?.imageinfo?.[0] : undefined;
+  if (!info || !IMAGE_HOSTS.test(info.thumburl)) return null;
+  return {
+    url: info.thumburl,
+    author: stripHtml(info.extmetadata?.Artist?.value ?? '').slice(0, 80) || 'Wikimedia Commons',
+    license: stripHtml(info.extmetadata?.LicenseShortName?.value ?? '').slice(0, 40),
+    sourceUrl: info.descriptionurl,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Network
+// ---------------------------------------------------------------------------
+
+async function getJson(url: string, params: Record<string, string>, signal?: AbortSignal) {
+  const query = new URLSearchParams({ format: 'json', origin: '*', ...params });
+  const response = await fetch(`${url}?${query.toString()}`, { headers: HEADERS, signal });
+  if (!response.ok) throw new Error(`Wikimedia ${response.status}`);
+  return (await response.json()) as unknown;
+}
+
+async function articleByTitle(lang: string, title: string, signal?: AbortSignal) {
+  const json = await getJson(
+    `https://${lang}.wikipedia.org/w/api.php`,
+    {
+      action: 'query',
+      formatversion: '2',
+      redirects: '1',
+      titles: title,
+      prop: 'pageimages|pageprops',
+      piprop: 'name',
+      ppprop: 'wikibase_item|disambiguation',
+    },
+    signal,
+  );
+  return parseArticle(json);
+}
+
+/** "Córdoba" -> "cordoba": compares names ignoring case and accents. */
+export function normalizeName(text: string): string {
+  return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+}
+
+const geosearchSchema = z.object({
+  query: z.object({ geosearch: z.array(z.object({ title: z.string() })) }),
+});
+
+/**
+ * For ambiguous names ("Cuenca" is also a city in Ecuador): the closest article to the
+ * trip's coordinates whose title starts with the destination name ("Cuenca, Spain").
+ */
+export function pickNearbyTitle(json: unknown, name: string): string | null {
+  const parsed = geosearchSchema.safeParse(json);
+  if (!parsed.success) return null;
+  const wanted = normalizeName(name);
+  return (
+    parsed.data.query.geosearch.find((page) => normalizeName(page.title).startsWith(wanted))
+      ?.title ?? null
+  );
+}
+
+async function findArticle(
+  destination: { name: string; lat: number; lng: number },
+  language: string,
+  signal?: AbortSignal,
+) {
+  const languages = [...new Set([language, 'en'])];
+  for (const lang of languages) {
+    const article = await articleByTitle(lang, destination.name, signal);
+    if (article) return article;
+  }
+  // Plan B: search around the coordinates.
+  for (const lang of languages) {
+    const nearby = await getJson(
+      `https://${lang}.wikipedia.org/w/api.php`,
+      {
+        action: 'query',
+        list: 'geosearch',
+        gscoord: `${destination.lat}|${destination.lng}`,
+        gsradius: '10000',
+        gslimit: '50',
+      },
+      signal,
+    );
+    const title = pickNearbyTitle(nearby, destination.name);
+    if (title) {
+      const article = await articleByTitle(lang, title, signal);
+      if (article) return article;
+    }
+  }
+  return null;
+}
+
+export async function fetchDestinationPhoto(
+  destination: { name: string; lat: number; lng: number },
+  language: string,
+  signal?: AbortSignal,
+): Promise<DestinationPhoto | null> {
+  const article = await findArticle(
+    { ...destination, name: destination.name.slice(0, 120) },
+    language,
+    signal,
+  );
+  if (!article) return null;
+
+  const wikidata = 'https://www.wikidata.org/w/api.php';
+  const [coords, images] = await Promise.all([
+    getJson(wikidata, { action: 'wbgetclaims', entity: article.itemId, property: 'P625' }, signal),
+    getJson(wikidata, { action: 'wbgetclaims', entity: article.itemId, property: 'P18' }, signal),
+  ]);
+
+  // The article must be about a place near the trip (avoids a namesake on another continent).
+  const location = claimValues(coords, 'P625')[0] as
+    { latitude?: number; longitude?: number } | undefined;
+  if (
+    typeof location?.latitude !== 'number' ||
+    typeof location.longitude !== 'number' ||
+    distanceKm(destination, { lat: location.latitude, lng: location.longitude }) > MAX_DISTANCE_KM
+  ) {
+    return null;
+  }
+
+  const file = pickImage(claimValues(images, 'P18'), article.leadImage);
+  if (!file) return null;
+
+  const info = await getJson(
+    'https://commons.wikimedia.org/w/api.php',
+    {
+      action: 'query',
+      formatversion: '2',
+      titles: `File:${file}`,
+      prop: 'imageinfo',
+      iiprop: 'url|extmetadata',
+      iiurlwidth: String(WIDTH),
+      iiextmetadatafilter: 'Artist|LicenseShortName',
+    },
+    signal,
+  );
+  return parseImageInfo(info);
+}

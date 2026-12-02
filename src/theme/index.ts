@@ -1,4 +1,4 @@
-export { colors, isLight, palette, themePreference } from './colors';
+export { colors, isLight, onPhoto, palette, themePreference } from './colors';
 export { motion } from './motion';
 export { radius } from './radius';
 export { shadows } from './shadows';

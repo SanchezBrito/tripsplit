@@ -55,7 +55,8 @@
     "share": "Comparteix",
     "tapToCopy": "Toca per copiar",
     "copyCodeLabel": "Codi {{code}}. Toca per copiar-lo.",
-    "tapAgain": "Toca un altre cop per obrir"
+    "tapAgain": "Toca un altre cop per obrir",
+    "photoCredit": "Foto: {{credit}} · Wikimedia Commons"
   },
   "actions": {
     "createTrip": "Crear viatge",

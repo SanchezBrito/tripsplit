@@ -1,12 +1,13 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { ChevronLeft, LogOut, Pencil, Plus } from 'lucide-react-native';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Avatar } from '@/components/avatar';
 import { Button } from '@/components/button';
+import { DestinationBackdrop } from '@/components/destination-backdrop';
 import { EdgeFade } from '@/components/edge-fade';
 import { Flag } from '@/components/flag';
 import { IconButton } from '@/components/icon-button';
@@ -15,8 +16,9 @@ import { PressableScale } from '@/components/pressable-scale';
 import { ProgressBar } from '@/components/progress-bar';
 import { Skeleton, SkeletonBox } from '@/components/skeleton';
 import { Text } from '@/components/text';
-import { TripCover } from '@/components/trip-cover';
 import { useAuth } from '@/features/auth/auth-provider';
+import type { DestinationPhoto } from '@/features/destinations/photo';
+import { useDestinationPhoto } from '@/features/destinations/use-destination-photo';
 import { ExpensesSection } from '@/features/expenses/trip-expenses';
 import { ConvertedAmount } from '@/features/rates/converted-amount';
 import { TripError } from '@/features/trips/api';
@@ -29,7 +31,7 @@ import { formatDateRange } from '@/lib/date';
 import { formatMoney } from '@/lib/money';
 import { colors, motion, radius, screenPadding, sizes, spacing } from '@/theme';
 
-const HERO_HEIGHT = 220;
+const HERO_HEIGHT = 300;
 const MAX_WIDTH = 520;
 
 export default function TripScreen() {
@@ -37,6 +39,9 @@ export default function TripScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { data: trip, error, refetch, isPending } = useTrip(id);
   const insets = useSafeAreaInsets();
+  const { data: photo } = useDestinationPhoto(
+    trip ? { name: trip.destinationName, lat: trip.lat, lng: trip.lng } : null,
+  );
 
   const back = (
     <View style={[styles.topBar, { top: insets.top + spacing.sm }]}>
@@ -84,8 +89,8 @@ export default function TripScreen() {
     <View style={styles.screen}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={[styles.hero, { height: HERO_HEIGHT + insets.top }]}>
-          <TripCover cover={trip.cover} />
-          <EdgeFade height={HERO_HEIGHT * 0.6} />
+          <DestinationBackdrop photo={photo} cover={trip.cover} shade={0.35} />
+          <EdgeFade height={HERO_HEIGHT * 0.55} />
         </View>
 
         <View style={styles.body}>
@@ -98,6 +103,7 @@ export default function TripScreen() {
               {trip.destinationName} ·{' '}
               {formatDateRange(trip.startDate, trip.endDate, i18n.language)}
             </Text>
+            {photo ? <PhotoCredit photo={photo} /> : null}
           </Animated.View>
 
           <BudgetSummary trip={trip} />
@@ -108,6 +114,24 @@ export default function TripScreen() {
       </ScrollView>
       {back}
     </View>
+  );
+}
+
+/** Photos from Wikimedia Commons are free to use with credit to their author and license. */
+function PhotoCredit({ photo }: { photo: DestinationPhoto }) {
+  const { t } = useTranslation();
+  const credit = [photo.author, photo.license].filter(Boolean).join(' · ');
+  return (
+    <PressableScale
+      haptic={false}
+      accessibilityRole="link"
+      onPress={() => void Linking.openURL(photo.sourceUrl)}
+      hitSlop={spacing.sm}
+    >
+      <Text variant="caption" numberOfLines={1}>
+        {t('trip.photoCredit', { credit })}
+      </Text>
+    </PressableScale>
   );
 }
 

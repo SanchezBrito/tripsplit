@@ -55,7 +55,8 @@
     "share": "Share",
     "tapToCopy": "Tap to copy",
     "copyCodeLabel": "Code {{code}}. Tap to copy it.",
-    "tapAgain": "Tap again to open"
+    "tapAgain": "Tap again to open",
+    "photoCredit": "Photo: {{credit}} · Wikimedia Commons"
   },
   "actions": {
     "createTrip": "Create trip",

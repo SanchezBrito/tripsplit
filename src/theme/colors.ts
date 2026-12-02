@@ -97,3 +97,13 @@ export const colors = {
   /** Avatar backgrounds, picked by a stable hash of the user id. */
   avatars: [palette.aurora, palette.cityLight, palette.sky, '#F4A6C6', '#C6B4FF'],
 } as const;
+
+/**
+ * Text and chips on top of photos and trip covers. Those are always dark night imagery
+ * (with a shade), so these stay light in both light and dark mode.
+ */
+export const onPhoto = {
+  text: palette.moon,
+  textSoft: 'rgba(234, 240, 247, 0.78)',
+  chip: 'rgba(8, 18, 31, 0.45)',
+} as const;
