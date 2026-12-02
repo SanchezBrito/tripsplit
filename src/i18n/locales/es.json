@@ -190,7 +190,7 @@
   },
   "join": {
     "title": "Unirme a un viaje",
-    "body": "Pide el código a quien organiza el viaje y escríbelo aquí.",
+    "body": "Escribe el código que te han enviado, o pega el mensaje de invitación entero.",
     "code": "Código de invitación",
     "submit": "Unirme",
     "errors": {

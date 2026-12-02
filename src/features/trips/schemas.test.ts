@@ -74,6 +74,12 @@ describe('inviteCodeSchema', () => {
     expect(inviteCodeSchema.parse(' a1b2c 3d4e5 ')).toBe('A1B2C3D4E5');
   });
 
+  it('finds the code inside the pasted invitation message', () => {
+    expect(
+      inviteCodeSchema.parse('Únete a mi viaje «Lisboa» en TripSplit con este código: a1b2c3d4e5'),
+    ).toBe('A1B2C3D4E5');
+  });
+
   it('rejects codes with the wrong shape', () => {
     expect(inviteCodeSchema.safeParse('SHORT').success).toBe(false);
     expect(inviteCodeSchema.safeParse('ZZZZZZZZZZ').success).toBe(false);

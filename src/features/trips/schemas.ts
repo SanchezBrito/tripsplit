@@ -85,10 +85,19 @@ export function blockFormSchema(currency: string) {
 
 export type BlockFormValues = z.output<ReturnType<typeof blockFormSchema>>;
 
-/** Invite codes are 10 hex characters; we accept lowercase and spaces while typing. */
+/**
+ * Invite codes are 10 hex characters. We accept lowercase and spaces while typing,
+ * and also the whole invitation message pasted from WhatsApp: the code is taken from it.
+ */
+export function extractInviteCode(text: string): string {
+  const inMessage = text.match(/\b[0-9A-Fa-f]{10}\b/g);
+  const code = inMessage?.at(-1) ?? text.replace(/\s/g, '');
+  return code.toUpperCase();
+}
+
 export const inviteCodeSchema = z
   .string()
-  .transform((text) => text.replace(/\s/g, '').toUpperCase())
+  .transform(extractInviteCode)
   .pipe(z.string().regex(/^[0-9A-F]{10}$/, { error: 'join.errors.invalidFormat' }));
 
 /** First error of each field, keyed by field name. */

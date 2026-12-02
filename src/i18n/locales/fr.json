@@ -190,7 +190,7 @@
   },
   "join": {
     "title": "Rejoindre un voyage",
-    "body": "Demandez le code à la personne qui organise le voyage et saisissez-le ici.",
+    "body": "Saisissez le code reçu, ou collez le message d'invitation en entier.",
     "code": "Code d'invitation",
     "submit": "Rejoindre",
     "errors": {

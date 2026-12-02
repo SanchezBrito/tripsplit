@@ -190,7 +190,7 @@
   },
   "join": {
     "title": "Uneix-me a un viatge",
-    "body": "Demana el codi a qui organitza el viatge i escriu-lo aquí.",
+    "body": "Escriu el codi que t'han enviat, o enganxa el missatge d'invitació sencer.",
     "code": "Codi d'invitació",
     "submit": "Uneix-m'hi",
     "errors": {

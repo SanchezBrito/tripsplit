@@ -190,7 +190,7 @@
   },
   "join": {
     "title": "Join a trip",
-    "body": "Ask the trip organiser for the code and type it here.",
+    "body": "Type the code you were sent, or paste the whole invitation message.",
     "code": "Invite code",
     "submit": "Join",
     "errors": {

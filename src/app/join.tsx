@@ -59,7 +59,7 @@ export default function JoinTripScreen() {
         autoCapitalize="characters"
         autoCorrect={false}
         autoFocus
-        maxLength={14}
+        maxLength={300}
         returnKeyType="go"
         onSubmitEditing={() => void submit()}
         error={error ? t(error as 'join.errors.notFound') : undefined}
