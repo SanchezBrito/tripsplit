@@ -56,7 +56,8 @@
     "tapToCopy": "Tap to copy",
     "copyCodeLabel": "Code {{code}}. Tap to copy it.",
     "tapAgain": "Tap again to open",
-    "photoCredit": "Photo: {{credit}} · Wikimedia Commons"
+    "photoCredit": "Photo: {{credit}} · Wikimedia Commons",
+    "inviteTitle": "Invite to the trip"
   },
   "actions": {
     "createTrip": "Create trip",

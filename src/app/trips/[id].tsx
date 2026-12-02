@@ -1,5 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { ChevronLeft, LogOut, Pencil, Plus } from 'lucide-react-native';
+import { ChevronLeft, LogOut, Pencil, Plus, Share2 } from 'lucide-react-native';
+import { useState } from 'react';
 import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown } from 'react-native-reanimated';
@@ -24,7 +25,7 @@ import { ExpensesSection } from '@/features/expenses/trip-expenses';
 import { ConvertedAmount } from '@/features/rates/converted-amount';
 import { TripError } from '@/features/trips/api';
 import { CATEGORY_ICONS } from '@/features/trips/category-icons';
-import { InviteCard } from '@/features/trips/invite-card';
+import { InviteSheet } from '@/features/trips/invite-sheet';
 import type { BudgetBlock, TripSummary } from '@/features/trips/types';
 import { useLeaveTrip, useTrip } from '@/features/trips/use-trips';
 import { confirmDestructive } from '@/lib/confirm';
@@ -40,6 +41,7 @@ export default function TripScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { data: trip, error, refetch, isPending } = useTrip(id);
   const insets = useSafeAreaInsets();
+  const [inviteOpen, setInviteOpen] = useState(false);
   const { data: photo } = useDestinationPhoto(
     trip ? { name: trip.destinationName, lat: trip.lat, lng: trip.lng } : null,
   );
@@ -97,9 +99,16 @@ export default function TripScreen() {
         <View style={styles.body}>
           <Animated.View entering={FadeInDown.duration(motion.duration.base)} style={styles.titles}>
             <Flag code={trip.countryCode} size={sizes.flagLarge} />
-            <Text variant="display" accessibilityRole="header">
-              {trip.name}
-            </Text>
+            <View style={styles.titleRow}>
+              <Text variant="display" accessibilityRole="header" style={styles.flex}>
+                {trip.name}
+              </Text>
+              <IconButton
+                icon={Share2}
+                accessibilityLabel={t('trip.inviteTitle')}
+                onPress={() => setInviteOpen(true)}
+              />
+            </View>
             <Text variant="body" color={colors.textSecondary}>
               {trip.destinationName} ·{' '}
               {formatDateRange(trip.startDate, trip.endDate, i18n.language)}
@@ -115,6 +124,7 @@ export default function TripScreen() {
         </View>
       </ScrollView>
       {back}
+      <InviteSheet trip={trip} visible={inviteOpen} onClose={() => setInviteOpen(false)} />
     </View>
   );
 }
@@ -301,8 +311,6 @@ function PeopleSection({ trip }: { trip: TripSummary }) {
         })}
       </ListGroup>
 
-      <InviteCard trip={trip} />
-
       {trip.myRole === 'member' ? (
         <PressableScale
           accessibilityRole="button"
@@ -339,6 +347,7 @@ const styles = StyleSheet.create({
     gap: spacing.xxl,
   },
   section: { gap: spacing.md },
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, alignSelf: 'stretch' },
   titles: { gap: spacing.sm, alignItems: 'flex-start' },
   panel: {
     gap: spacing.sm,

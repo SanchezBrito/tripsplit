@@ -56,7 +56,8 @@
     "tapToCopy": "Toca para copiar",
     "copyCodeLabel": "Código {{code}}. Toca para copiarlo.",
     "tapAgain": "Toca otra vez para abrir",
-    "photoCredit": "Foto: {{credit}} · Wikimedia Commons"
+    "photoCredit": "Foto: {{credit}} · Wikimedia Commons",
+    "inviteTitle": "Invitar al viaje"
   },
   "actions": {
     "createTrip": "Crear viaje",

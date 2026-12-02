@@ -106,4 +106,6 @@ export const onPhoto = {
   text: palette.moon,
   textSoft: 'rgba(234, 240, 247, 0.78)',
   chip: 'rgba(8, 18, 31, 0.45)',
+  /** Dims the screen behind pop-ups. */
+  scrim: 'rgba(4, 9, 16, 0.6)',
 } as const;
