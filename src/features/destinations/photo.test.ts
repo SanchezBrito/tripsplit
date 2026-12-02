@@ -3,6 +3,7 @@ import { describe, expect, it } from '@jest/globals';
 import {
   claimValues,
   distanceKm,
+  enwikiTitle,
   normalizeName,
   parseArticle,
   parseImageInfo,
@@ -45,6 +46,11 @@ describe('pickImage', () => {
     );
     expect(pickImage(['Lisboa837.png'], 'Lisbon_(cropped).jpg')).toBe('Lisbon_(cropped).jpg');
     expect(pickImage(['Flag.svg'], 'Map.svg')).toBeNull();
+    // Poland: a topographic map comes first, then a real photo.
+    expect(pickImage(['Poland topo.jpg', 'Warsaw Old Town Market Square 10.JPG'], null)).toBe(
+      'Warsaw Old Town Market Square 10.JPG',
+    );
+    expect(pickImage(['Coat of arms of X.jpg', 'Mapa de Y.jpg'], null)).toBeNull();
     expect(pickImage([42, null], null)).toBeNull();
   });
 });
@@ -131,5 +137,29 @@ describe('pickNearbyTitle', () => {
     expect(pickNearbyTitle(json, 'Córdoba')).toBe('Cordoba (España)');
     expect(pickNearbyTitle(json, 'Sevilla')).toBeNull();
     expect(normalizeName(' Córdoba ')).toBe('cordoba');
+  });
+});
+
+describe('claimValues ranks', () => {
+  it('puts the preferred value first and drops deprecated ones', () => {
+    const json = {
+      claims: {
+        P36: [
+          { rank: 'normal', mainsnak: { datavalue: { value: { id: 'Q-old' } } } },
+          { rank: 'deprecated', mainsnak: { datavalue: { value: { id: 'Q-wrong' } } } },
+          { rank: 'preferred', mainsnak: { datavalue: { value: { id: 'Q-tokyo' } } } },
+        ],
+      },
+    };
+    expect(claimValues(json, 'P36')).toEqual([{ id: 'Q-tokyo' }, { id: 'Q-old' }]);
+  });
+});
+
+describe('enwikiTitle', () => {
+  it('reads the English article title of an item', () => {
+    const json = { entities: { Q597: { sitelinks: { enwiki: { title: 'Lisbon' } } } } };
+    expect(enwikiTitle(json, 'Q597')).toBe('Lisbon');
+    expect(enwikiTitle(json, 'Q1')).toBeNull();
+    expect(enwikiTitle('oops', 'Q597')).toBeNull();
   });
 });

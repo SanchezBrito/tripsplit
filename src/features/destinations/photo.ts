@@ -24,6 +24,8 @@ export type DestinationPhoto = {
 const HEADERS = { 'Api-User-Agent': 'TripSplit/1.0 (portfolio app)' };
 /** The city item must be this close to the trip's coordinates. */
 const MAX_DISTANCE_KM = 60;
+/** A whole country ("Polonia"): its center can be far from where the search puts it. */
+const MAX_COUNTRY_DISTANCE_KM = 1000;
 const WIDTH = 1200;
 
 // ---------------------------------------------------------------------------
@@ -60,18 +62,42 @@ const claimsSchema = z.object({
   claims: z.record(
     z.string(),
     z.array(
-      z.object({ mainsnak: z.object({ datavalue: z.object({ value: z.unknown() }).optional() }) }),
+      z.object({
+        rank: z.enum(['preferred', 'normal', 'deprecated']).optional(),
+        mainsnak: z.object({ datavalue: z.object({ value: z.unknown() }).optional() }),
+      }),
     ),
   ),
 });
 
-/** Values of one property in a wbgetclaims answer. */
+const RANK_ORDER = { preferred: 0, normal: 1, deprecated: 2 } as const;
+
+/**
+ * Values of one property in a wbgetclaims answer, the current one first: Wikidata marks it
+ * "preferred" (Japan has had several capitals; Tokyo is the preferred one). Deprecated
+ * values are dropped.
+ */
 export function claimValues(json: unknown, property: string): unknown[] {
   const parsed = claimsSchema.safeParse(json);
   if (!parsed.success) return [];
-  return (parsed.data.claims[property] ?? []).flatMap((claim) =>
-    claim.mainsnak.datavalue ? [claim.mainsnak.datavalue.value] : [],
-  );
+  return (parsed.data.claims[property] ?? [])
+    .filter((claim) => claim.rank !== 'deprecated')
+    .sort((a, b) => RANK_ORDER[a.rank ?? 'normal'] - RANK_ORDER[b.rank ?? 'normal'])
+    .flatMap((claim) => (claim.mainsnak.datavalue ? [claim.mainsnak.datavalue.value] : []));
+}
+
+const sitelinksSchema = z.object({
+  entities: z.record(
+    z.string(),
+    z.object({ sitelinks: z.record(z.string(), z.object({ title: z.string() })).optional() }),
+  ),
+});
+
+/** Title of the English Wikipedia article of a Wikidata item. */
+export function enwikiTitle(json: unknown, itemId: string): string | null {
+  const parsed = sitelinksSchema.safeParse(json);
+  if (!parsed.success) return null;
+  return parsed.data.entities[itemId]?.sitelinks?.enwiki?.title ?? null;
 }
 
 /** Great-circle distance in km. */
@@ -84,7 +110,11 @@ export function distanceKm(a: { lat: number; lng: number }, b: { lat: number; ln
   return 2 * 6371 * Math.asin(Math.sqrt(h));
 }
 
-const isPhoto = (file: string) => /\.(jpe?g|webp)$/i.test(file);
+/** Maps, flags and coats of arms are not the photo of a place. */
+const NOT_A_PHOTO =
+  /(map|topo|relief|location|locator|flag|coat[_ ]of[_ ]arms|escudo|bandera|mapa|satellite|orthographic|globe)/i;
+
+const isPhoto = (file: string) => /\.(jpe?g|webp)$/i.test(file) && !NOT_A_PHOTO.test(file);
 
 /** Prefers the item's own photos (P18), then the article's lead image. Maps, flags, SVGs and PNGs are skipped. */
 export function pickImage(itemImages: unknown[], leadImage: string | null): string | null {
@@ -237,10 +267,13 @@ export async function fetchDestinationPhoto(
   if (!article) return null;
 
   const wikidata = 'https://www.wikidata.org/w/api.php';
-  const [coords, images] = await Promise.all([
+  const [coords, images, isoCode] = await Promise.all([
     getJson(wikidata, { action: 'wbgetclaims', entity: article.itemId, property: 'P625' }, signal),
     getJson(wikidata, { action: 'wbgetclaims', entity: article.itemId, property: 'P18' }, signal),
+    // Countries have an ISO 3166 code (P297).
+    getJson(wikidata, { action: 'wbgetclaims', entity: article.itemId, property: 'P297' }, signal),
   ]);
+  const isCountry = claimValues(isoCode, 'P297').length > 0;
 
   // The article must be about a place near the trip (avoids a namesake on another continent).
   const location = claimValues(coords, 'P625')[0] as
@@ -248,12 +281,44 @@ export async function fetchDestinationPhoto(
   if (
     typeof location?.latitude !== 'number' ||
     typeof location.longitude !== 'number' ||
-    distanceKm(destination, { lat: location.latitude, lng: location.longitude }) > MAX_DISTANCE_KM
+    distanceKm(destination, { lat: location.latitude, lng: location.longitude }) >
+      (isCountry ? MAX_COUNTRY_DISTANCE_KM : MAX_DISTANCE_KM)
   ) {
     return null;
   }
 
-  const file = pickImage(claimValues(images, 'P18'), article.leadImage);
+  let file = pickImage(claimValues(images, 'P18'), article.leadImage);
+  // A country often only has maps or satellite pictures: use its capital's photo instead
+  // (Japan -> Tokyo).
+  if (!file && isCountry) {
+    const capital = claimValues(
+      await getJson(
+        wikidata,
+        { action: 'wbgetclaims', entity: article.itemId, property: 'P36' },
+        signal,
+      ),
+      'P36',
+    )[0] as { id?: string } | undefined;
+    if (capital?.id && /^Q\d+$/.test(capital.id)) {
+      const capitalImages = await getJson(
+        wikidata,
+        { action: 'wbgetclaims', entity: capital.id, property: 'P18' },
+        signal,
+      );
+      file = pickImage(claimValues(capitalImages, 'P18'), null);
+      // Last resort: the lead image of the capital's English article.
+      if (!file) {
+        const links = await getJson(
+          wikidata,
+          { action: 'wbgetentities', ids: capital.id, props: 'sitelinks', sitefilter: 'enwiki' },
+          signal,
+        );
+        const title = enwikiTitle(links, capital.id);
+        const capitalArticle = title ? await articleByTitle('en', title, signal) : null;
+        file = pickImage([], capitalArticle?.leadImage ?? null);
+      }
+    }
+  }
   if (!file) return null;
 
   const info = await getJson(
