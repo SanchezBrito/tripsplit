@@ -1,5 +1,6 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { MessagesSquare } from 'lucide-react-native';
+import { useCallback, useEffect } from 'react';
 import { FlatList, KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -9,6 +10,7 @@ import { Skeleton, SkeletonBox } from '@/components/skeleton';
 import { Text } from '@/components/text';
 import { useAuth } from '@/features/auth/auth-provider';
 import { ChatComposer } from '@/features/chat/chat-composer';
+import { useChatState } from '@/features/chat/chat-state';
 import { formatMessageTime, startsGroup } from '@/features/chat/format';
 import { MessageBubble } from '@/features/chat/message-bubble';
 import { useDeleteMessage, useMessages, useSendMessage } from '@/features/chat/use-chat';
@@ -27,6 +29,25 @@ export default function ChatScreen() {
   const send = useSendMessage(id);
   const remove = useDeleteMessage(id);
   const me = session?.user.id;
+  const markRead = useChatState((state) => state.markRead);
+  const setActiveTrip = useChatState((state) => state.setActiveTrip);
+
+  // While this chat is on screen, new messages here don't need a banner.
+  useFocusEffect(
+    useCallback(() => {
+      setActiveTrip(id);
+      markRead(id);
+      return () => {
+        markRead(id);
+        setActiveTrip(null);
+      };
+    }, [id, markRead, setActiveTrip]),
+  );
+  // Messages that arrive while it is open count as read.
+  const newestId = messages?.[0]?.id;
+  useEffect(() => {
+    if (newestId) markRead(id);
+  }, [newestId, id, markRead]);
 
   const people = new Map((trip?.members ?? []).map((member) => [member.id, member]));
   const author = (userId: string): Person =>

@@ -321,6 +321,9 @@
       "paid": "Ya he pagado mi parte",
       "next": "¿Quién paga la próxima?",
       "balances": "Mirad los saldos"
-    }
+    },
+    "unread_one": "{{count}} mensaje sin leer",
+    "unread_other": "{{count}} mensajes sin leer",
+    "toastLabel": "Mensaje nuevo de {{author}} en {{trip}}: {{body}}. Toca para abrir el chat."
   }
 }

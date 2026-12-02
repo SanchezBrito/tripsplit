@@ -321,6 +321,9 @@
       "paid": "J'ai payé ma part",
       "next": "Qui paie la prochaine fois ?",
       "balances": "Regardez les soldes"
-    }
+    },
+    "unread_one": "{{count}} message non lu",
+    "unread_other": "{{count}} messages non lus",
+    "toastLabel": "Nouveau message de {{author}} dans {{trip}} : {{body}}. Touchez pour ouvrir la discussion."
   }
 }

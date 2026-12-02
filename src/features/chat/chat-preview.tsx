@@ -3,6 +3,7 @@ import { ChevronRight, MessagesSquare } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { Badge } from '@/components/badge';
 import { PressableScale } from '@/components/pressable-scale';
 import { Text } from '@/components/text';
 import { useAuth } from '@/features/auth/auth-provider';
@@ -10,6 +11,7 @@ import type { TripSummary } from '@/features/trips/types';
 import { colors, radius, sizes, spacing } from '@/theme';
 
 import { formatMessageTime } from './format';
+import { badgeLabel, useUnreadCount } from './unread';
 import { useMessages } from './use-chat';
 
 const PREVIEW_COUNT = 2;
@@ -19,6 +21,7 @@ export function ChatPreview({ trip }: { trip: TripSummary }) {
   const { t, i18n } = useTranslation();
   const { session } = useAuth();
   const { data: messages } = useMessages(trip.id);
+  const { data: unread = 0 } = useUnreadCount(trip.id);
   const latest = (messages ?? []).slice(0, PREVIEW_COUNT).reverse();
   const names = new Map(trip.members.map((member) => [member.id, member.name]));
   const open = () => router.push({ pathname: '/trips/[id]/chat', params: { id: trip.id } });
@@ -39,6 +42,12 @@ export function ChatPreview({ trip }: { trip: TripSummary }) {
         <Text variant="headline" style={styles.flex}>
           {t('chat.title')}
         </Text>
+        {unread > 0 ? (
+          <Badge
+            label={badgeLabel(unread)}
+            accessibilityLabel={t('chat.unread', { count: unread })}
+          />
+        ) : null}
         <ChevronRight
           size={sizes.icon.md}
           color={colors.textSecondary}

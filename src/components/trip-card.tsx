@@ -1,7 +1,9 @@
+import { MessageCircle } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
+import { badgeLabel, useUnreadCount } from '@/features/chat/unread';
 import { useDestinationPhoto } from '@/features/destinations/use-destination-photo';
 import { ConvertedAmount } from '@/features/rates/converted-amount';
 import type { TripSummary } from '@/features/trips/types';
@@ -10,6 +12,7 @@ import { formatMoney } from '@/lib/money';
 import { colors, motion, onPhoto, radius, shadows, sizes, spacing } from '@/theme';
 
 import { AvatarStack } from './avatar';
+import { Badge } from './badge';
 import { DestinationBackdrop } from './destination-backdrop';
 import { Flag } from './flag';
 import { PressableScale } from './pressable-scale';
@@ -43,6 +46,7 @@ export function TripCard({ trip, onPress, onLongPress, selected = false }: Props
     lat: trip.lat,
     lng: trip.lng,
   });
+  const { data: unread = 0 } = useUnreadCount(trip.id);
   const money = (minor: number) => formatMoney(minor, trip.currency, locale, { compact: true });
   const dates = formatDateRange(trip.startDate, trip.endDate, locale);
   const progress = trip.budgetMinor > 0 ? trip.spentMinor / trip.budgetMinor : 0;
@@ -78,7 +82,16 @@ export function TripCard({ trip, onPress, onLongPress, selected = false }: Props
             {trip.destinationName}
           </Text>
         </View>
-        <AvatarStack people={trip.members} />
+        <View style={styles.topRight}>
+          {unread > 0 ? (
+            <Badge
+              label={badgeLabel(unread)}
+              icon={MessageCircle}
+              accessibilityLabel={t('chat.unread', { count: unread })}
+            />
+          ) : null}
+          <AvatarStack people={trip.members} />
+        </View>
       </View>
 
       <View style={styles.bottom}>
@@ -149,6 +162,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
     backgroundColor: onPhoto.chip,
   },
+  topRight: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   bottom: { gap: spacing.xs },
   spentRow: {
     flexDirection: 'row',

@@ -13,6 +13,8 @@ import { AuthProvider, useAuth } from '@/features/auth/auth-provider';
 // Loads saved preferences (language, currency) as soon as the app starts.
 import '@/features/settings/preferences-store';
 import { PreferencesSync } from '@/features/settings/preferences-sync';
+import { ChatNotifier } from '@/features/chat/chat-notifier';
+import { ChatToast } from '@/features/chat/chat-toast';
 import { RealtimeSync } from '@/features/trips/realtime-sync';
 import { colors, isLight } from '@/theme';
 
@@ -42,7 +44,9 @@ export default function RootLayout() {
           <StatusBar style={isLight ? 'dark' : 'light'} />
           <PreferencesSync />
           <RealtimeSync />
+          <ChatNotifier />
           <RootNavigator />
+          <ChatToast />
         </AuthProvider>
       </QueryClientProvider>
     </GestureHandlerRootView>

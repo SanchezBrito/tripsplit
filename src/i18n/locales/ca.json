@@ -321,6 +321,9 @@
       "paid": "Ja he pagat la meva part",
       "next": "Qui paga la propera?",
       "balances": "Mireu els saldos"
-    }
+    },
+    "unread_one": "{{count}} missatge sense llegir",
+    "unread_other": "{{count}} missatges sense llegir",
+    "toastLabel": "Missatge nou de {{author}} a {{trip}}: {{body}}. Toca per obrir el xat."
   }
 }
