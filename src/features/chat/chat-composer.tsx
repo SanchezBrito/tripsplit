@@ -1,26 +1,40 @@
-import { SendHorizontal } from 'lucide-react-native';
+import { Check, Pencil, Reply, SendHorizontal, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import Animated, { FadeInDown, FadeOut } from 'react-native-reanimated';
 
 import { PressableScale } from '@/components/pressable-scale';
 import { Text } from '@/components/text';
 import { haptics } from '@/lib/haptics';
-import { colors, fonts, radius, sizes, spacing, typography } from '@/theme';
+import { colors, fonts, motion, radius, sizes, spacing, typography } from '@/theme';
 
 type Props = {
   onSend: (text: string) => void;
   /** Ready-made phrases about money, one tap to send. */
   quickReplies?: string[];
-  autoFocus?: boolean;
+  /** Answering a message: shown above the field, with a cancel button. */
+  replyingTo?: { author: string; body: string } | null;
+  onCancelReply?: () => void;
+  /** Editing one of my messages: the field starts with its text. */
+  editing?: { body: string } | null;
+  onCancelEdit?: () => void;
 };
 
 const MAX_LENGTH = 500;
 
-/** Text field + send button, with quick replies above it. */
-export function ChatComposer({ onSend, quickReplies = [], autoFocus = false }: Props) {
+/** Text field + send button, with quick replies, and reply / edit banners. */
+export function ChatComposer({
+  onSend,
+  quickReplies = [],
+  replyingTo = null,
+  onCancelReply,
+  editing = null,
+  onCancelEdit,
+}: Props) {
   const { t } = useTranslation();
-  const [text, setText] = useState('');
+  // Editing starts with the message text (the screen remounts this with a new key).
+  const [text, setText] = useState(editing?.body ?? '');
   const canSend = text.trim().length > 0;
 
   const send = (value: string) => {
@@ -30,9 +44,52 @@ export function ChatComposer({ onSend, quickReplies = [], autoFocus = false }: P
     setText('');
   };
 
+  const banner = editing
+    ? { icon: Pencil, title: t('chat.editing'), body: editing.body, cancel: onCancelEdit }
+    : replyingTo
+      ? {
+          icon: Reply,
+          title: t('chat.replyingTo', { name: replyingTo.author }),
+          body: replyingTo.body,
+          cancel: onCancelReply,
+        }
+      : null;
+
   return (
     <View style={styles.wrapper}>
-      {quickReplies.length > 0 ? (
+      {banner ? (
+        <Animated.View
+          entering={FadeInDown.duration(motion.duration.base)}
+          exiting={FadeOut.duration(motion.duration.fast)}
+          style={styles.banner}
+        >
+          <banner.icon
+            size={sizes.icon.sm}
+            color={colors.accentText}
+            strokeWidth={sizes.iconStroke}
+          />
+          <View style={styles.flex}>
+            <Text variant="captionStrong" color={colors.accentText}>
+              {banner.title}
+            </Text>
+            <Text variant="caption" numberOfLines={1}>
+              {banner.body}
+            </Text>
+          </View>
+          <PressableScale
+            haptic={false}
+            accessibilityRole="button"
+            accessibilityLabel={t('common.cancel')}
+            hitSlop={spacing.sm}
+            onPress={() => {
+              if (editing) setText('');
+              banner.cancel?.();
+            }}
+          >
+            <X size={sizes.icon.sm} color={colors.textSecondary} strokeWidth={sizes.iconStroke} />
+          </PressableScale>
+        </Animated.View>
+      ) : quickReplies.length > 0 ? (
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -64,19 +121,22 @@ export function ChatComposer({ onSend, quickReplies = [], autoFocus = false }: P
           accessibilityLabel={t('chat.placeholder')}
           maxLength={MAX_LENGTH}
           multiline
-          autoFocus={autoFocus}
           style={styles.input}
         />
         <PressableScale
           haptic={false}
           accessibilityRole="button"
-          accessibilityLabel={t('chat.send')}
+          accessibilityLabel={t(editing ? 'chat.saveEdit' : 'chat.send')}
           accessibilityState={{ disabled: !canSend }}
           disabled={!canSend}
           onPress={() => send(text)}
           style={[styles.send, !canSend && styles.sendDisabled]}
         >
-          <SendHorizontal size={sizes.icon.md} color={colors.onAccent} strokeWidth={2} />
+          {editing ? (
+            <Check size={sizes.icon.md} color={colors.onAccent} strokeWidth={2.4} />
+          ) : (
+            <SendHorizontal size={sizes.icon.md} color={colors.onAccent} strokeWidth={2} />
+          )}
         </PressableScale>
       </View>
     </View>
@@ -85,6 +145,17 @@ export function ChatComposer({ onSend, quickReplies = [], autoFocus = false }: P
 
 const styles = StyleSheet.create({
   wrapper: { gap: spacing.sm },
+  flex: { flex: 1 },
+  banner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    padding: spacing.sm,
+    borderRadius: radius.md,
+    backgroundColor: colors.glass,
+    borderWidth: 1,
+    borderColor: colors.glassBorder,
+  },
   quickRow: { gap: spacing.sm },
   quick: {
     paddingHorizontal: spacing.md,

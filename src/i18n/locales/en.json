@@ -319,9 +319,9 @@
     "sendQuick": "Send: {{text}}",
     "empty": "No messages yet. Talk about the budget here without switching apps.",
     "previewEmpty": "Nobody has written yet.",
-    "deleteTitle": "Delete the message?",
+    "deleteTitle": "Unsend message?",
     "deleteBody": "It will disappear for the whole group.",
-    "deleteConfirm": "Delete",
+    "deleteConfirm": "Unsend",
     "quick": {
       "budget": "Shall we raise the budget?",
       "paid": "I've paid my share",
@@ -330,6 +330,30 @@
     },
     "unread_one": "{{count}} unread message",
     "unread_other": "{{count}} unread messages",
-    "toastLabel": "New message from {{author}} in {{trip}}: {{body}}. Tap to open the chat."
+    "toastLabel": "New message from {{author}} in {{trip}}: {{body}}. Tap to open the chat.",
+    "edited": "edited",
+    "bubbleHint": "Double tap to like; press and hold for more options.",
+    "actions": "Message options",
+    "addReaction": "React with {{emoji}} ({{count}})",
+    "removeReaction": "Remove your {{emoji}} ({{count}})",
+    "reply": "Reply",
+    "edit": "Edit",
+    "copy": "Copy",
+    "unsend": "Unsend",
+    "editing": "Editing message",
+    "replyingTo": "Replying to {{name}}",
+    "saveEdit": "Save changes",
+    "themeTitle": "Chat theme",
+    "themeHint": "The whole group will see it.",
+    "themes": {
+      "classic": "Classic",
+      "sunset": "Sunset",
+      "ocean": "Ocean",
+      "forest": "Forest",
+      "berry": "Berry",
+      "sand": "Sand",
+      "neon": "Neon",
+      "mono": "Black & white"
+    }
   }
 }

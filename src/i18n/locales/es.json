@@ -319,9 +319,9 @@
     "sendQuick": "Enviar: {{text}}",
     "empty": "Aún no hay mensajes. Comentad aquí el presupuesto sin cambiar de app.",
     "previewEmpty": "Nadie ha escrito todavía.",
-    "deleteTitle": "¿Borrar el mensaje?",
-    "deleteBody": "Desaparecerá para todo el grupo.",
-    "deleteConfirm": "Borrar",
+    "deleteTitle": "¿Deshacer el envío?",
+    "deleteBody": "El mensaje desaparecerá para todo el grupo.",
+    "deleteConfirm": "Deshacer envío",
     "quick": {
       "budget": "¿Subimos el presupuesto?",
       "paid": "Ya he pagado mi parte",
@@ -330,6 +330,30 @@
     },
     "unread_one": "{{count}} mensaje sin leer",
     "unread_other": "{{count}} mensajes sin leer",
-    "toastLabel": "Mensaje nuevo de {{author}} en {{trip}}: {{body}}. Toca para abrir el chat."
+    "toastLabel": "Mensaje nuevo de {{author}} en {{trip}}: {{body}}. Toca para abrir el chat.",
+    "edited": "editado",
+    "bubbleHint": "Doble toque para dar me gusta; mantén pulsado para más opciones.",
+    "actions": "Opciones del mensaje",
+    "addReaction": "Reaccionar con {{emoji}} ({{count}})",
+    "removeReaction": "Quitar tu {{emoji}} ({{count}})",
+    "reply": "Responder",
+    "edit": "Editar",
+    "copy": "Copiar",
+    "unsend": "Deshacer envío",
+    "editing": "Editando el mensaje",
+    "replyingTo": "Respondiendo a {{name}}",
+    "saveEdit": "Guardar cambios",
+    "themeTitle": "Tema del chat",
+    "themeHint": "Lo verá todo el grupo.",
+    "themes": {
+      "classic": "Clásico",
+      "sunset": "Atardecer",
+      "ocean": "Océano",
+      "forest": "Bosque",
+      "berry": "Frutos rojos",
+      "sand": "Arena",
+      "neon": "Neón",
+      "mono": "Blanco y negro"
+    }
   }
 }

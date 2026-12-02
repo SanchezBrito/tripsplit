@@ -319,9 +319,9 @@
     "sendQuick": "Envia: {{text}}",
     "empty": "Encara no hi ha missatges. Comenteu aquí el pressupost sense canviar d’app.",
     "previewEmpty": "Ningú no ha escrit encara.",
-    "deleteTitle": "Vols esborrar el missatge?",
-    "deleteBody": "Desapareixerà per a tot el grup.",
-    "deleteConfirm": "Esborra",
+    "deleteTitle": "Vols desfer l'enviament?",
+    "deleteBody": "El missatge desapareixerà per a tot el grup.",
+    "deleteConfirm": "Desfés l'enviament",
     "quick": {
       "budget": "Pugem el pressupost?",
       "paid": "Ja he pagat la meva part",
@@ -330,6 +330,30 @@
     },
     "unread_one": "{{count}} missatge sense llegir",
     "unread_other": "{{count}} missatges sense llegir",
-    "toastLabel": "Missatge nou de {{author}} a {{trip}}: {{body}}. Toca per obrir el xat."
+    "toastLabel": "Missatge nou de {{author}} a {{trip}}: {{body}}. Toca per obrir el xat.",
+    "edited": "editat",
+    "bubbleHint": "Doble toc per fer m'agrada; mantén premut per a més opcions.",
+    "actions": "Opcions del missatge",
+    "addReaction": "Reacciona amb {{emoji}} ({{count}})",
+    "removeReaction": "Treu el teu {{emoji}} ({{count}})",
+    "reply": "Respon",
+    "edit": "Edita",
+    "copy": "Copia",
+    "unsend": "Desfés l'enviament",
+    "editing": "Editant el missatge",
+    "replyingTo": "Responent a {{name}}",
+    "saveEdit": "Desa els canvis",
+    "themeTitle": "Tema del xat",
+    "themeHint": "El veurà tot el grup.",
+    "themes": {
+      "classic": "Clàssic",
+      "sunset": "Posta de sol",
+      "ocean": "Oceà",
+      "forest": "Bosc",
+      "berry": "Fruits vermells",
+      "sand": "Sorra",
+      "neon": "Neó",
+      "mono": "Blanc i negre"
+    }
   }
 }

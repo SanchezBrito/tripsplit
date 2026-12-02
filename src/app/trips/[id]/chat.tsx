@@ -1,36 +1,62 @@
+import * as Clipboard from 'expo-clipboard';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { MessagesSquare } from 'lucide-react-native';
-import { useCallback, useEffect } from 'react';
+import { MessagesSquare, Palette } from 'lucide-react-native';
+import { useCallback, useEffect, useState } from 'react';
 import { FlatList, KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { IconButton } from '@/components/icon-button';
 import { ScreenHeader } from '@/components/screen-header';
 import { Skeleton, SkeletonBox } from '@/components/skeleton';
 import { Text } from '@/components/text';
 import { useAuth } from '@/features/auth/auth-provider';
+import type { ChatMessage } from '@/features/chat/api';
 import { ChatComposer } from '@/features/chat/chat-composer';
 import { useChatState } from '@/features/chat/chat-state';
+import { ChatThemeSheet } from '@/features/chat/chat-theme-sheet';
+import { chatColors } from '@/features/chat/chat-themes';
 import { formatMessageTime, startsGroup } from '@/features/chat/format';
+import { MessageActions } from '@/features/chat/message-actions';
 import { MessageBubble } from '@/features/chat/message-bubble';
-import { useDeleteMessage, useMessages, useSendMessage } from '@/features/chat/use-chat';
+import {
+  useChatTheme,
+  useDeleteMessage,
+  useEditMessage,
+  useMessages,
+  useReact,
+  useSendMessage,
+  useSetChatTheme,
+} from '@/features/chat/use-chat';
 import { TripError } from '@/features/trips/api';
 import type { Person } from '@/features/trips/types';
 import { useTrip } from '@/features/trips/use-trips';
 import { confirmDestructive, showMessage } from '@/lib/confirm';
+import { haptics } from '@/lib/haptics';
 import { colors, screenPadding, sizes, spacing } from '@/theme';
 
 export default function ChatScreen() {
   const { t, i18n } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { session } = useAuth();
+  const me = session?.user.id;
   const { data: trip } = useTrip(id);
   const { data: messages, isPending } = useMessages(id);
+  const { data: themeKey = 'classic' } = useChatTheme(id);
   const send = useSendMessage(id);
+  const edit = useEditMessage(id);
   const remove = useDeleteMessage(id);
-  const me = session?.user.id;
+  const react = useReact(id);
+  const setTheme = useSetChatTheme(id);
   const markRead = useChatState((state) => state.markRead);
   const setActiveTrip = useChatState((state) => state.setActiveTrip);
+
+  const [replyTo, setReplyTo] = useState<ChatMessage | null>(null);
+  const [editing, setEditing] = useState<ChatMessage | null>(null);
+  const [actionsFor, setActionsFor] = useState<ChatMessage | null>(null);
+  const [themeOpen, setThemeOpen] = useState(false);
+
+  const palette = chatColors(themeKey, colors);
 
   // While this chat is on screen, new messages here don't need a banner.
   useFocusEffect(
@@ -52,30 +78,47 @@ export default function ChatScreen() {
   const people = new Map((trip?.members ?? []).map((member) => [member.id, member]));
   const author = (userId: string): Person =>
     people.get(userId) ?? { id: userId, name: t('expenses.formerMember') };
+  const nameOf = (userId: string) => (userId === me ? t('trip.you') : author(userId).name);
+  const byId = new Map((messages ?? []).map((message) => [message.id, message]));
+  const quoteOf = (message: ChatMessage | null) =>
+    message ? { author: nameOf(message.userId), body: message.body } : null;
   // The list is drawn upside down (newest at the bottom); grouping needs oldest-first.
   const oldestFirst = [...(messages ?? [])].reverse();
 
-  const onSend = (text: string) =>
-    send.mutate(text, {
-      onError: (error) =>
-        showMessage(
-          t('chat.title'),
-          t(error instanceof TripError ? error.key : 'trips.errors.generic'),
-        ),
-    });
+  const fail = (error: unknown) =>
+    showMessage(
+      t('chat.title'),
+      t(error instanceof TripError ? error.key : 'trips.errors.generic'),
+    );
 
-  const askDelete = async (messageId: string) => {
+  const onSend = (text: string) => {
+    if (editing) {
+      edit.mutate({ id: editing.id, body: text }, { onError: fail });
+      setEditing(null);
+      return;
+    }
+    send.mutate({ body: text, replyTo: replyTo?.id ?? null }, { onError: fail });
+    setReplyTo(null);
+  };
+
+  const unsend = async (message: ChatMessage) => {
     const confirmed = await confirmDestructive({
       title: t('chat.deleteTitle'),
       message: t('chat.deleteBody'),
       confirmLabel: t('chat.deleteConfirm'),
       cancelLabel: t('common.cancel'),
     });
-    if (confirmed) remove.mutate(messageId);
+    if (confirmed) remove.mutate(message.id, { onError: fail });
   };
 
+  const myReactionTo = (message: ChatMessage | null) =>
+    message?.reactions.find((reaction) => reaction.userId === me)?.emoji ?? null;
+
   return (
-    <SafeAreaView style={styles.screen} edges={['top', 'bottom']}>
+    <SafeAreaView
+      style={[styles.screen, { backgroundColor: palette.background }]}
+      edges={['top', 'bottom']}
+    >
       <KeyboardAvoidingView
         style={styles.flex}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -86,9 +129,16 @@ export default function ChatScreen() {
             dismiss="back"
             dismissLabel={t('trip.back')}
             onDismiss={() => router.back()}
+            actions={
+              <IconButton
+                icon={Palette}
+                accessibilityLabel={t('chat.themeTitle')}
+                onPress={() => setThemeOpen(true)}
+              />
+            }
           />
           {trip ? (
-            <Text variant="caption" numberOfLines={1}>
+            <Text variant="caption" color={palette.meta} numberOfLines={1}>
               {trip.name} · {t('trip.people', { count: trip.members.length })}
             </Text>
           ) : null}
@@ -112,39 +162,43 @@ export default function ChatScreen() {
               <View style={styles.empty}>
                 <MessagesSquare
                   size={sizes.icon.lg}
-                  color={colors.accentText}
+                  color={palette.meta}
                   strokeWidth={sizes.iconStroke}
                 />
-                <Text variant="body" color={colors.textSecondary} style={styles.center}>
+                <Text variant="body" color={palette.meta} style={styles.center}>
                   {t('chat.empty')}
                 </Text>
               </View>
             }
-            renderItem={({ item, index }) => {
-              const position = oldestFirst.length - 1 - index;
-              const mine = item.userId === me;
-              return (
-                <MessageBubble
-                  body={item.body}
-                  time={formatMessageTime(item.createdAt, i18n.language)}
-                  author={author(item.userId)}
-                  mine={mine}
-                  showAuthor={startsGroup(oldestFirst, position)}
-                  pending={item.id.startsWith('pending-')}
-                  onLongPress={
-                    mine && !item.id.startsWith('pending-')
-                      ? () => void askDelete(item.id)
-                      : undefined
-                  }
-                />
-              );
-            }}
+            renderItem={({ item, index }) => (
+              <MessageBubble
+                message={item}
+                author={author(item.userId)}
+                mine={item.userId === me}
+                me={me}
+                showAuthor={startsGroup(oldestFirst, oldestFirst.length - 1 - index)}
+                time={formatMessageTime(item.createdAt, i18n.language)}
+                quoted={quoteOf(item.replyTo ? (byId.get(item.replyTo) ?? null) : null)}
+                colors={palette}
+                onReact={(emoji) => react.mutate({ message: item, emoji }, { onError: fail })}
+                onOpenActions={() => setActionsFor(item)}
+                onReply={() => {
+                  setEditing(null);
+                  setReplyTo(item);
+                }}
+              />
+            )}
           />
         )}
 
         <View style={styles.composer}>
           <ChatComposer
+            key={editing?.id ?? 'new'}
             onSend={onSend}
+            replyingTo={quoteOf(replyTo)}
+            onCancelReply={() => setReplyTo(null)}
+            editing={editing ? { body: editing.body } : null}
+            onCancelEdit={() => setEditing(null)}
             quickReplies={[
               t('chat.quick.budget'),
               t('chat.quick.paid'),
@@ -154,17 +208,52 @@ export default function ChatScreen() {
           />
         </View>
       </KeyboardAvoidingView>
+
+      <MessageActions
+        message={actionsFor}
+        mine={actionsFor?.userId === me}
+        myReaction={myReactionTo(actionsFor)}
+        onClose={() => setActionsFor(null)}
+        onReact={(emoji) => {
+          if (actionsFor) react.mutate({ message: actionsFor, emoji }, { onError: fail });
+        }}
+        onReply={() => {
+          setEditing(null);
+          setReplyTo(actionsFor);
+        }}
+        onEdit={() => {
+          setReplyTo(null);
+          setEditing(actionsFor);
+        }}
+        onCopy={() => {
+          if (!actionsFor) return;
+          void Clipboard.setStringAsync(actionsFor.body);
+          haptics.success();
+        }}
+        onUnsend={() => {
+          if (actionsFor) void unsend(actionsFor);
+        }}
+      />
+
+      <ChatThemeSheet
+        visible={themeOpen}
+        current={themeKey}
+        onClose={() => setThemeOpen(false)}
+        onPick={(theme) => {
+          setTheme.mutate(theme, { onError: fail });
+          setThemeOpen(false);
+        }}
+      />
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.background },
+  screen: { flex: 1 },
   flex: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
   header: { paddingHorizontal: screenPadding, paddingTop: spacing.md, gap: spacing.xs },
   loading: { padding: screenPadding, gap: spacing.md },
   list: { flexGrow: 1, paddingHorizontal: screenPadding, paddingVertical: spacing.md },
-  // The list is inverted, so "empty" content is flipped back by FlatList automatically.
   empty: {
     flex: 1,
     alignItems: 'center',
@@ -179,5 +268,6 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.md,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: colors.glassBorder,
+    backgroundColor: colors.background,
   },
 });

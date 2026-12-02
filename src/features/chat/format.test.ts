@@ -9,6 +9,9 @@ const message = (userId: string, createdAt: string): ChatMessage => ({
   userId,
   body: 'hola',
   createdAt,
+  replyTo: null,
+  editedAt: null,
+  reactions: [],
 });
 
 describe('startsGroup', () => {

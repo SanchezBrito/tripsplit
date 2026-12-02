@@ -319,9 +319,9 @@
     "sendQuick": "Envoyer : {{text}}",
     "empty": "Pas encore de messages. Parlez du budget ici sans changer d’app.",
     "previewEmpty": "Personne n'a encore écrit.",
-    "deleteTitle": "Supprimer le message ?",
-    "deleteBody": "Il disparaîtra pour tout le groupe.",
-    "deleteConfirm": "Supprimer",
+    "deleteTitle": "Annuler l'envoi ?",
+    "deleteBody": "Le message disparaîtra pour tout le groupe.",
+    "deleteConfirm": "Annuler l'envoi",
     "quick": {
       "budget": "On augmente le budget ?",
       "paid": "J'ai payé ma part",
@@ -330,6 +330,30 @@
     },
     "unread_one": "{{count}} message non lu",
     "unread_other": "{{count}} messages non lus",
-    "toastLabel": "Nouveau message de {{author}} dans {{trip}} : {{body}}. Touchez pour ouvrir la discussion."
+    "toastLabel": "Nouveau message de {{author}} dans {{trip}} : {{body}}. Touchez pour ouvrir la discussion.",
+    "edited": "modifié",
+    "bubbleHint": "Double appui pour aimer ; appui long pour plus d'options.",
+    "actions": "Options du message",
+    "addReaction": "Réagir avec {{emoji}} ({{count}})",
+    "removeReaction": "Retirer votre {{emoji}} ({{count}})",
+    "reply": "Répondre",
+    "edit": "Modifier",
+    "copy": "Copier",
+    "unsend": "Annuler l'envoi",
+    "editing": "Modification du message",
+    "replyingTo": "Réponse à {{name}}",
+    "saveEdit": "Enregistrer",
+    "themeTitle": "Thème de la discussion",
+    "themeHint": "Tout le groupe le verra.",
+    "themes": {
+      "classic": "Classique",
+      "sunset": "Coucher de soleil",
+      "ocean": "Océan",
+      "forest": "Forêt",
+      "berry": "Fruits rouges",
+      "sand": "Sable",
+      "neon": "Néon",
+      "mono": "Noir et blanc"
+    }
   }
 }
