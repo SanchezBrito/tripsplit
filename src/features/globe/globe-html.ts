@@ -162,11 +162,27 @@ export function buildGlobeHtml(config: GlobeHtmlConfig): string {
     world.width(window.innerWidth).height(window.innerHeight);
   });
 
+  // Camera flight in two moves, like a plane: pull back a little while turning towards the
+  // destination, then descend close to it. A new flight cancels the one in progress.
+  var CRUISE_ALTITUDE = 2.0;
+  var LANDING_ALTITUDE = 0.35;
+  var landingTimer = null;
+
   function flyTo(lat, lng) {
     if (typeof lat !== 'number' || typeof lng !== 'number') return;
     if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return;
     controls.autoRotate = false;
-    world.pointOfView({ lat: lat, lng: lng, altitude: 1.7 }, config.reduceMotion ? 0 : config.flightMs);
+    clearTimeout(landingTimer);
+    if (config.reduceMotion) {
+      world.pointOfView({ lat: lat, lng: lng, altitude: LANDING_ALTITUDE }, 0);
+      return;
+    }
+    var current = world.pointOfView();
+    var cruise = Math.max(current.altitude, CRUISE_ALTITUDE);
+    world.pointOfView({ lat: lat, lng: lng, altitude: cruise }, config.flightMs);
+    landingTimer = setTimeout(function () {
+      world.pointOfView({ lat: lat, lng: lng, altitude: LANDING_ALTITUDE }, config.flightMs);
+    }, config.flightMs);
   }
 
   // Trips change after the page is built (created, joined, deleted): swap the markers.
