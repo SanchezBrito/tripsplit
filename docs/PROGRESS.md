@@ -73,6 +73,19 @@
 - [x] README de portfolio
 - [x] Revisión de seguridad final (ver `docs/SECURITY.md`)
 
+## Ronda de mejoras (2026-12-02)
+
+- [x] Web publicada en EAS Hosting para probar desde cualquier móvil: https://brito-06-tripsplit.expo.app (`npm run deploy:web`)
+- [x] Pantalla de error amigable en vez de pantalla en blanco
+- [x] Mantener pulsada una tarjeta: borrar (organizador) o salir del viaje (miembro)
+- [x] Pegar el mensaje de invitación entero para unirse
+- [x] Copiar el código de invitación al portapapeles
+- [x] Con varios viajes: el primer toque gira el globo, el segundo abre el viaje
+- [x] Foto emblemática del destino (Wikimedia) en las tarjetas y en la cabecera del viaje
+- [x] Chat rápido del grupo dentro de cada viaje (tiempo real, respuestas rápidas)
+- [ ] **Siguiente:** más dinamismo y claridad de uso en el diseño (lo pidió Alex)
+- [ ] "¿Olvidaste la contraseña?" con código por email
+
 ## Ideas para después
 
 - [ ] Foto propia de portada (Supabase Storage + `expo-image-picker`)

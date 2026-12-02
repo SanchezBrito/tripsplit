@@ -241,3 +241,19 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
 - El globo deja de dibujar cuando otra pantalla lo tapa (`useFocusEffect` → `pauseAnimation`): ahorra batería.
 - Con "reducir movimiento" del sistema activado no gira solo, no vuela con animación y las rutas no se mueven.
 - Tocar un destino abre el viaje; la página solo puede proponer ids que la app le envió.
+
+## 034 — Foto emblemática del destino con Wikidata
+
+- **Elegido:** el artículo de Wikipedia de la ciudad da su elemento de Wikidata; su imagen (P18) suele ser lo más
+  icónico (Barcelona → Sagrada Família, París → torre Eiffel). Si no hay, la imagen principal del artículo en inglés.
+  Nombres ambiguos ("Cuenca") se resuelven buscando por coordenadas, y se descarta cualquier lugar a más de 60 km.
+- **Probado y descartado:** la imagen del artículo en castellano (para Barcelona era la bandera), consultas SPARQL a
+  Wikidata (lentas, con timeouts) y la búsqueda geográfica por visitas (solo mira los 50 sitios más cercanos).
+- **Seguridad:** solo se cargan imágenes de `upload.`/`thumb.wikimedia.org`; respuestas validadas con Zod.
+- **Licencia:** fotos libres de Wikimedia Commons; se muestra autor y licencia en la cabecera del viaje.
+
+## 035 — Chat del grupo con Supabase Realtime
+
+- **Elegido:** tabla `trip_messages` con RLS (miembros leen y escriben como ellos mismos; cada uno borra solo lo suyo;
+  no se editan), suscripción Realtime filtrada por viaje y envío optimista (el mensaje aparece al instante).
+- **Por qué:** reutiliza la misma seguridad que el resto del viaje y no necesita otro servicio.

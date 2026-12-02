@@ -193,3 +193,14 @@ encajar en un esquema fijo, y la persona revisa y asigna cada línea antes de gu
 | Leer            | Cada usuario       | Solo sus filas (para contar cuántos tickets lleva hoy)            |
 | Crear           | Miembros del viaje | `user_id = auth.uid()` (automático) y ser miembro del viaje       |
 | Editar / borrar | Nadie              | Sin permisos: nadie puede borrar escaneos para saltarse el límite |
+
+### `trip_messages` (migración `20261202202050_create_trip_messages.sql`)
+
+| Acción | Quién              | Regla                                                                     |
+| ------ | ------------------ | ------------------------------------------------------------------------- |
+| Leer   | Miembros del viaje | `is_trip_member(trip_id)`                                                 |
+| Crear  | Miembros           | `user_id = auth.uid()` (lo rellena la BD) y ser miembro; 1-500 caracteres |
+| Editar | Nadie              | Sin permiso de `update`                                                   |
+| Borrar | Autor              | Solo tus propios mensajes                                                 |
+
+Tests: `supabase/tests/messages_rls.test.sql` (incluido en `npm run db:test`).
