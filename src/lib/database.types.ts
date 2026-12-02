@@ -168,6 +168,43 @@ export type Database = {
           },
         ];
       };
+      message_reactions: {
+        Row: {
+          created_at: string;
+          emoji: string;
+          message_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          emoji: string;
+          message_id: string;
+          user_id?: string;
+        };
+        Update: {
+          created_at?: string;
+          emoji?: string;
+          message_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'message_reactions_message_id_fkey';
+            columns: ['message_id'];
+            isOneToOne: false;
+            referencedRelation: 'trip_messages';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'message_reactions_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       profiles: {
         Row: {
           avatar_url: string | null;
@@ -236,6 +273,43 @@ export type Database = {
           },
         ];
       };
+      trip_chat_settings: {
+        Row: {
+          theme: string;
+          trip_id: string;
+          updated_at: string;
+          updated_by: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          theme?: string;
+          trip_id: string;
+          updated_at?: string;
+          updated_by?: string;
+        };
+        Update: {
+          theme?: string;
+          trip_id?: string;
+          updated_at?: string;
+          updated_by?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'trip_chat_settings_trip_id_fkey';
+            columns: ['trip_id'];
+            isOneToOne: true;
+            referencedRelation: 'trips';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'trip_chat_settings_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       trip_members: {
         Row: {
           joined_at: string;
@@ -277,7 +351,9 @@ export type Database = {
         Row: {
           body: string;
           created_at: string;
+          edited_at: string | null;
           id: string;
+          reply_to: string | null;
           trip_id: string;
           user_id: string;
         };
@@ -285,18 +361,29 @@ export type Database = {
         Insert: {
           body: string;
           created_at?: string;
+          edited_at?: string | null;
           id?: string;
+          reply_to?: string | null;
           trip_id: string;
           user_id?: string;
         };
         Update: {
           body?: string;
           created_at?: string;
+          edited_at?: string | null;
           id?: string;
+          reply_to?: string | null;
           trip_id?: string;
           user_id?: string;
         };
         Relationships: [
+          {
+            foreignKeyName: 'trip_messages_reply_to_fkey';
+            columns: ['reply_to'];
+            isOneToOne: false;
+            referencedRelation: 'trip_messages';
+            referencedColumns: ['id'];
+          },
           {
             foreignKeyName: 'trip_messages_trip_id_fkey';
             columns: ['trip_id'];

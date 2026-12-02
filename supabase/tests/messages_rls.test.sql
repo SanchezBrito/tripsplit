@@ -47,11 +47,8 @@ begin
   exception when check_violation then null;
   end;
 
-  begin
-    update public.trip_messages set body = 'editado';
-    raise exception 'FAIL: a message was edited';
-  exception when insufficient_privilege then null;
-  end;
+  -- Editing your own messages is allowed since the chat extras migration; editing other
+  -- people's is tested in chat_extras_rls.test.sql.
 end $$;
 
 select set_config('request.jwt.claims', '{"sub":"b0000000-0000-4000-8000-00000000000b","role":"authenticated"}', true);
