@@ -303,5 +303,23 @@
     "body": "Esta pantalla ha tenido un error. Puedes reintentarlo o volver al inicio; tus datos están a salvo.",
     "retry": "Reintentar",
     "home": "Volver al inicio"
+  },
+  "chat": {
+    "title": "Chat del grupo",
+    "open": "Abrir el chat del grupo",
+    "placeholder": "Escribe al grupo…",
+    "send": "Enviar",
+    "sendQuick": "Enviar: {{text}}",
+    "empty": "Aún no hay mensajes. Comentad aquí el presupuesto sin cambiar de app.",
+    "previewEmpty": "Nadie ha escrito todavía.",
+    "deleteTitle": "¿Borrar el mensaje?",
+    "deleteBody": "Desaparecerá para todo el grupo.",
+    "deleteConfirm": "Borrar",
+    "quick": {
+      "budget": "¿Subimos el presupuesto?",
+      "paid": "Ya he pagado mi parte",
+      "next": "¿Quién paga la próxima?",
+      "balances": "Mirad los saldos"
+    }
   }
 }

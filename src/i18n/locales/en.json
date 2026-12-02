@@ -303,5 +303,23 @@
     "body": "This screen hit an error. You can try again or go back home; your data is safe.",
     "retry": "Try again",
     "home": "Back to home"
+  },
+  "chat": {
+    "title": "Group chat",
+    "open": "Open the group chat",
+    "placeholder": "Message the group…",
+    "send": "Send",
+    "sendQuick": "Send: {{text}}",
+    "empty": "No messages yet. Talk about the budget here without switching apps.",
+    "previewEmpty": "Nobody has written yet.",
+    "deleteTitle": "Delete the message?",
+    "deleteBody": "It will disappear for the whole group.",
+    "deleteConfirm": "Delete",
+    "quick": {
+      "budget": "Shall we raise the budget?",
+      "paid": "I've paid my share",
+      "next": "Who pays next?",
+      "balances": "Check the balances"
+    }
   }
 }

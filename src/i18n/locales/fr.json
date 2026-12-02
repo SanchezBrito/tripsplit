@@ -303,5 +303,23 @@
     "body": "Cet écran a rencontré une erreur. Vous pouvez réessayer ou revenir à l'accueil ; vos données sont en sécurité.",
     "retry": "Réessayer",
     "home": "Retour à l'accueil"
+  },
+  "chat": {
+    "title": "Discussion du groupe",
+    "open": "Ouvrir la discussion du groupe",
+    "placeholder": "Écrire au groupe…",
+    "send": "Envoyer",
+    "sendQuick": "Envoyer : {{text}}",
+    "empty": "Pas encore de messages. Parlez du budget ici sans changer d’app.",
+    "previewEmpty": "Personne n'a encore écrit.",
+    "deleteTitle": "Supprimer le message ?",
+    "deleteBody": "Il disparaîtra pour tout le groupe.",
+    "deleteConfirm": "Supprimer",
+    "quick": {
+      "budget": "On augmente le budget ?",
+      "paid": "J'ai payé ma part",
+      "next": "Qui paie la prochaine fois ?",
+      "balances": "Regardez les soldes"
+    }
   }
 }

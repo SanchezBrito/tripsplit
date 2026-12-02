@@ -303,5 +303,23 @@
     "body": "Aquesta pantalla ha tingut un error. Pots tornar-ho a provar o tornar a l'inici; les teves dades estan a salvo.",
     "retry": "Torna-ho a provar",
     "home": "Torna a l'inici"
+  },
+  "chat": {
+    "title": "Xat del grup",
+    "open": "Obre el xat del grup",
+    "placeholder": "Escriu al grup…",
+    "send": "Envia",
+    "sendQuick": "Envia: {{text}}",
+    "empty": "Encara no hi ha missatges. Comenteu aquí el pressupost sense canviar d’app.",
+    "previewEmpty": "Ningú no ha escrit encara.",
+    "deleteTitle": "Vols esborrar el missatge?",
+    "deleteBody": "Desapareixerà per a tot el grup.",
+    "deleteConfirm": "Esborra",
+    "quick": {
+      "budget": "Pugem el pressupost?",
+      "paid": "Ja he pagat la meva part",
+      "next": "Qui paga la propera?",
+      "balances": "Mireu els saldos"
+    }
   }
 }

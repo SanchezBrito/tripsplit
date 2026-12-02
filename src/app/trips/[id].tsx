@@ -17,6 +17,7 @@ import { ProgressBar } from '@/components/progress-bar';
 import { Skeleton, SkeletonBox } from '@/components/skeleton';
 import { Text } from '@/components/text';
 import { useAuth } from '@/features/auth/auth-provider';
+import { ChatPreview } from '@/features/chat/chat-preview';
 import type { DestinationPhoto } from '@/features/destinations/photo';
 import { useDestinationPhoto } from '@/features/destinations/use-destination-photo';
 import { ExpensesSection } from '@/features/expenses/trip-expenses';
@@ -108,6 +109,7 @@ export default function TripScreen() {
 
           <BudgetSummary trip={trip} />
           <ExpensesSection trip={trip} />
+          <ChatPreview trip={trip} />
           <BlocksSection trip={trip} />
           <PeopleSection trip={trip} />
         </View>
