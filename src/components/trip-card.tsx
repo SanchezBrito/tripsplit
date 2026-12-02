@@ -1,11 +1,12 @@
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
-import type { TripSummary } from '@/features/trips/types';
 import { ConvertedAmount } from '@/features/rates/converted-amount';
+import type { TripSummary } from '@/features/trips/types';
 import { formatDateRange } from '@/lib/date';
 import { formatMoney } from '@/lib/money';
-import { colors, isLight, radius, sizes, spacing } from '@/theme';
+import { colors, isLight, motion, radius, shadows, sizes, spacing } from '@/theme';
 
 import { AvatarStack } from './avatar';
 import { Flag } from './flag';
@@ -20,11 +21,13 @@ const LONG_PRESS_MS = 450;
 type Props = {
   trip: TripSummary;
   onPress?: () => void;
+  /** Chosen on the globe: highlighted, and the next tap opens it. */
+  selected?: boolean;
   /** Long press: delete (organiser) or leave (member). */
   onLongPress?: () => void;
 };
 
-export function TripCard({ trip, onPress, onLongPress }: Props) {
+export function TripCard({ trip, onPress, onLongPress, selected = false }: Props) {
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
   const money = (minor: number) => formatMoney(minor, trip.currency, locale, { compact: true });
@@ -49,7 +52,8 @@ export function TripCard({ trip, onPress, onLongPress }: Props) {
       onPress={onPress}
       onLongPress={onLongPress}
       delayLongPress={LONG_PRESS_MS}
-      style={styles.card}
+      accessibilityState={{ selected }}
+      style={[styles.card, selected && styles.selected]}
     >
       <TripCover cover={trip.cover} style={styles.cover} />
       <View style={styles.top}>
@@ -80,6 +84,17 @@ export function TripCard({ trip, onPress, onLongPress }: Props) {
           {t('trip.noBudgetYet')}
         </Text>
       )}
+      {selected ? (
+        <Animated.View
+          entering={FadeIn.duration(motion.duration.base)}
+          exiting={FadeOut.duration(motion.duration.fast)}
+          style={styles.hint}
+        >
+          <Text variant="captionStrong" color={colors.onAccent}>
+            {t('trip.tapAgain')}
+          </Text>
+        </Animated.View>
+      ) : null}
     </PressableScale>
   );
 }
@@ -97,6 +112,16 @@ const styles = StyleSheet.create({
   },
   // The art stays in the background: text on top must keep its contrast.
   cover: { opacity: isLight ? 0.16 : 0.55 },
+  selected: { borderColor: colors.accent, borderWidth: 2, boxShadow: shadows.glow },
+  hint: {
+    position: 'absolute',
+    top: spacing.sm,
+    right: spacing.sm,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: spacing.xs,
+    borderRadius: radius.full,
+    backgroundColor: colors.accent,
+  },
   top: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   titles: { flex: 1, gap: 2 },
   spentRow: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm },

@@ -1,7 +1,13 @@
 import { router, useFocusEffect } from 'expo-router';
 import { Plane } from 'lucide-react-native';
-import { useCallback, useState } from 'react';
-import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { useCallback, useRef, useState } from 'react';
+import {
+  ScrollView,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+  type ScrollViewInstance,
+} from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -33,6 +39,9 @@ export default function HomeScreen() {
   const { data: trips, isPending, isError, refetch } = useTrips();
   const { width } = useWindowDimensions();
   const [focus, setFocus] = useState<{ lat: number; lng: number } | null>(null);
+  /** With several trips, the first tap selects a card (and flies the globe), the second opens it. */
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const scroll = useRef<ScrollViewInstance>(null);
   // The globe stops drawing while another screen covers the home.
   const [visible, setVisible] = useState(true);
   useFocusEffect(
@@ -73,6 +82,17 @@ export default function HomeScreen() {
     }
   };
 
+  const selectOrOpen = (trip: TripSummary, all: TripSummary[]) => {
+    if (all.length > 1 && selectedId !== trip.id) {
+      haptics.select();
+      setSelectedId(trip.id);
+      setFocus({ lat: trip.lat, lng: trip.lng });
+      scroll.current?.scrollTo({ y: 0, animated: true });
+      return;
+    }
+    openTrip(trip);
+  };
+
   /** Opens the trip; meanwhile the globe turns to it, so it's there when you come back. */
   const openTrip = (trip: TripSummary) => {
     setFocus({ lat: trip.lat, lng: trip.lng });
@@ -81,7 +101,7 @@ export default function HomeScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView ref={scroll} contentContainerStyle={styles.content}>
         <HomeHeader
           me={me}
           onAccountPress={() => router.push('/settings')}
@@ -158,7 +178,8 @@ export default function HomeScreen() {
                 >
                   <TripCard
                     trip={trip}
-                    onPress={() => openTrip(trip)}
+                    selected={trips.length > 1 && selectedId === trip.id}
+                    onPress={() => selectOrOpen(trip, trips)}
                     onLongPress={() => void removeTrip(trip)}
                   />
                 </Animated.View>

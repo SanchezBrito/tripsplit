@@ -54,7 +54,8 @@
     "copied": "Copiat",
     "share": "Comparteix",
     "tapToCopy": "Toca per copiar",
-    "copyCodeLabel": "Codi {{code}}. Toca per copiar-lo."
+    "copyCodeLabel": "Codi {{code}}. Toca per copiar-lo.",
+    "tapAgain": "Toca un altre cop per obrir"
   },
   "actions": {
     "createTrip": "Crear viatge",
