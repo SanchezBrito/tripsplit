@@ -266,3 +266,10 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
 - **Por qué no push:** las notificaciones con la app cerrada en iPhone necesitan una build propia (no Expo Go) y una
   cuenta de Apple Developer de pago. Cuando exista la build, se añade `expo-notifications` + una Edge Function que
   envíe el push al insertar un mensaje.
+
+## 037 — Carrusel de viajes conectado al globo
+
+- **Elegido:** los viajes en un carrusel horizontal con snap bajo el globo; la tarjeta que queda delante hace girar
+  el globo a su destino (vuelo suave, deslizamiento a la misma altura entre viajes) y un toque la abre.
+- **Alternativas:** lista vertical con doble toque (había que subir para ver el globo con muchos viajes) o globo solo
+  decorativo (perdía su utilidad). El carrusel es el patrón mapa + tarjetas de Airbnb o Google Maps.

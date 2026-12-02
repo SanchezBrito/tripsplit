@@ -86,6 +86,9 @@
 - [x] Código de invitación en un pop-up pequeño, abierto con un icono junto al nombre del viaje
 - [x] El globo vuela como un avión y hace zoom cerca del destino elegido
 - [x] Avisos de chat dentro de la app (banner arriba + contadores de no leídos)
+- [x] Carrusel de viajes bajo el globo: deslizar gira el globo, un toque abre el viaje
+- [x] Fotos también para países enteros (capital, sin mapas ni satélite)
+- [x] Web: altura real de la pantalla y sin rebote; sin rebote en Home y viaje
 - [ ] Notificaciones push con la app cerrada (necesita build propia + cuenta de Apple Developer)
 - [ ] **Siguiente:** más dinamismo y claridad de uso en el diseño (lo pidió Alex)
 - [ ] "¿Olvidaste la contraseña?" con código por email
