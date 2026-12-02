@@ -82,21 +82,26 @@
     "signOut": "Se déconnecter",
     "demoModeHint": "Tu vois des données d’exemple. Connecte Supabase pour créer ton compte.",
     "appearance": "Apparence",
-    "theme": "Thème",
-    "themes": {
-      "system": "Comme le téléphone",
-      "dark": "Vol de nuit",
-      "light": "Vol de jour"
+    "appearanceHint": "Les textes s'ajustent pour rester lisibles. Appliquer redémarre l'app.",
+    "templates": {
+      "dia": "A · Jour",
+      "costa": "B · Côte",
+      "noche": "C · Nuit"
     },
-    "accent": "Couleur d'accent",
-    "accents": {
-      "cityLight": "Lumière de ville",
-      "aurora": "Aurore",
-      "coral": "Corail",
-      "sky": "Ciel",
-      "rose": "Rose"
+    "customize": "Personnaliser les couleurs",
+    "colors": {
+      "background": "Fond",
+      "surface": "Cartes",
+      "accent": "Couleur principale",
+      "hero": "En-tête",
+      "globeOcean": "Globe : mer",
+      "globeLand": "Globe : terre"
     },
-    "appearanceHint": "Changer l'apparence redémarre l'app pour l'appliquer."
+    "preview": "Aperçu",
+    "previewTrip": "Lisbonne entre amis",
+    "hex": "Code",
+    "apply": "Appliquer",
+    "resetColors": "Réinitialiser les couleurs"
   },
   "auth": {
     "tagline": "Les budgets de voyage en groupe, sans prise de tête.",

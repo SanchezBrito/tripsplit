@@ -82,21 +82,26 @@
     "signOut": "Tancar la sessió",
     "demoModeHint": "Estàs veient dades d'exemple. Connecta Supabase per crear el teu compte.",
     "appearance": "Aparença",
-    "theme": "Tema",
-    "themes": {
-      "system": "Com el mòbil",
-      "dark": "Vol nocturn",
-      "light": "Vol de dia"
+    "appearanceHint": "Els textos s'ajusten sols perquè sempre es llegeixin. En aplicar, l'app es reinicia.",
+    "templates": {
+      "dia": "A · Dia",
+      "costa": "B · Costa",
+      "noche": "C · Nit"
     },
-    "accent": "Color d'accent",
-    "accents": {
-      "cityLight": "Llum de ciutat",
-      "aurora": "Aurora",
-      "coral": "Corall",
-      "sky": "Cel",
-      "rose": "Rosa"
+    "customize": "Personalitza els colors",
+    "colors": {
+      "background": "Fons",
+      "surface": "Targetes",
+      "accent": "Color principal",
+      "hero": "Capçalera",
+      "globeOcean": "Globus: mar",
+      "globeLand": "Globus: terra"
     },
-    "appearanceHint": "En canviar l'aparença, l'app es reinicia per aplicar-la."
+    "preview": "Previsualització",
+    "previewTrip": "Lisboa amb la colla",
+    "hex": "Codi",
+    "apply": "Aplica",
+    "resetColors": "Restableix els colors"
   },
   "auth": {
     "tagline": "Pressupostos de viatge en grup, sense embolics.",

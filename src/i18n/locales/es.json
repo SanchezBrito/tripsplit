@@ -82,21 +82,26 @@
     "signOut": "Cerrar sesión",
     "demoModeHint": "Estás viendo datos de ejemplo. Conecta Supabase para crear tu cuenta.",
     "appearance": "Apariencia",
-    "theme": "Tema",
-    "themes": {
-      "system": "Como el móvil",
-      "dark": "Vuelo nocturno",
-      "light": "Vuelo de día"
+    "appearanceHint": "Los textos se ajustan solos para que siempre se lean. Al aplicar, la app se reinicia.",
+    "templates": {
+      "dia": "A · Día",
+      "costa": "B · Costa",
+      "noche": "C · Noche"
     },
-    "accent": "Color de acento",
-    "accents": {
-      "cityLight": "Luz de ciudad",
-      "aurora": "Aurora",
-      "coral": "Coral",
-      "sky": "Cielo",
-      "rose": "Rosa"
+    "customize": "Personalizar colores",
+    "colors": {
+      "background": "Fondo",
+      "surface": "Tarjetas",
+      "accent": "Color principal",
+      "hero": "Cabecera",
+      "globeOcean": "Globo: mar",
+      "globeLand": "Globo: tierra"
     },
-    "appearanceHint": "Al cambiar la apariencia, la app se reinicia para aplicarla."
+    "preview": "Vista previa",
+    "previewTrip": "Lisboa con la cuadrilla",
+    "hex": "Código",
+    "apply": "Aplicar",
+    "resetColors": "Restablecer colores"
   },
   "auth": {
     "tagline": "Presupuestos de viaje en grupo, sin líos.",

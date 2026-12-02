@@ -1,6 +1,7 @@
 /**
  * The globe runs inside a WebView (native) or an iframe (web): a tiny web page with
- * globe.gl (three.js) and the NASA Blue Marble texture. This file builds that page.
+ * globe.gl (three.js) drawing the real countries (Natural Earth outlines, public domain,
+ * bundled in countries.json) in the colors of the user's theme. This file builds that page.
  *
  * Security:
  * - globe.gl is pinned to an exact version and loaded with Subresource Integrity (SRI):
@@ -9,16 +10,15 @@
  *   with "<" escaped so it can never close the <script> tag.
  */
 
+import countries from './countries.json';
+
 export const GLOBE_GL = {
   url: 'https://unpkg.com/globe.gl@2.46.2/dist/globe.gl.min.js',
   integrity: 'sha384-1uolMBZ25k3zJcNwCLEv49+L+m2dZudqAzsoSAJfQTzDCSBxJzrMuZ2dkp/5JKiT',
 } as const;
 
-// NASA Blue Marble (public domain), served by the three-globe package.
-const TEXTURES = {
-  earth: 'https://unpkg.com/three-globe@2.45.7/example/img/earth-blue-marble.jpg',
-  bump: 'https://unpkg.com/three-globe@2.45.7/example/img/earth-topology.png',
-} as const;
+/** Country outlines: [polygon][ring][point] = [lng, lat]. Bundled, so no extra download. */
+const COUNTRIES = countries as number[][][][];
 
 export type GlobePoint = { id: string; lat: number; lng: number };
 
@@ -28,6 +28,10 @@ export type GlobeHtmlConfig = {
   initial: { lat: number; lng: number; altitude?: number };
   accent: string;
   atmosphere: string;
+  /** Theme colors of the globe: sea, land and country borders. */
+  ocean: string;
+  land: string;
+  border: string;
   flightMs: number;
   /** Color of the routes that join the trips in date order. */
   route: string;
@@ -73,7 +77,7 @@ export function buildGlobeHtml(config: GlobeHtmlConfig): string {
     ...config,
     initial: { ...config.initial, altitude: safeAltitude(config.initial.altitude) },
     points: cleanPoints(config.points),
-    textures: TEXTURES,
+    countries: COUNTRIES,
     // "255, 181, 71": the accent as RGB numbers, for the fading rings.
     ringRgb: hexToRgb(config.accent),
   };
@@ -120,8 +124,15 @@ export function buildGlobeHtml(config: GlobeHtmlConfig): string {
     .width(window.innerWidth)
     .height(window.innerHeight)
     .backgroundColor('rgba(0,0,0,0)')
-    .globeImageUrl(config.textures.earth)
-    .bumpImageUrl(config.textures.bump)
+    // The real countries, flat-painted: an illustrated map rather than a satellite photo.
+    .polygonsData(config.countries.map(function (rings) {
+      return { geometry: { type: 'Polygon', coordinates: rings } };
+    }))
+    .polygonCapColor(function () { return config.land; })
+    .polygonSideColor(function () { return 'rgba(0,0,0,0)'; })
+    .polygonStrokeColor(function () { return config.border; })
+    .polygonAltitude(0.006)
+    .polygonsTransitionDuration(0)
     .showAtmosphere(true)
     .atmosphereColor(config.atmosphere)
     .atmosphereAltitude(0.2)
@@ -151,6 +162,12 @@ export function buildGlobeHtml(config: GlobeHtmlConfig): string {
     .onGlobeReady(function () { notify('tripsplit-globe-ready'); });
 
   world.pointOfView({ lat: config.initial.lat, lng: config.initial.lng, altitude: config.initial.altitude }, 0);
+
+  // A matte sea in the theme color, lit evenly so it reads like an illustration.
+  var sea = world.globeMaterial();
+  sea.color.set(config.ocean);
+  if (sea.emissive) { sea.emissive.set(config.ocean); sea.emissiveIntensity = 0.45; }
+  sea.shininess = 0;
 
   var controls = world.controls();
   controls.autoRotate = !config.reduceMotion;

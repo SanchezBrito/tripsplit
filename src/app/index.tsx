@@ -86,33 +86,57 @@ export default function HomeScreen() {
     setTimeout(() => setFocus(null), RESET_AFTER_OPEN_MS);
   };
 
+  const hasTrips = Boolean(trips && trips.length > 0);
+
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScrollView
+        style={styles.scroll}
         contentContainerStyle={styles.content}
         // No rubber-band past the top or bottom: the screen ends where the content ends.
         bounces={false}
         overScrollMode="never"
       >
-        <HomeHeader
-          me={me}
-          onAccountPress={() => router.push('/settings')}
-          onJoinPress={joinTrip}
-          onCreateTripPress={createTrip}
-        />
+        {/* Header band: plain in templates A and C, sea green in B. */}
+        <View style={styles.hero}>
+          <HomeHeader
+            me={me}
+            onAccountPress={() => router.push('/settings')}
+            onJoinPress={joinTrip}
+            onCreateTripPress={createTrip}
+          />
 
-        <View style={styles.titleBlock}>
-          <Text variant="display" accessibilityRole="header">
-            {t('home.title')}
-          </Text>
-          {trips && trips.length > 0 ? (
-            <Text variant="caption">{t('home.destinations', { count: trips.length })}</Text>
-          ) : null}
-          {isDemoMode ? (
-            <View style={styles.demoPill}>
-              <Text variant="captionStrong" color={colors.route}>
-                {t('home.demoMode')}
+          <View style={styles.titleBlock}>
+            <Text variant="display" accessibilityRole="header" color={colors.onHero}>
+              {t('home.title')}
+            </Text>
+            {trips && hasTrips ? (
+              <Text variant="caption" color={colors.onHeroSoft}>
+                {t('home.destinations', { count: trips.length })}
               </Text>
+            ) : null}
+            {isDemoMode ? (
+              <View style={styles.demoPill}>
+                <Text variant="captionStrong" color={colors.onHero}>
+                  {t('home.demoMode')}
+                </Text>
+              </View>
+            ) : null}
+          </View>
+
+          {trips && hasTrips ? (
+            <View style={styles.globeSlot}>
+              <Globe
+                points={trips.map((trip) => ({ id: trip.id, lat: trip.lat, lng: trip.lng }))}
+                focus={focus}
+                size={globeSize}
+                paused={!visible}
+                onPointPress={(id) => {
+                  const trip = trips.find((candidate) => candidate.id === id);
+                  if (trip) openTrip(trip);
+                }}
+                accessibilityLabel={t('home.globeLabel')}
+              />
             </View>
           ) : null}
         </View>
@@ -147,31 +171,15 @@ export default function HomeScreen() {
             }
           />
         ) : (
-          <>
-            <View style={styles.globeSlot}>
-              <Globe
-                points={trips.map((trip) => ({ id: trip.id, lat: trip.lat, lng: trip.lng }))}
-                focus={focus}
-                size={globeSize}
-                paused={!visible}
-                onPointPress={(id) => {
-                  const trip = trips.find((candidate) => candidate.id === id);
-                  if (trip) openTrip(trip);
-                }}
-                accessibilityLabel={t('home.globeLabel')}
-              />
-            </View>
-
-            <Animated.View entering={FadeInDown.duration(motion.duration.slow).springify()}>
-              <TripCarousel
-                trips={trips}
-                width={contentWidth}
-                onActiveChange={(trip) => setFocus({ lat: trip.lat, lng: trip.lng })}
-                onOpen={openTrip}
-                onLongPress={(trip) => void removeTrip(trip)}
-              />
-            </Animated.View>
-          </>
+          <Animated.View entering={FadeInDown.duration(motion.duration.slow).springify()}>
+            <TripCarousel
+              trips={trips}
+              width={contentWidth}
+              onActiveChange={(trip) => setFocus({ lat: trip.lat, lng: trip.lng })}
+              onOpen={openTrip}
+              onLongPress={(trip) => void removeTrip(trip)}
+            />
+          </Animated.View>
         )}
       </ScrollView>
     </SafeAreaView>
@@ -179,7 +187,20 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.background },
+  // The status bar area takes the header color; the rest of the screen the background.
+  safe: { flex: 1, backgroundColor: colors.hero },
+  scroll: { backgroundColor: colors.background },
+  hero: {
+    gap: spacing.xxl,
+    marginHorizontal: -screenPadding,
+    marginTop: -screenPadding,
+    paddingHorizontal: screenPadding,
+    paddingTop: screenPadding,
+    paddingBottom: spacing.xl,
+    backgroundColor: colors.hero,
+    borderBottomLeftRadius: radius.lg,
+    borderBottomRightRadius: radius.lg,
+  },
   content: {
     // Keeps the layout phone-sized when opened in a wide browser window.
     width: '100%',
@@ -195,9 +216,9 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.xs,
     borderRadius: radius.full,
     borderWidth: 1,
-    borderColor: colors.route,
+    borderColor: colors.onHero,
   },
-  globeSlot: { alignItems: 'center', marginVertical: -spacing.lg },
+  globeSlot: { alignItems: 'center', marginTop: -spacing.lg, marginBottom: -spacing.xl },
   list: { gap: spacing.md },
   actions: { gap: spacing.sm },
   error: { gap: spacing.md, alignItems: 'flex-start' },

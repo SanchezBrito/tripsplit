@@ -1,12 +1,9 @@
-import { Appearance } from 'react-native';
-
-import { ACCENTS } from './theme-options';
+import { buildPalette } from './theme-options';
 import { readThemePreference } from './theme-preference';
 
 /**
- * "Vuelo nocturno" palette. Dark-first: the app lives on a night sky, with a light
- * "daytime flight" variant. The theme is chosen once at startup from the user's
- * preference (Settings > Appearance); changing it reloads the app.
+ * Fixed colors that are not part of the user's theme: photo overlays, trip covers
+ * (drawn night art) and avatar backgrounds.
  */
 export const palette = {
   night: '#0C1A2B',
@@ -19,88 +16,51 @@ export const palette = {
   moon: '#EAF0F7',
   ember: '#FF7A6B',
   sky: '#9DB8FF',
-  // Daytime
-  cloud: '#F4F7FB',
-  haze: '#E6EDF5',
-  steel: '#DCE5F0',
-  slate: '#4E6278',
-  pine: '#13866A',
-  brick: '#C8412F',
 } as const;
 
+/**
+ * The user's appearance (Settings > Appearance): one of the three templates plus their
+ * own changes. Read once at startup, because styles are created at import time;
+ * changing it saves and reloads the app.
+ */
 export const themePreference = readThemePreference();
 
-/** The mode actually used: "system" follows the phone at startup. */
-export const isLight =
-  themePreference.mode === 'light' ||
-  (themePreference.mode === 'system' && Appearance.getColorScheme() === 'light');
+const theme = buildPalette(themePreference);
 
-const accent = ACCENTS[themePreference.accent];
-
-type ThemeColors = Record<
-  | 'background'
-  | 'backgroundDeep'
-  | 'surface'
-  | 'glass'
-  | 'glassBorder'
-  | 'glassPressed'
-  | 'textPrimary'
-  | 'textSecondary'
-  | 'accent'
-  | 'accentText'
-  | 'onAccent'
-  | 'route'
-  | 'danger'
-  | 'track',
-  string
->;
-
-const dark: ThemeColors = {
-  background: palette.night,
-  backgroundDeep: palette.nightDeep,
-  surface: palette.cabin,
-  /** Translucent "glass" panels on top of the background. */
-  glass: 'rgba(255, 255, 255, 0.06)',
-  glassBorder: 'rgba(255, 255, 255, 0.14)',
-  glassPressed: 'rgba(255, 255, 255, 0.12)',
-  textPrimary: palette.moon,
-  textSecondary: palette.fog,
-  /** Fills: buttons, bars, selected chips. */
-  accent: accent.fill,
-  /** Accent used as text or icon color (readable on the background). */
-  accentText: accent.fill,
-  onAccent: palette.night,
-  route: palette.aurora,
-  danger: palette.ember,
-  track: 'rgba(255, 255, 255, 0.10)',
-};
-
-const light: ThemeColors = {
-  background: palette.cloud,
-  backgroundDeep: palette.haze,
-  surface: palette.steel,
-  glass: 'rgba(12, 26, 43, 0.05)',
-  glassBorder: 'rgba(12, 26, 43, 0.12)',
-  glassPressed: 'rgba(12, 26, 43, 0.09)',
-  textPrimary: palette.night,
-  textSecondary: palette.slate,
-  accent: accent.fill,
-  accentText: accent.text,
-  onAccent: palette.night,
-  route: palette.pine,
-  danger: palette.brick,
-  track: 'rgba(12, 26, 43, 0.10)',
-};
+/** Whether the background is light (dark status bar text, etc.). */
+export const isLight = theme.isLight;
 
 export const colors = {
-  ...(isLight ? light : dark),
+  background: theme.background,
+  backgroundDeep: theme.backgroundDeep,
+  /** Cards and pop-ups. */
+  surface: theme.surface,
+  /** Translucent panels on top of the background. */
+  glass: theme.glass,
+  glassBorder: theme.glassBorder,
+  glassPressed: theme.glassPressed,
+  textPrimary: theme.textPrimary,
+  textSecondary: theme.textSecondary,
+  /** Fills: buttons, bars, selected chips. */
+  accent: theme.accent,
+  /** Accent used as text or icon color (always readable on the background). */
+  accentText: theme.accentText,
+  onAccent: theme.onAccent,
+  route: theme.route,
+  danger: theme.danger,
+  track: theme.track,
+  /** Top of the home screen (template B paints it sea green). */
+  hero: theme.hero,
+  onHero: theme.onHero,
+  onHeroSoft: theme.onHeroSoft,
+  globe: theme.globe,
   /** Avatar backgrounds, picked by a stable hash of the user id. */
   avatars: [palette.aurora, palette.cityLight, palette.sky, '#F4A6C6', '#C6B4FF'],
 } as const;
 
 /**
- * Text and chips on top of photos and trip covers. Those are always dark night imagery
- * (with a shade), so these stay light in both light and dark mode.
+ * Text and chips on top of photos and trip covers. Those are always dark imagery
+ * (with a shade), so these stay light whatever the theme.
  */
 export const onPhoto = {
   text: palette.moon,

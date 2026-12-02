@@ -29,7 +29,12 @@ export function HomeHeader({ me, onAccountPress, onJoinPress, onCreateTripPress 
         <Avatar person={me} size="md" />
       </PressableScale>
       <View style={styles.spacer} />
-      <IconButton icon={UserPlus} accessibilityLabel={t('header.joinTrip')} onPress={onJoinPress} />
+      <IconButton
+        icon={UserPlus}
+        accessibilityLabel={t('header.joinTrip')}
+        onPress={onJoinPress}
+        onHero
+      />
       <IconButton
         icon={Plus}
         variant="accent"

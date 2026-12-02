@@ -82,21 +82,26 @@
     "signOut": "Sign out",
     "demoModeHint": "You are looking at sample data. Connect Supabase to create your account.",
     "appearance": "Appearance",
-    "theme": "Theme",
-    "themes": {
-      "system": "Match phone",
-      "dark": "Night flight",
-      "light": "Day flight"
+    "appearanceHint": "Text adjusts itself so it always reads well. Applying restarts the app.",
+    "templates": {
+      "dia": "A · Day",
+      "costa": "B · Coast",
+      "noche": "C · Night"
     },
-    "accent": "Accent color",
-    "accents": {
-      "cityLight": "City light",
-      "aurora": "Aurora",
-      "coral": "Coral",
-      "sky": "Sky",
-      "rose": "Rose"
+    "customize": "Customize colors",
+    "colors": {
+      "background": "Background",
+      "surface": "Cards",
+      "accent": "Main color",
+      "hero": "Header",
+      "globeOcean": "Globe: sea",
+      "globeLand": "Globe: land"
     },
-    "appearanceHint": "Changing the appearance restarts the app to apply it."
+    "preview": "Preview",
+    "previewTrip": "Lisbon with the crew",
+    "hex": "Code",
+    "apply": "Apply",
+    "resetColors": "Reset colors"
   },
   "auth": {
     "tagline": "Group travel budgets, without the hassle.",

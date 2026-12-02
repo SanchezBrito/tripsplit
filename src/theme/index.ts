@@ -5,12 +5,15 @@ export { shadows } from './shadows';
 export { sizes } from './sizes';
 export { screenPadding, spacing } from './spacing';
 export {
-  ACCENT_KEYS,
-  ACCENTS,
-  THEME_MODES,
-  type AccentKey,
-  type ThemeMode,
+  buildPalette,
+  EDITABLE_COLORS,
+  isHexColor,
+  TEMPLATES,
+  THEMES,
+  type EditableColor,
+  type ThemeKey,
   type ThemePreference,
+  withAlpha,
 } from './theme-options';
 export { writeThemePreference } from './theme-preference';
 export { fonts, typography, type TypographyVariant } from './typography';

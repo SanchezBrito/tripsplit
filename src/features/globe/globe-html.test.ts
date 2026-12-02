@@ -12,6 +12,9 @@ const base = {
   initial: { lat: 40, lng: 0 },
   accent: '#FFB547',
   atmosphere: '#7BE0C3',
+  ocean: '#D3E4FF',
+  land: '#8FB3E6',
+  border: '#F4F7FB',
   flightMs: 1200,
   route: '#7BE0C3',
   reduceMotion: false,
@@ -74,5 +77,12 @@ describe('buildGlobeHtml', () => {
     const html = buildGlobeHtml({ ...base, points, reduceMotion: true });
     expect(html).toContain('"reduceMotion":true');
     expect(html).toContain('arcsFor(config.points)');
+  });
+
+  it('draws the real countries in the theme colors, without photo textures', () => {
+    const html = buildGlobeHtml({ ...base, points: [] });
+    expect(html).toContain('"land":"#8FB3E6"');
+    expect(html).toContain('"countries":[[[[');
+    expect(html).not.toContain('blue-marble');
   });
 });
