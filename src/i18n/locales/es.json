@@ -49,7 +49,12 @@
     "spentOnly": "{{spent}} gastado",
     "spentShort": "{{spent}} gastado",
     "longPressDelete": "Mantén pulsado para borrarlo.",
-    "longPressLeave": "Mantén pulsado para salir del viaje."
+    "longPressLeave": "Mantén pulsado para salir del viaje.",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "share": "Compartir",
+    "tapToCopy": "Toca para copiar",
+    "copyCodeLabel": "Código {{code}}. Toca para copiarlo."
   },
   "actions": {
     "createTrip": "Crear viaje",

@@ -49,7 +49,12 @@
     "spentOnly": "{{spent}} spent",
     "spentShort": "{{spent}} spent",
     "longPressDelete": "Press and hold to delete it.",
-    "longPressLeave": "Press and hold to leave the trip."
+    "longPressLeave": "Press and hold to leave the trip.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "share": "Share",
+    "tapToCopy": "Tap to copy",
+    "copyCodeLabel": "Code {{code}}. Tap to copy it."
   },
   "actions": {
     "createTrip": "Create trip",

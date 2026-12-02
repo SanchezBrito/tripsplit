@@ -49,7 +49,12 @@
     "spentOnly": "{{spent}} dépensés",
     "spentShort": "{{spent}} dépensés",
     "longPressDelete": "Appui long pour le supprimer.",
-    "longPressLeave": "Appui long pour quitter le voyage."
+    "longPressLeave": "Appui long pour quitter le voyage.",
+    "copy": "Copier",
+    "copied": "Copié",
+    "share": "Partager",
+    "tapToCopy": "Touchez pour copier",
+    "copyCodeLabel": "Code {{code}}. Touchez pour le copier."
   },
   "actions": {
     "createTrip": "Créer un voyage",

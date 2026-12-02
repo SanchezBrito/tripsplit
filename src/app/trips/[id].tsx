@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { ChevronLeft, LogOut, Pencil, Plus, Share2 } from 'lucide-react-native';
-import { ScrollView, Share, StyleSheet, View } from 'react-native';
+import { ChevronLeft, LogOut, Pencil, Plus } from 'lucide-react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -21,6 +21,7 @@ import { ExpensesSection } from '@/features/expenses/trip-expenses';
 import { ConvertedAmount } from '@/features/rates/converted-amount';
 import { TripError } from '@/features/trips/api';
 import { CATEGORY_ICONS } from '@/features/trips/category-icons';
+import { InviteCard } from '@/features/trips/invite-card';
 import type { BudgetBlock, TripSummary } from '@/features/trips/types';
 import { useLeaveTrip, useTrip } from '@/features/trips/use-trips';
 import { confirmDestructive } from '@/lib/confirm';
@@ -239,11 +240,6 @@ function PeopleSection({ trip }: { trip: TripSummary }) {
   const { session } = useAuth();
   const leaveTrip = useLeaveTrip();
 
-  const invite = () =>
-    void Share.share({
-      message: t('trip.inviteMessage', { name: trip.name, code: trip.inviteCode }),
-    });
-
   const leave = async () => {
     const confirmed = await confirmDestructive({
       title: t('trip.leaveTitle', { name: trip.name }),
@@ -279,21 +275,7 @@ function PeopleSection({ trip }: { trip: TripSummary }) {
         })}
       </ListGroup>
 
-      <View style={styles.panel}>
-        <Text variant="captionStrong" color={colors.textSecondary}>
-          {t('trip.invite')}
-        </Text>
-        <Text
-          variant="title"
-          selectable
-          accessibilityLabel={trip.inviteCode.split('').join(' ')}
-          style={styles.code}
-        >
-          {trip.inviteCode}
-        </Text>
-        <Text variant="caption">{t('trip.inviteHint')}</Text>
-        <Button label={t('trip.invite')} icon={Share2} onPress={invite} />
-      </View>
+      <InviteCard trip={trip} />
 
       {trip.myRole === 'member' ? (
         <PressableScale
@@ -368,7 +350,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.route,
   },
-  code: { letterSpacing: 3 },
   leave: {
     flexDirection: 'row',
     alignItems: 'center',

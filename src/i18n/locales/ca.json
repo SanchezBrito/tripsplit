@@ -49,7 +49,12 @@
     "spentOnly": "{{spent}} gastat",
     "spentShort": "{{spent}} gastat",
     "longPressDelete": "Mantén premut per esborrar-lo.",
-    "longPressLeave": "Mantén premut per sortir del viatge."
+    "longPressLeave": "Mantén premut per sortir del viatge.",
+    "copy": "Copia",
+    "copied": "Copiat",
+    "share": "Comparteix",
+    "tapToCopy": "Toca per copiar",
+    "copyCodeLabel": "Codi {{code}}. Toca per copiar-lo."
   },
   "actions": {
     "createTrip": "Crear viatge",
