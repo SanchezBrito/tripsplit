@@ -21,7 +21,9 @@
     "globeLabel": "Globo terráqueo con tus destinos",
     "loadError": "No se han podido cargar tus viajes.",
     "retry": "Reintentar",
-    "joinWithCode": "Tengo un código"
+    "joinWithCode": "Tengo un código",
+    "carouselLabel_one": "{{count}} viaje. Desliza para verlos.",
+    "carouselLabel_other": "{{count}} viajes. Desliza para verlos."
   },
   "trip": {
     "open": "Abrir el viaje {{name}}",
@@ -55,7 +57,6 @@
     "share": "Compartir",
     "tapToCopy": "Toca para copiar",
     "copyCodeLabel": "Código {{code}}. Toca para copiarlo.",
-    "tapAgain": "Toca otra vez para abrir",
     "photoCredit": "Foto: {{credit}} · Wikimedia Commons",
     "inviteTitle": "Invitar al viaje"
   },

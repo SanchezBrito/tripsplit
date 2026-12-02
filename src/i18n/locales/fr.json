@@ -21,7 +21,9 @@
     "globeLabel": "Globe avec tes destinations",
     "loadError": "Impossible de charger vos voyages.",
     "retry": "Réessayer",
-    "joinWithCode": "J'ai un code"
+    "joinWithCode": "J'ai un code",
+    "carouselLabel_one": "{{count}} voyage. Balayez pour les voir.",
+    "carouselLabel_other": "{{count}} voyages. Balayez pour les voir."
   },
   "trip": {
     "open": "Ouvrir le voyage {{name}}",
@@ -55,7 +57,6 @@
     "share": "Partager",
     "tapToCopy": "Touchez pour copier",
     "copyCodeLabel": "Code {{code}}. Touchez pour le copier.",
-    "tapAgain": "Touchez encore pour ouvrir",
     "photoCredit": "Photo : {{credit}} · Wikimedia Commons",
     "inviteTitle": "Inviter au voyage"
   },

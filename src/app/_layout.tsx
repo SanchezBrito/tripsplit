@@ -16,10 +16,13 @@ import { PreferencesSync } from '@/features/settings/preferences-sync';
 import { ChatNotifier } from '@/features/chat/chat-notifier';
 import { ChatToast } from '@/features/chat/chat-toast';
 import { RealtimeSync } from '@/features/trips/realtime-sync';
+import { setupWebViewport } from '@/lib/web-viewport';
 import { colors, isLight } from '@/theme';
 
 /** Any screen that crashes shows this instead of a blank page. */
 export { ErrorScreen as ErrorBoundary } from '@/components/error-screen';
+
+setupWebViewport(colors.background);
 
 // Keep the splash screen visible until fonts and session are ready, so nothing "jumps".
 void SplashScreen.preventAutoHideAsync();

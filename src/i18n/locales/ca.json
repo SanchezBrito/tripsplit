@@ -21,7 +21,9 @@
     "globeLabel": "Globus terraqüi amb les teves destinacions",
     "loadError": "No s'han pogut carregar els teus viatges.",
     "retry": "Torna-ho a provar",
-    "joinWithCode": "Tinc un codi"
+    "joinWithCode": "Tinc un codi",
+    "carouselLabel_one": "{{count}} viatge. Llisca per veure’ls.",
+    "carouselLabel_other": "{{count}} viatges. Llisca per veure’ls."
   },
   "trip": {
     "open": "Obrir el viatge {{name}}",
@@ -55,7 +57,6 @@
     "share": "Comparteix",
     "tapToCopy": "Toca per copiar",
     "copyCodeLabel": "Codi {{code}}. Toca per copiar-lo.",
-    "tapAgain": "Toca un altre cop per obrir",
     "photoCredit": "Foto: {{credit}} · Wikimedia Commons",
     "inviteTitle": "Convida al viatge"
   },

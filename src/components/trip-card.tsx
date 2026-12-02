@@ -1,7 +1,6 @@
 import { MessageCircle } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
 import { badgeLabel, useUnreadCount } from '@/features/chat/unread';
 import { useDestinationPhoto } from '@/features/destinations/use-destination-photo';
@@ -9,7 +8,7 @@ import { ConvertedAmount } from '@/features/rates/converted-amount';
 import type { TripSummary } from '@/features/trips/types';
 import { formatDateRange } from '@/lib/date';
 import { formatMoney } from '@/lib/money';
-import { colors, motion, onPhoto, radius, shadows, sizes, spacing } from '@/theme';
+import { colors, onPhoto, radius, sizes, spacing } from '@/theme';
 
 import { AvatarStack } from './avatar';
 import { Badge } from './badge';
@@ -28,8 +27,6 @@ const CARD_HEIGHT = 196;
 type Props = {
   trip: TripSummary;
   onPress?: () => void;
-  /** Chosen on the globe: highlighted, and the next tap opens it. */
-  selected?: boolean;
   /** Long press: delete (organiser) or leave (member). */
   onLongPress?: () => void;
 };
@@ -38,7 +35,7 @@ type Props = {
  * A trip as a postcard: the destination's emblematic photo, softly blurred, with the
  * trip's name, dates, people and budget on top.
  */
-export function TripCard({ trip, onPress, onLongPress, selected = false }: Props) {
+export function TripCard({ trip, onPress, onLongPress }: Props) {
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
   const { data: photo } = useDestinationPhoto({
@@ -69,8 +66,7 @@ export function TripCard({ trip, onPress, onLongPress, selected = false }: Props
       onPress={onPress}
       onLongPress={onLongPress}
       delayLongPress={LONG_PRESS_MS}
-      accessibilityState={{ selected }}
-      style={[styles.card, selected && styles.selected]}
+      style={styles.card}
     >
       <DestinationBackdrop photo={photo} cover={trip.cover} blur={CARD_BLUR} />
 
@@ -122,18 +118,6 @@ export function TripCard({ trip, onPress, onLongPress, selected = false }: Props
           </Text>
         )}
       </View>
-
-      {selected ? (
-        <Animated.View
-          entering={FadeIn.duration(motion.duration.base)}
-          exiting={FadeOut.duration(motion.duration.fast)}
-          style={styles.hint}
-        >
-          <Text variant="captionStrong" color={colors.onAccent}>
-            {t('trip.tapAgain')}
-          </Text>
-        </Animated.View>
-      ) : null}
     </PressableScale>
   );
 }
@@ -150,7 +134,6 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth * 2,
     borderColor: colors.glassBorder,
   },
-  selected: { borderColor: colors.accent, borderWidth: 2, boxShadow: shadows.glow },
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   place: {
     flexShrink: 1,
@@ -170,14 +153,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.sm,
     marginTop: spacing.xs,
-  },
-  hint: {
-    position: 'absolute',
-    top: spacing.lg + sizes.touchTarget,
-    right: spacing.lg,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: spacing.xs,
-    borderRadius: radius.full,
-    backgroundColor: colors.accent,
   },
 });

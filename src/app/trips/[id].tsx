@@ -90,7 +90,7 @@ export default function TripScreen() {
 
   return (
     <View style={styles.screen}>
-      <ScrollView contentContainerStyle={styles.scroll}>
+      <ScrollView contentContainerStyle={styles.scroll} bounces={false} overScrollMode="never">
         <View style={[styles.hero, { height: HERO_HEIGHT + insets.top }]}>
           <DestinationBackdrop photo={photo} cover={trip.cover} shade={0.35} />
           <EdgeFade height={HERO_HEIGHT * 0.55} />
