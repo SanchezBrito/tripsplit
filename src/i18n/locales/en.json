@@ -290,5 +290,11 @@
       "nothingAssigned": "Assign at least one line to someone.",
       "generic": "Couldn't scan. Check your connection and try again."
     }
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "body": "This screen hit an error. You can try again or go back home; your data is safe.",
+    "retry": "Try again",
+    "home": "Back to home"
   }
 }

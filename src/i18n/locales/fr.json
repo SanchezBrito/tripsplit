@@ -290,5 +290,11 @@
       "nothingAssigned": "Attribuez au moins une ligne à quelqu’un.",
       "generic": "Échec du scan. Vérifiez votre connexion et réessayez."
     }
+  },
+  "errors": {
+    "title": "Un problème est survenu",
+    "body": "Cet écran a rencontré une erreur. Vous pouvez réessayer ou revenir à l'accueil ; vos données sont en sécurité.",
+    "retry": "Réessayer",
+    "home": "Retour à l'accueil"
   }
 }

@@ -290,5 +290,11 @@
       "nothingAssigned": "Assigna almenys una línia a algú.",
       "generic": "No s'ha pogut escanejar. Revisa la connexió i torna-ho a provar."
     }
+  },
+  "errors": {
+    "title": "Alguna cosa ha fallat",
+    "body": "Aquesta pantalla ha tingut un error. Pots tornar-ho a provar o tornar a l'inici; les teves dades estan a salvo.",
+    "retry": "Torna-ho a provar",
+    "home": "Torna a l'inici"
   }
 }

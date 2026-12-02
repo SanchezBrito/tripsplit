@@ -290,5 +290,11 @@
       "nothingAssigned": "Asigna al menos una línea a alguien.",
       "generic": "No se ha podido escanear. Revisa tu conexión y vuelve a probar."
     }
+  },
+  "errors": {
+    "title": "Algo ha fallado",
+    "body": "Esta pantalla ha tenido un error. Puedes reintentarlo o volver al inicio; tus datos están a salvo.",
+    "retry": "Reintentar",
+    "home": "Volver al inicio"
   }
 }

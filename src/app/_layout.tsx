@@ -16,6 +16,9 @@ import { PreferencesSync } from '@/features/settings/preferences-sync';
 import { RealtimeSync } from '@/features/trips/realtime-sync';
 import { colors, isLight } from '@/theme';
 
+/** Any screen that crashes shows this instead of a blank page. */
+export { ErrorScreen as ErrorBoundary } from '@/components/error-screen';
+
 // Keep the splash screen visible until fonts and session are ready, so nothing "jumps".
 void SplashScreen.preventAutoHideAsync();
 
