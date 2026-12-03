@@ -80,6 +80,13 @@ describe('inviteCodeSchema', () => {
     ).toBe('A1B2C3D4E5');
   });
 
+  it('finds the code inside the WhatsApp-formatted invitation', () => {
+    const message =
+      '✈️ ¡Vente a *Lisboa*!\n\nÚnete al viaje en TripSplit con este código:\n*a1b2c3d4e5*\n\n' +
+      'En la app, toca «Tengo un código» y pega este mensaje.';
+    expect(inviteCodeSchema.parse(message)).toBe('A1B2C3D4E5');
+  });
+
   it('rejects codes with the wrong shape', () => {
     expect(inviteCodeSchema.safeParse('SHORT').success).toBe(false);
     expect(inviteCodeSchema.safeParse('ZZZZZZZZZZ').success).toBe(false);

@@ -44,7 +44,7 @@
     "you": "You",
     "invite": "Invite",
     "inviteHint": "Share this code so your people can join the trip.",
-    "inviteMessage": "Join my trip \"{{name}}\" on TripSplit with this code: {{code}}",
+    "inviteMessage": "✈️ Come along to *{{name}}*!\n\nJoin the trip on TripSplit with this code:\n*{{code}}*\n\nIn the app, tap \"$t(home.joinWithCode)\" and paste this message.",
     "edit": "Edit trip",
     "leave": "Leave trip",
     "leaveTitle": "Leave \"{{name}}\"?",
@@ -441,7 +441,21 @@
     "completeBody": "The trip moves to the whole group’s history. You can reopen it anytime.",
     "completeConfirm": "Complete trip",
     "completedBanner": "Trip completed",
-    "seeHistory": "See it in the history"
+    "seeHistory": "See it in the history",
+    "shareCounts": "🧳 {{trips}} · 🌍 {{countries}} · 📅 {{days}}",
+    "card": {
+      "title": "My trips, in short",
+      "trips_one": "{{count}} trip",
+      "trips_other": "{{count}} trips",
+      "countries_one": "{{count}} country",
+      "countries_other": "{{count}} countries",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days",
+      "madeWith": "Made with TripSplit",
+      "shareImage": "Share image",
+      "copied": "Text copied. Paste it into WhatsApp or anywhere you like.",
+      "error": "The image couldn't be created. Try again."
+    }
   },
   "charts": {
     "byCategory": "What the money went on",

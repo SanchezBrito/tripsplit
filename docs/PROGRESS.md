@@ -102,6 +102,7 @@
 - [x] Gráficos de gasto por categoría y por día; búsqueda y filtro "quién pagó" en la lista de gastos
 - [x] Foto propia de portada (Supabase Storage privado, solo el organizador)
 - [x] Viaje completado + historial tipo "Wrapped" (dónde, cuándo, con quién, cuánto; resumen final para compartir)
+- [x] Compartir el resumen como imagen tipo story (9:16) y mensajes con formato de WhatsApp
 - [x] ¿Olvidaste la contraseña? con código por email (falta que Alex añada {{ .Token }} a la plantilla de Supabase)
 - [x] Borrar la cuenta sin romper los viajes compartidos
 - [x] Pasar el rol de organizador a otro miembro

@@ -349,3 +349,13 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
 
 - **Elegido:** `transfer_trip_ownership` (privilegiada, como `regenerate_invite_code`): nadie puede escribir `role`
   directamente para que ningún miembro se ascienda solo.
+
+## 050 — Compartir el resumen como imagen
+
+- **Elegido:** `react-native-view-shot` hace una captura de una tarjeta 9:16 (exportada a 1080×1920) y
+  `expo-sharing` abre el menú de compartir del móvil. Las dos vienen en Expo Go.
+- Primero se enseña una vista previa: el usuario ve exactamente la imagen que va a mandar.
+- **Web:** comparte el texto (o lo copia si el navegador no tiene menú de compartir). Capturar en web pediría
+  `html2canvas-pro`; `share-image.web.ts` evita que esa dependencia entre en el bundle.
+- Los mensajes usan el formato de WhatsApp (`*negrita*`). La invitación deja el código como última palabra
+  de 10 caracteres, que es la que lee `extractInviteCode` al pegar el mensaje.

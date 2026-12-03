@@ -44,7 +44,7 @@
     "you": "Vous",
     "invite": "Inviter",
     "inviteHint": "Partagez ce code pour que vos proches rejoignent le voyage.",
-    "inviteMessage": "Rejoins mon voyage « {{name}} » sur TripSplit avec ce code : {{code}}",
+    "inviteMessage": "✈️ Viens à *{{name}}* !\n\nRejoins le voyage sur TripSplit avec ce code :\n*{{code}}*\n\nDans l'app, touche « $t(home.joinWithCode) » et colle ce message.",
     "edit": "Modifier le voyage",
     "leave": "Quitter le voyage",
     "leaveTitle": "Quitter « {{name}} » ?",
@@ -441,7 +441,21 @@
     "completeBody": "Le voyage passe dans l’historique de tout le groupe. Vous pourrez le rouvrir à tout moment.",
     "completeConfirm": "Terminer le voyage",
     "completedBanner": "Voyage terminé",
-    "seeHistory": "Voir dans l’historique"
+    "seeHistory": "Voir dans l’historique",
+    "shareCounts": "🧳 {{trips}} · 🌍 {{countries}} · 📅 {{days}}",
+    "card": {
+      "title": "Mes voyages, en bref",
+      "trips_one": "{{count}} voyage",
+      "trips_other": "{{count}} voyages",
+      "countries_one": "{{count}} pays",
+      "countries_other": "{{count}} pays",
+      "days_one": "{{count}} jour",
+      "days_other": "{{count}} jours",
+      "madeWith": "Fait avec TripSplit",
+      "shareImage": "Partager l'image",
+      "copied": "Texte copié. Colle-le dans WhatsApp ou ailleurs.",
+      "error": "Impossible de créer l'image. Réessaie."
+    }
   },
   "charts": {
     "byCategory": "Où est passé l’argent",

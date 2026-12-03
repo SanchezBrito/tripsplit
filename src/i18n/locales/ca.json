@@ -44,7 +44,7 @@
     "you": "Tu",
     "invite": "Convida",
     "inviteHint": "Comparteix aquest codi perquè la teva gent s’uneixi al viatge.",
-    "inviteMessage": "Uneix-te al meu viatge «{{name}}» a TripSplit amb aquest codi: {{code}}",
+    "inviteMessage": "✈️ Vine a *{{name}}*!\n\nUneix-te al viatge a TripSplit amb aquest codi:\n*{{code}}*\n\nA l'app, toca «$t(home.joinWithCode)» i enganxa aquest missatge.",
     "edit": "Edita el viatge",
     "leave": "Surt del viatge",
     "leaveTitle": "Vols sortir de «{{name}}»?",
@@ -441,7 +441,21 @@
     "completeBody": "El viatge passarà a l’historial de tot el grup. El podràs reobrir quan vulguis.",
     "completeConfirm": "Completa el viatge",
     "completedBanner": "Viatge completat",
-    "seeHistory": "Veure-ho a l’historial"
+    "seeHistory": "Veure-ho a l’historial",
+    "shareCounts": "🧳 {{trips}} · 🌍 {{countries}} · 📅 {{days}}",
+    "card": {
+      "title": "Els meus viatges, en resum",
+      "trips_one": "{{count}} viatge",
+      "trips_other": "{{count}} viatges",
+      "countries_one": "{{count}} país",
+      "countries_other": "{{count}} països",
+      "days_one": "{{count}} dia",
+      "days_other": "{{count}} dies",
+      "madeWith": "Fet amb TripSplit",
+      "shareImage": "Comparteix la imatge",
+      "copied": "Text copiat. Enganxa'l a WhatsApp o on vulguis.",
+      "error": "No s'ha pogut crear la imatge. Torna-ho a provar."
+    }
   },
   "charts": {
     "byCategory": "En què s’ha gastat",

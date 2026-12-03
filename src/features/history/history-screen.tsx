@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { ChevronDown, History, RotateCcw, Share2, X } from 'lucide-react-native';
 import { useState } from 'react';
-import { Share, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, {
   Extrapolation,
@@ -32,6 +32,7 @@ import { formatMoney } from '@/lib/money';
 import { colors, onPhoto, palette, radius, screenPadding, sizes, spacing } from '@/theme';
 
 import { completedTrips, historyStats, tripRecap, type HistoryStats } from './recap';
+import { SharePreview } from './share-preview';
 
 /**
  * The travel history as a "wrapped": one full-screen slide per completed trip
@@ -376,20 +377,23 @@ function SummarySlide({ stats }: { stats: HistoryStats }) {
     .filter((entry) => entry.minor > 0)
     .map((entry) => formatMoney(entry.minor, entry.currency, locale));
 
-  const share = () => {
-    const lines = [
-      t('history.shareTitle'),
-      t('history.tripsCount', { count: stats.trips }) + `: ${stats.trips}`,
-      t('history.countriesCount', { count: stats.countries.length }) +
-        `: ${stats.countries.length}`,
-      t('history.daysCount', { count: stats.days }),
-      totals.length > 0 ? `${t('history.totalSpent')}: ${totals.join(' + ')}` : '',
-      stats.topCompanion
-        ? t('history.topCompanionShare', { name: stats.topCompanion.person.name })
-        : '',
-    ];
-    void Share.share({ message: lines.filter(Boolean).join('\n') });
-  };
+  const [previewOpen, setPreviewOpen] = useState(false);
+
+  // Text version for WhatsApp (*bold*), used where an image can't be shared (web).
+  const shareText = [
+    `✈️ *${t('history.shareTitle')}*`,
+    t('history.shareCounts', {
+      trips: t('history.card.trips', { count: stats.trips }),
+      countries: t('history.card.countries', { count: stats.countries.length }),
+      days: t('history.card.days', { count: stats.days }),
+    }),
+    totals.length > 0 ? `💸 ${t('history.totalSpent')}: *${totals.join(' + ')}*` : '',
+    stats.topCompanion
+      ? `👯 ${t('history.topCompanionShare', { name: stats.topCompanion.person.name })}`
+      : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
 
   return (
     <>
@@ -443,7 +447,13 @@ function SummarySlide({ stats }: { stats: HistoryStats }) {
         />
       ) : null}
 
-      <Button label={t('history.share')} icon={Share2} onPress={share} />
+      <Button label={t('history.share')} icon={Share2} onPress={() => setPreviewOpen(true)} />
+      <SharePreview
+        stats={stats}
+        visible={previewOpen}
+        onClose={() => setPreviewOpen(false)}
+        fallbackText={shareText}
+      />
     </>
   );
 }
