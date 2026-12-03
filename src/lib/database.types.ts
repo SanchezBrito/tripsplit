@@ -267,6 +267,7 @@ export type Database = {
           display_name: string;
           guest_trip_id: string | null;
           id: string;
+          passport_public: boolean;
           paypal_username: string | null;
           preferred_currency: string;
           preferred_language: string;
@@ -279,6 +280,7 @@ export type Database = {
           display_name: string;
           guest_trip_id?: string | null;
           id: string;
+          passport_public?: boolean;
           paypal_username?: string | null;
           preferred_currency?: string;
           preferred_language?: string;
@@ -290,6 +292,7 @@ export type Database = {
           display_name?: string;
           guest_trip_id?: string | null;
           id?: string;
+          passport_public?: boolean;
           paypal_username?: string | null;
           preferred_currency?: string;
           preferred_language?: string;
@@ -550,6 +553,16 @@ export type Database = {
         Returns: undefined;
       };
       join_trip: { Args: { code: string }; Returns: string };
+      passport_leaderboard: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          countries: number;
+          display_name: string;
+          is_me: boolean;
+          trips: number;
+          user_id: string;
+        }[];
+      };
       regenerate_invite_code: { Args: { p_trip_id: string }; Returns: string };
       rename_guest: {
         Args: { p_guest_id: string; p_name: string };

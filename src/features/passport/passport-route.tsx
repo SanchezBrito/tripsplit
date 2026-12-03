@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { colors } from '@/theme';
 
 import { PassportScreen } from './passport-screen';
+import { RankingSection } from './ranking-section';
 import { StampCeremony } from './stamp-ceremony';
 import { useNewStamps } from './use-new-stamps';
 import { usePassport } from './use-passport';
@@ -26,7 +27,7 @@ export function PassportRoute() {
 
   return (
     <View style={styles.screen}>
-      <PassportScreen />
+      <PassportScreen ranking={<RankingSection />} />
       {trip ? <StampCeremony key={trip.id} trip={trip} trips={trips} onClose={finish} /> : null}
     </View>
   );

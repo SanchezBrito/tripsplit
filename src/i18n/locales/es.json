@@ -610,7 +610,7 @@
       },
       "sharing": {
         "title": "Quién los ve",
-        "body": "Solo los miembros de cada viaje ven sus datos; la base de datos lo impide a cualquier otra persona. Para funcionar usamos estos proveedores: Supabase (base de datos, cuentas y fotos), Anthropic (lee la foto de un ticket cuando lo escaneas; la foto no se guarda), Expo (aloja la versión web), Open-Meteo y Wikipedia/Wikidata (reciben el texto que escribes al buscar un destino), Frankfurter (tipos de cambio; solo recibe monedas) y PayPal (solo si abres un enlace de pago)."
+        "body": "Solo los miembros de cada viaje ven sus datos; la base de datos lo impide a cualquier otra persona. Para funcionar usamos estos proveedores: Supabase (base de datos, cuentas y fotos), Anthropic (lee la foto de un ticket cuando lo escaneas; la foto no se guarda), Expo (aloja la versión web), Open-Meteo y Wikipedia/Wikidata (reciben el texto que escribes al buscar un destino), Frankfurter (tipos de cambio; solo recibe monedas) y PayPal (solo si abres un enlace de pago). Ranking del pasaporte: las personas con las que has compartido algún viaje ven tu nombre y cuántos países y viajes finalizados llevas (nunca cuáles). Puedes ocultarlo en Ajustes > Cuenta."
       },
       "transfers": {
         "title": "Dónde se tratan",
@@ -767,6 +767,21 @@
     "newStamp": "¡Sello nuevo! Toca para verlo",
     "share": {
       "button": "Compartir"
+    },
+    "ranking": {
+      "title": "Ranking con tus compañeros de viaje",
+      "detail": "{{countries}} · {{trips}}",
+      "countries_one": "{{count}} país",
+      "countries_other": "{{count}} países",
+      "trips_one": "{{count}} viaje",
+      "trips_other": "{{count}} viajes",
+      "alone": "Cuando viajes con más gente, aquí verás quién ha explorado más.",
+      "hint": "Solo se comparten totales, nunca qué países ni qué viajes.",
+      "myPlace": "Vas {{ordinal}}.º de {{count}} en el ranking",
+      "setting": "Mostrar mi pasaporte a mis compañeros",
+      "settingHint": "Solo verán cuántos países y viajes llevas.",
+      "saveErrorTitle": "No se ha guardado",
+      "saveError": "Revisa la conexión y vuelve a intentarlo."
     }
   }
 }

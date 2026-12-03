@@ -610,7 +610,7 @@
       },
       "sharing": {
         "title": "Who sees it",
-        "body": "Only the members of each trip see its data; the database blocks anyone else. To work we use these providers: Supabase (database, accounts and photos), Anthropic (reads a receipt photo when you scan it; the photo is not kept), Expo (hosts the web version), Open-Meteo and Wikipedia/Wikidata (receive the text you type when searching a destination), Frankfurter (exchange rates; only receives currencies) and PayPal (only if you open a payment link)."
+        "body": "Only the members of each trip see its data; the database blocks anyone else. To work we use these providers: Supabase (database, accounts and photos), Anthropic (reads a receipt photo when you scan it; the photo is not kept), Expo (hosts the web version), Open-Meteo and Wikipedia/Wikidata (receive the text you type when searching a destination), Frankfurter (exchange rates; only receives currencies) and PayPal (only if you open a payment link). Passport ranking: people you have shared a trip with see your name and how many countries and completed trips you have (never which ones). You can hide it in Settings > Account."
       },
       "transfers": {
         "title": "Where it is processed",
@@ -767,6 +767,21 @@
     "newStamp": "New stamp! Tap to see it",
     "share": {
       "button": "Share"
+    },
+    "ranking": {
+      "title": "Ranking with your travel mates",
+      "detail": "{{countries}} · {{trips}}",
+      "countries_one": "{{count}} country",
+      "countries_other": "{{count}} countries",
+      "trips_one": "{{count}} trip",
+      "trips_other": "{{count}} trips",
+      "alone": "When you travel with more people, you will see here who has explored the most.",
+      "hint": "Only totals are shared, never which countries or trips.",
+      "myPlace": "You are #{{ordinal}} of {{count}} in the ranking",
+      "setting": "Show my passport to my travel mates",
+      "settingHint": "They only see how many countries and trips you have.",
+      "saveErrorTitle": "Not saved",
+      "saveError": "Check your connection and try again."
     }
   }
 }

@@ -17,6 +17,7 @@ import { Text } from '@/components/text';
 import { colors, motion, radius, sizes, spacing } from '@/theme';
 
 import { formatPercent } from './passport';
+import { useMyPlace } from './ranking-section';
 import { useNewStamps } from './use-new-stamps';
 import { usePassport } from './use-passport';
 
@@ -26,7 +27,12 @@ export function PassportCard() {
   const { stats, level, isPending } = usePassport();
   const { newIds } = useNewStamps();
   const newStamp = newIds[0];
-  const footer = newStamp ? t('passport.newStamp') : null;
+  const place = useMyPlace();
+  const footer = newStamp
+    ? t('passport.newStamp')
+    : place
+      ? t('passport.ranking.myPlace', { ordinal: place.place, count: place.total })
+      : null;
   const glow = useGlow(Boolean(newStamp));
   if (isPending) return null;
 
@@ -70,7 +76,7 @@ export function PassportCard() {
       </View>
       <ProgressBar progress={level.progress} accessibilityLabel={t('passport.levelLabel')} />
       {footer ? (
-        <Text variant="captionStrong" color={colors.stamp}>
+        <Text variant="captionStrong" color={newStamp ? colors.stamp : colors.textSecondary}>
           {footer}
         </Text>
       ) : null}

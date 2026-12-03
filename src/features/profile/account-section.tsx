@@ -1,6 +1,15 @@
-import { AtSign, Check, KeyRound, LogOut, Trash2, UserRound, Wallet } from 'lucide-react-native';
+import {
+  AtSign,
+  Check,
+  KeyRound,
+  LogOut,
+  Stamp,
+  Trash2,
+  UserRound,
+  Wallet,
+} from 'lucide-react-native';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, Switch, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/button';
@@ -18,6 +27,8 @@ import { colors, sizes, spacing } from '@/theme';
 
 import { paypalUsernameSchema } from '@/features/expenses/paypal';
 
+import { useSetPassportPublic } from '@/features/passport/ranking-api';
+
 import { useProfile, useUpdateDisplayName, useUpdatePaypal } from './use-profile';
 
 /** Settings > Account: my name, my password, and signing out. */
@@ -28,6 +39,11 @@ export function AccountSection() {
   const [nameOpen, setNameOpen] = useState(false);
   const [passwordOpen, setPasswordOpen] = useState(false);
   const [paypalOpen, setPaypalOpen] = useState(false);
+  const setPassportPublic = useSetPassportPublic();
+  // While saving, show the new value; if it fails, the saved one comes back.
+  const passportPublic = setPassportPublic.isPending
+    ? setPassportPublic.variables
+    : (profile?.passport_public ?? true);
 
   const removeAccount = async () => {
     const confirmed = await confirmDestructive({
@@ -82,6 +98,29 @@ export function AccountSection() {
             </Text>
           </View>
         </PressableScale>
+        <View style={styles.row}>
+          <Stamp size={sizes.icon.md} color={colors.textPrimary} strokeWidth={sizes.iconStroke} />
+          <View style={styles.flex}>
+            <Text variant="body">{t('passport.ranking.setting')}</Text>
+            <Text variant="caption">{t('passport.ranking.settingHint')}</Text>
+          </View>
+          <Switch
+            value={passportPublic}
+            onValueChange={(value) => {
+              haptics.select();
+              setPassportPublic.mutate(value, {
+                onError: () =>
+                  showMessage(
+                    t('passport.ranking.saveErrorTitle'),
+                    t('passport.ranking.saveError'),
+                  ),
+              });
+            }}
+            disabled={!profile}
+            trackColor={{ true: colors.accent, false: colors.track }}
+            accessibilityLabel={t('passport.ranking.setting')}
+          />
+        </View>
         <PressableScale
           accessibilityRole="button"
           onPress={() => setPasswordOpen(true)}

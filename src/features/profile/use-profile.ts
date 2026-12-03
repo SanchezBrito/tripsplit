@@ -12,6 +12,7 @@ const profileSchema = z.object({
   preferred_language: z.string(),
   preferred_currency: z.string(),
   paypal_username: z.string().nullable(),
+  passport_public: z.boolean().catch(true),
 });
 
 export type Profile = z.infer<typeof profileSchema>;
@@ -30,7 +31,7 @@ export function useProfile() {
       const { data, error } = await supabase
         .from('profiles')
         .select(
-          'id, display_name, avatar_url, preferred_language, preferred_currency, paypal_username',
+          'id, display_name, avatar_url, preferred_language, preferred_currency, paypal_username, passport_public',
         )
         .eq('id', userId)
         .single();

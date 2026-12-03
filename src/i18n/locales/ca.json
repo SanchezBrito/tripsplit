@@ -610,7 +610,7 @@
       },
       "sharing": {
         "title": "Qui les veu",
-        "body": "Només els membres de cada viatge en veuen les dades; la base de dades ho impedeix a qualsevol altra persona. Per funcionar fem servir aquests proveïdors: Supabase (base de dades, comptes i fotos), Anthropic (llegeix la foto d'un tiquet quan l'escaneges; la foto no es guarda), Expo (allotja la versió web), Open-Meteo i Wikipedia/Wikidata (reben el text que escrius en cercar una destinació), Frankfurter (tipus de canvi; només rep monedes) i PayPal (només si obres un enllaç de pagament)."
+        "body": "Només els membres de cada viatge en veuen les dades; la base de dades ho impedeix a qualsevol altra persona. Per funcionar fem servir aquests proveïdors: Supabase (base de dades, comptes i fotos), Anthropic (llegeix la foto d'un tiquet quan l'escaneges; la foto no es guarda), Expo (allotja la versió web), Open-Meteo i Wikipedia/Wikidata (reben el text que escrius en cercar una destinació), Frankfurter (tipus de canvi; només rep monedes) i PayPal (només si obres un enllaç de pagament). Rànquing del passaport: les persones amb qui has compartit algun viatge veuen el teu nom i quants països i viatges finalitzats portes (mai quins). Ho pots amagar a Configuració > Compte."
       },
       "transfers": {
         "title": "On es tracten",
@@ -767,6 +767,21 @@
     "newStamp": "Segell nou! Toca per veure’l",
     "share": {
       "button": "Comparteix"
+    },
+    "ranking": {
+      "title": "Rànquing amb els teus companys de viatge",
+      "detail": "{{countries}} · {{trips}}",
+      "countries_one": "{{count}} país",
+      "countries_other": "{{count}} països",
+      "trips_one": "{{count}} viatge",
+      "trips_other": "{{count}} viatges",
+      "alone": "Quan viatgis amb més gent, aquí veuràs qui ha explorat més.",
+      "hint": "Només es comparteixen totals, mai quins països ni quins viatges.",
+      "myPlace": "Posició {{ordinal}} de {{count}} al rànquing",
+      "setting": "Mostrar el meu passaport als meus companys",
+      "settingHint": "Només veuran quants països i viatges portes.",
+      "saveErrorTitle": "No s’ha desat",
+      "saveError": "Revisa la connexió i torna-ho a provar."
     }
   }
 }

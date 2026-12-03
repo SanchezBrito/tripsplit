@@ -610,7 +610,7 @@
       },
       "sharing": {
         "title": "Qui les voit",
-        "body": "Seuls les membres de chaque voyage voient ses données ; la base de données l’interdit à toute autre personne. Pour fonctionner nous utilisons ces prestataires : Supabase (base de données, comptes et photos), Anthropic (lit la photo d’un ticket quand tu le scannes ; la photo n’est pas gardée), Expo (héberge la version web), Open-Meteo et Wikipédia/Wikidata (reçoivent le texte tapé pour chercher une destination), Frankfurter (taux de change ; ne reçoit que des devises) et PayPal (seulement si tu ouvres un lien de paiement)."
+        "body": "Seuls les membres de chaque voyage voient ses données ; la base de données l’interdit à toute autre personne. Pour fonctionner nous utilisons ces prestataires : Supabase (base de données, comptes et photos), Anthropic (lit la photo d’un ticket quand tu le scannes ; la photo n’est pas gardée), Expo (héberge la version web), Open-Meteo et Wikipédia/Wikidata (reçoivent le texte tapé pour chercher une destination), Frankfurter (taux de change ; ne reçoit que des devises) et PayPal (seulement si tu ouvres un lien de paiement). Classement du passeport : les personnes avec qui tu as partagé un voyage voient ton nom et combien de pays et de voyages terminés tu as (jamais lesquels). Tu peux le masquer dans Réglages > Compte."
       },
       "transfers": {
         "title": "Où elles sont traitées",
@@ -767,6 +767,21 @@
     "newStamp": "Nouveau tampon ! Touche pour le voir",
     "share": {
       "button": "Partager"
+    },
+    "ranking": {
+      "title": "Classement avec tes compagnons de voyage",
+      "detail": "{{countries}} · {{trips}}",
+      "countries_one": "{{count}} pays",
+      "countries_other": "{{count}} pays",
+      "trips_one": "{{count}} voyage",
+      "trips_other": "{{count}} voyages",
+      "alone": "Quand tu voyageras avec plus de monde, tu verras ici qui a le plus exploré.",
+      "hint": "Seuls les totaux sont partagés, jamais quels pays ni quels voyages.",
+      "myPlace": "Place {{ordinal}} sur {{count}} au classement",
+      "setting": "Montrer mon passeport à mes compagnons",
+      "settingHint": "Ils voient seulement combien de pays et de voyages tu as.",
+      "saveErrorTitle": "Non enregistré",
+      "saveError": "Vérifie ta connexion et réessaie."
     }
   }
 }
