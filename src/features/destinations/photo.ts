@@ -256,7 +256,31 @@ async function findArticle(
       if (article) return article;
     }
   }
+  // Plan C: a full-text search, for names that are not an article title
+  // ("Disneyland Paris Parc"). The distance check afterwards rejects a wrong match.
+  for (const lang of languages) {
+    const found = await getJson(
+      `https://${lang}.wikipedia.org/w/api.php`,
+      { action: 'query', list: 'search', srsearch: destination.name, srlimit: '1' },
+      signal,
+    );
+    const title = firstSearchTitle(found);
+    if (title) {
+      const article = await articleByTitle(lang, title, signal);
+      if (article) return article;
+    }
+  }
   return null;
+}
+
+const textSearchSchema = z.object({
+  query: z.object({ search: z.array(z.object({ title: z.string() })) }),
+});
+
+/** Title of the first full-text search hit, or null. */
+export function firstSearchTitle(json: unknown): string | null {
+  const parsed = textSearchSchema.safeParse(json);
+  return parsed.success ? (parsed.data.query.search[0]?.title ?? null) : null;
 }
 
 export async function fetchDestinationPhoto(

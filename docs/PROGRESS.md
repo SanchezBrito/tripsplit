@@ -103,6 +103,8 @@
 - [x] Foto propia de portada (Supabase Storage privado, solo el organizador)
 - [x] Viaje completado + historial tipo "Wrapped" (dónde, cuándo, con quién, cuánto; resumen final para compartir)
 - [x] Compartir el resumen como imagen tipo story (9:16) y mensajes con formato de WhatsApp
+- [x] Home: el viaje recién creado sale el primero y su tarjeta parpadea; el globo no se arrastra, recorre solo los destinos
+- [x] Destinos que no son ciudades (parques temáticos, parques nacionales, monumentos, islas…) con su foto emblemática
 - [x] ¿Olvidaste la contraseña? con código por email (falta que Alex añada {{ .Token }} a la plantilla de Supabase)
 - [x] Borrar la cuenta sin romper los viajes compartidos
 - [x] Pasar el rol de organizador a otro miembro

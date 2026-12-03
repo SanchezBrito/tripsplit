@@ -10,6 +10,7 @@ import {
   pickImage,
   pickNearbyTitle,
   stripHtml,
+  firstSearchTitle,
 } from './photo';
 
 describe('parseArticle', () => {
@@ -183,5 +184,15 @@ describe('parseImageInfo credit link', () => {
     expect(parseImageInfo(answer('https://evil.example/phish'))?.sourceUrl).toBe(
       'https://commons.wikimedia.org/',
     );
+  });
+});
+
+describe('firstSearchTitle', () => {
+  it('returns the first full-text hit', () => {
+    expect(
+      firstSearchTitle({ query: { search: [{ title: 'Disneyland Paris' }, { title: 'X' }] } }),
+    ).toBe('Disneyland Paris');
+    expect(firstSearchTitle({ query: { search: [] } })).toBeNull();
+    expect(firstSearchTitle('<html>')).toBeNull();
   });
 });

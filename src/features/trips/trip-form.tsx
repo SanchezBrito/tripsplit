@@ -1,4 +1,4 @@
-import { MapPin, Search } from 'lucide-react-native';
+import { Landmark, MapPin, Search } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -14,6 +14,7 @@ import { OptionList } from '@/components/option-list';
 import { PressableScale } from '@/components/pressable-scale';
 import { Text } from '@/components/text';
 import { TextField } from '@/components/text-field';
+import type { DestinationResult } from '@/features/destinations/search';
 import { useDestinationSearch } from '@/features/destinations/use-destination-search';
 import { usePreferences } from '@/features/settings/preferences-store';
 import {
@@ -280,7 +281,7 @@ function SearchResults({
   query: string;
   isFetching: boolean;
   isError: boolean;
-  results: (Destination & { id: string; detail: string })[];
+  results: DestinationResult[];
   onPick: (destination: Destination) => void;
 }) {
   const { t } = useTranslation();
@@ -332,16 +333,18 @@ function SearchResults({
                 </Text>
               ) : null}
             </View>
-            <MapPin
-              size={sizes.icon.sm}
-              color={colors.textSecondary}
-              strokeWidth={sizes.iconStroke}
-            />
+            <PlaceIcon kind={place.kind} />
           </PressableScale>
         ))}
       </ListGroup>
     </Animated.View>
   );
+}
+
+/** Towns get a pin; parks, monuments and other famous places a landmark. */
+function PlaceIcon({ kind }: { kind: 'place' | 'landmark' }) {
+  const Icon = kind === 'landmark' ? Landmark : MapPin;
+  return <Icon size={sizes.icon.sm} color={colors.textSecondary} strokeWidth={sizes.iconStroke} />;
 }
 
 const styles = StyleSheet.create({

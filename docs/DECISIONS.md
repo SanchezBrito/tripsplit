@@ -359,3 +359,20 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
   `html2canvas-pro`; `share-image.web.ts` evita que esa dependencia entre en el bundle.
 - Los mensajes usan el formato de WhatsApp (`*negrita*`). La invitación deja el código como última palabra
   de 10 caracteres, que es la que lee `extractInviteCode` al pegar el mensaje.
+
+## 051 — El globo se mueve solo
+
+- **Elegido:** sin arrastre (`enableRotate = false` y `touch-action: pan-y`): cualquier deslizamiento sobre el
+  globo baja la pantalla. Con viajes, el globo los visita uno tras otro (vuelo + 3,5 s de parada); sin viajes,
+  gira despacio. Al elegir una tarjeta del carrusel va a ese destino y retoma el recorrido a los 10 s.
+- Alternativa descartada: arrastrar solo en horizontal; seguía "comiendo" gestos y no aportaba nada.
+
+## 052 — Destinos que no son ciudades
+
+- **Elegido:** dos búsquedas a la vez: Open-Meteo (pueblos y ciudades) y Wikipedia en el idioma del usuario
+  (lugares con coordenadas de tipo monumento, montaña, isla, lago…), con el país sacado de Wikidata (P17 → P297).
+  Si una de las dos falla, se muestran los resultados de la otra.
+- Descartados: Photon (OSM) no tiene castellano ni catalán y no encontraba parques nacionales; la consulta SPARQL
+  de Wikidata tardaba entre 0,3 y 5,5 s.
+- La foto ya funcionaba para estos lugares (Wikidata P18); se añadió una búsqueda de texto como último intento para
+  nombres que no son título de artículo. La comprobación de distancia (60 km) evita fotos de otro sitio.

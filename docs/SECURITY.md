@@ -265,3 +265,9 @@ contraseñas filtradas (plan de pago).
 Tests: `trip_completed`, `delete_account`, `trip_covers`, `transfer_ownership` (10 paquetes en `npm run db:test`, todos pasan).
 Avisos del revisor aceptados: las 4 funciones privilegiadas a propósito (`join_trip`, `regenerate_invite_code`,
 `delete_my_account`, `transfer_trip_ownership`) y la protección de contraseñas filtradas (plan de pago).
+
+### Búsqueda de lugares famosos (2026-12-03)
+
+- Solo se envía el texto escrito y el idioma (validado con `/^[a-z]{2,3}$/` antes de usarlo en el subdominio de Wikipedia).
+- Las respuestas de Wikipedia y Wikidata se validan con Zod; los ids de Wikidata (`Qd+`) y los códigos de país (`[A-Z]{2}`) se comprueban antes de usarlos.
+- El nombre del destino sigue limitado (120 caracteres) y la base de datos mantiene sus checks.
