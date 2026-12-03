@@ -112,3 +112,15 @@ Las fuentes son archivos estáticos por peso: el peso se elige con `fontFamily`,
   todas las opciones de golpe. Elegir una opción cierra el desplegable.
 - **Banderas**: junto a idiomas, monedas y destinos. En web sobre Windows los emoji de bandera se ven como letras
   ("ES"): es una limitación de Windows, no de la app.
+
+## Patrones añadidos (062)
+
+- **Pestañas de pantalla** (`trip-screen/trip-tabs.tsx`): fila con scroll lateral, píldora de cristal que se desliza
+  con `motion.spring.press`. Cambiar de pestaña es instantáneo.
+- **Botón flotante** (`add-expense-fab.tsx`): ámbar con `shadows.glow`, abajo a la derecha; se pliega a solo el
+  icono al hacer scroll hacia abajo. Una sola acción principal por pantalla: si hay FAB, no hay otro botón ámbar.
+- **`AnimatedNumber`**: para importes y porcentajes que cambian por una acción del usuario. No cuenta al aparecer.
+- **`SwipeRow`**: acciones rápidas al deslizar una fila (neutra en `surface`, destructiva en `danger`); siempre con
+  `accessibilityActions` equivalentes.
+- **Selectores de toque único**: `PeoplePicker` (avatares, uno o varios) y `CategoryPicker` (iconos redondos; el
+  elegido se rellena de ámbar).

@@ -119,7 +119,7 @@
 - [x] Repaso de accesibilidad: barras de progreso con nombre y valor, títulos de sección como encabezados, pasos de la bienvenida
 - [x] Pasaporte de viajero: % del mundo, mapa con sellos, niveles, logros, ceremonia con ruleta al finalizar un viaje, ranking con compañeros y compartir
 - [ ] Notificaciones push con la app cerrada (necesita build propia + cuenta de Apple Developer)
-- [ ] **Siguiente:** más dinamismo y claridad de uso en el diseño (lo pidió Alex)
+- [x] Ronda de diseño: viaje con pestañas y foto que se encoge, botón flotante "+ Gasto", cifras y barras animadas, deslizar para editar/borrar, añadir gasto más rápido, viaje en curso destacado en el inicio
 
 ## Ideas para después
 

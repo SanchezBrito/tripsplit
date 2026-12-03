@@ -466,3 +466,24 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
 - **Compartir:** imagen 9:16 (mapa, %, nivel, últimos logros) reutilizando `SharePreview`, que ahora acepta
   cualquier tarjeta; en la web, el texto.
 - Límite conocido: un viaje = un país (el del destino principal).
+
+## 062 — Ronda de diseño: pestañas, botón flotante y animaciones
+
+- **Pantalla del viaje con pestañas** (Resumen · Gastos · Cuentas · Plan · Grupo) en lugar de una lista de ~10
+  bloques. La pestaña va en la URL (`?tab=`), así que "volver" y los enlaces la respetan. Cambiar de pestaña no se
+  anima (se hace muchas veces: tiene que ser instantáneo); solo la píldora se desliza.
+- La foto se encoge al hacer scroll y la fila de pestañas se queda pegada arriba. Todo con un `useAnimatedScrollHandler`
+  en el hilo de la interfaz: el scroll nunca provoca renders de React.
+- **Botón flotante "+ Gasto"** en todas las pestañas menos Grupo; se pliega al bajar y vuelve al subir. Mantener
+  pulsado ofrece "Escanear ticket" (también como acción de accesibilidad).
+- **Resumen**: gastado vs. presupuesto, lo que debes o te deben (con botón de PayPal), lo de hoy en el plan, los
+  últimos gastos y el chat. Lógica pura en `trips/trip-status.ts` (con tests), reutilizada por el inicio.
+- **Animaciones**: cifras que cuentan al cambiar (`AnimatedNumber`, no en la primera aparición), barras de
+  presupuesto que se llenan y pasan a rojo, filas de gastos que entran, salen y se recolocan, y deslizar un gasto para
+  editarlo o borrarlo (`ReanimatedSwipeable`, con las mismas acciones para lectores de pantalla). Con "reducir
+  movimiento" todo cambia sin animación.
+- **Añadir gasto**: importe enorme primero, moneda como chip, categorías como iconos, "Pagó" y "Para quién" con
+  avatares, reparto avanzado escondido tras "Ajustar reparto", fecha Hoy/Ayer/Otro día y "Guardar" fijo encima del
+  teclado. La validación y el guardado sin conexión no cambian.
+- **Inicio**: el viaje en curso (o el próximo) destacado con día del viaje, gasto de hoy, tu saldo y accesos rápidos.
+- En la web deslizar con el ratón funciona peor: allí se edita/borra tocando el gasto, como antes.
