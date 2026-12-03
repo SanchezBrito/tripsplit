@@ -72,7 +72,39 @@
     "makeOwner": "Faire de {{name}} l’organisateur",
     "makeOwnerTitle": "Confier le voyage à {{name}} ?",
     "makeOwnerBody": "Cette personne pourra modifier le voyage, inviter et retirer des participants. Vous restez dans le voyage comme membre.",
-    "makeOwnerConfirm": "Confier le voyage"
+    "makeOwnerConfirm": "Confier le voyage",
+    "tabs": {
+      "overview": "Résumé",
+      "expenses": "Dépenses",
+      "accounts": "Comptes",
+      "plan": "Programme",
+      "group": "Groupe"
+    },
+    "phase": {
+      "day": "Jour {{day}} sur {{total}}",
+      "daysLeft_one": "Encore {{count}} jour",
+      "daysLeft_other": "Encore {{count}} jours"
+    },
+    "fab": {
+      "label": "Dépense",
+      "hint": "Maintiens appuyé pour scanner un ticket"
+    },
+    "overview": {
+      "yourBalance": "Tes comptes",
+      "seeAccounts": "Ouvre les comptes du voyage",
+      "even": "Tu es quitte avec tout le monde",
+      "youOwe": "Tu dois {{amount}} à {{name}}",
+      "pay": "Payer",
+      "owedToYou": "On te doit {{amount}}",
+      "today": "Aujourd’hui au programme",
+      "recent": "Dernières dépenses",
+      "seeAll_one": "Voir {{count}} dépense",
+      "seeAll_other": "Voir les {{count}} dépenses"
+    },
+    "spent": "Dépensé",
+    "ofBudget": "sur {{budget}}",
+    "left": "Il te reste {{amount}}",
+    "over": "Budget dépassé de {{amount}}"
   },
   "actions": {
     "createTrip": "Créer un voyage",
@@ -288,7 +320,9 @@
     "search": "Rechercher une dépense",
     "filterPaidBy": "Qui a payé",
     "filterAll": "Tout le monde",
-    "noMatches": "Aucune dépense ne correspond à la recherche."
+    "noMatches": "Aucune dépense ne correspond à la recherche.",
+    "emptyTitle": "Pas encore de dépenses",
+    "emptyBody": "Ajoute la première ou scanne un ticket : les comptes se font tout seuls."
   },
   "balances": {
     "title": "Soldes",

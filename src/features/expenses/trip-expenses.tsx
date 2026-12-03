@@ -17,6 +17,7 @@ import { useTranslation } from 'react-i18next';
 import { Avatar } from '@/components/avatar';
 import { Button } from '@/components/button';
 import { ChoiceChips } from '@/components/choice-chips';
+import { EmptyState } from '@/components/empty-state';
 import { ListGroup } from '@/components/list-group';
 import { PressableScale } from '@/components/pressable-scale';
 import { Skeleton, SkeletonBox } from '@/components/skeleton';
@@ -40,62 +41,89 @@ import { SpendingCharts } from './spending-charts';
 import type { Expense } from './types';
 import { useDeleteExpense, useExpenses, useSettleDebt } from './use-expenses';
 
-/** Expenses part of the trip screen: add button, balances, how to settle, and the list. */
-export function ExpensesSection({ trip }: { trip: TripSummary }) {
+/** "Expenses" tab: search, the list and export. Adding is the floating button. */
+export function ExpensesTab({ trip }: { trip: TripSummary }) {
   const { t } = useTranslation();
   const { data: expenses, isPending } = useExpenses(trip.id);
   const [exportOpen, setExportOpen] = useState(false);
 
-  const addExpense = () =>
-    router.push({ pathname: '/trips/[id]/expense', params: { id: trip.id } });
+  if (isPending) {
+    return (
+      <Skeleton>
+        <SkeletonBox height={sizes.row * 3} />
+      </Skeleton>
+    );
+  }
+  if (!expenses || expenses.length === 0) return <NoExpenses trip={trip} />;
 
   return (
     <>
-      <View style={styles.actions}>
-        <Button
-          label={t('expenses.add')}
-          icon={Plus}
-          size="lg"
-          onPress={addExpense}
-          style={styles.flex}
-        />
-        <Button
-          label={t('receipts.scan')}
-          icon={ScanLine}
-          size="lg"
-          variant="glass"
-          onPress={() => router.push({ pathname: '/trips/[id]/scan', params: { id: trip.id } })}
-        />
-      </View>
-      {isPending ? (
-        <Skeleton>
-          <SkeletonBox height={sizes.row * 3} />
-        </Skeleton>
-      ) : expenses && expenses.length > 0 ? (
-        <>
-          <Balances trip={trip} expenses={expenses} />
-          <SpendingCharts trip={trip} expenses={expenses} />
-          <ExpenseList trip={trip} expenses={expenses} />
-          <Button
-            label={t('export.button')}
-            icon={Download}
-            variant="glass"
-            onPress={() => setExportOpen(true)}
-          />
-          <ExportSheet
-            trip={trip}
-            expenses={expenses}
-            visible={exportOpen}
-            onClose={() => setExportOpen(false)}
-          />
-        </>
-      ) : null}
+      <ExpenseList trip={trip} expenses={expenses} />
+      <Button
+        label={t('export.button')}
+        icon={Download}
+        variant="glass"
+        onPress={() => setExportOpen(true)}
+      />
+      <ExportSheet
+        trip={trip}
+        expenses={expenses}
+        visible={exportOpen}
+        onClose={() => setExportOpen(false)}
+      />
     </>
   );
 }
 
+/** "Accounts" tab: everyone's balance, who pays whom, and where the money went. */
+export function AccountsTab({ trip }: { trip: TripSummary }) {
+  const { data: expenses, isPending } = useExpenses(trip.id);
+  if (isPending) {
+    return (
+      <Skeleton>
+        <SkeletonBox height={sizes.row * 3} />
+      </Skeleton>
+    );
+  }
+  if (!expenses || expenses.length === 0) return <NoExpenses trip={trip} />;
+  return (
+    <>
+      <Balances trip={trip} expenses={expenses} />
+      <SpendingCharts trip={trip} expenses={expenses} />
+    </>
+  );
+}
+
+function NoExpenses({ trip }: { trip: TripSummary }) {
+  const { t } = useTranslation();
+  return (
+    <EmptyState
+      icon={ReceiptText}
+      title={t('expenses.emptyTitle')}
+      body={t('expenses.emptyBody')}
+      action={
+        <View style={styles.actions}>
+          <Button
+            label={t('expenses.add')}
+            icon={Plus}
+            onPress={() =>
+              router.push({ pathname: '/trips/[id]/expense', params: { id: trip.id } })
+            }
+          />
+          <Button
+            label={t('receipts.scan')}
+            icon={ScanLine}
+            variant="glass"
+            onPress={() => router.push({ pathname: '/trips/[id]/scan', params: { id: trip.id } })}
+          />
+        </View>
+      }
+    />
+  );
+}
+
 /** Name of anyone who appears in an expense, including people who left the trip. */
-function usePeople(trip: TripSummary) {
+export function usePeople(trip: TripSummary) {
   const { t } = useTranslation();
   const { session, isDemoMode } = useAuth();
   const me = isDemoMode ? mockMe.id : session?.user.id;
@@ -410,7 +438,7 @@ const styles = StyleSheet.create({
   },
   flex: { flex: 1 },
   filters: { gap: spacing.sm },
-  actions: { flexDirection: 'row', gap: spacing.sm },
+  actions: { gap: spacing.sm },
   row: {
     flexDirection: 'row',
     alignItems: 'center',

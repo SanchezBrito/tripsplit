@@ -72,7 +72,39 @@
     "makeOwner": "Fes organitzador {{name}}",
     "makeOwnerTitle": "Vols passar el viatge a {{name}}?",
     "makeOwnerBody": "Serà qui l'organitza: podrà editar el viatge, convidar i treure gent. Tu seguiràs al viatge com a membre.",
-    "makeOwnerConfirm": "Passa el viatge"
+    "makeOwnerConfirm": "Passa el viatge",
+    "tabs": {
+      "overview": "Resum",
+      "expenses": "Despeses",
+      "accounts": "Comptes",
+      "plan": "Pla",
+      "group": "Grup"
+    },
+    "phase": {
+      "day": "Dia {{day}} de {{total}}",
+      "daysLeft_one": "Falta {{count}} dia",
+      "daysLeft_other": "Falten {{count}} dies"
+    },
+    "fab": {
+      "label": "Despesa",
+      "hint": "Mantén premut per escanejar un tiquet"
+    },
+    "overview": {
+      "yourBalance": "Els teus comptes",
+      "seeAccounts": "Obre els comptes del viatge",
+      "even": "Estàs en pau amb tothom",
+      "youOwe": "Deus {{amount}} a {{name}}",
+      "pay": "Paga",
+      "owedToYou": "Et deuen {{amount}}",
+      "today": "Avui al pla",
+      "recent": "Últimes despeses",
+      "seeAll_one": "Veure {{count}} despesa",
+      "seeAll_other": "Veure les {{count}} despeses"
+    },
+    "spent": "Gastat",
+    "ofBudget": "de {{budget}}",
+    "left": "Et queden {{amount}}",
+    "over": "Us heu passat {{amount}}"
   },
   "actions": {
     "createTrip": "Crear viatge",
@@ -288,7 +320,9 @@
     "search": "Cerca una despesa",
     "filterPaidBy": "Qui va pagar",
     "filterAll": "Tothom",
-    "noMatches": "Cap despesa coincideix amb la cerca."
+    "noMatches": "Cap despesa coincideix amb la cerca.",
+    "emptyTitle": "Encara no hi ha despeses",
+    "emptyBody": "Apunta la primera o escaneja un tiquet: els comptes es fan sols."
   },
   "balances": {
     "title": "Saldos",

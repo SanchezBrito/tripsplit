@@ -72,7 +72,39 @@
     "makeOwner": "Make {{name}} the organiser",
     "makeOwnerTitle": "Hand the trip to {{name}}?",
     "makeOwnerBody": "They'll organise it: edit the trip, invite and remove people. You stay in the trip as a member.",
-    "makeOwnerConfirm": "Hand it over"
+    "makeOwnerConfirm": "Hand it over",
+    "tabs": {
+      "overview": "Overview",
+      "expenses": "Expenses",
+      "accounts": "Balances",
+      "plan": "Plan",
+      "group": "Group"
+    },
+    "phase": {
+      "day": "Day {{day}} of {{total}}",
+      "daysLeft_one": "{{count}} day to go",
+      "daysLeft_other": "{{count}} days to go"
+    },
+    "fab": {
+      "label": "Expense",
+      "hint": "Hold to scan a receipt"
+    },
+    "overview": {
+      "yourBalance": "Your balance",
+      "seeAccounts": "Opens the trip balances",
+      "even": "You are even with everyone",
+      "youOwe": "You owe {{name}} {{amount}}",
+      "pay": "Pay",
+      "owedToYou": "You are owed {{amount}}",
+      "today": "Today in the plan",
+      "recent": "Latest expenses",
+      "seeAll_one": "See {{count}} expense",
+      "seeAll_other": "See all {{count}} expenses"
+    },
+    "spent": "Spent",
+    "ofBudget": "of {{budget}}",
+    "left": "{{amount}} left",
+    "over": "{{amount}} over budget"
   },
   "actions": {
     "createTrip": "Create trip",
@@ -288,7 +320,9 @@
     "search": "Search an expense",
     "filterPaidBy": "Who paid",
     "filterAll": "Everyone",
-    "noMatches": "No expense matches the search."
+    "noMatches": "No expense matches the search.",
+    "emptyTitle": "No expenses yet",
+    "emptyBody": "Add the first one or scan a receipt: the maths does itself."
   },
   "balances": {
     "title": "Balances",
