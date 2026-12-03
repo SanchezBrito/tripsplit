@@ -416,3 +416,11 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
   Zod en el formulario (acepta pegar el enlace) y otra vez al leerlo, así nunca se forma un enlace a otra web.
 - **Bizum descartado:** no tiene enlaces públicos para pedir o enviar dinero desde otra app; solo funciona dentro de
   la app de cada banco.
+
+## 057 — Plan del viaje (itinerario sencillo)
+
+- **Elegido:** una tabla `itinerary_items` (día, hora opcional, qué, nota). Lista agrupada por días en la pantalla del
+  viaje; cualquier miembro añade y edita, como el presupuesto. Se sincroniza en tiempo real.
+- Sin mapa, adjuntos ni reservas enlazadas: mantenerlo simple. Si cambian las fechas del viaje, los planes que quedan
+  fuera se muestran aparte ("Fuera de las fechas") para moverlos o borrarlos, no se pierden.
+- Límite de 300 planes por viaje (trigger) para que nadie pueda llenar la base de datos.

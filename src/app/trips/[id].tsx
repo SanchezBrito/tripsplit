@@ -33,6 +33,7 @@ import type { DestinationPhoto } from '@/features/destinations/photo';
 import { useTripPhoto } from '@/features/trips/cover-photo';
 import { CoverSheet } from '@/features/trips/cover-sheet';
 import { ExpensesSection } from '@/features/expenses/trip-expenses';
+import { ItinerarySection } from '@/features/itinerary/itinerary-section';
 import { ConvertedAmount } from '@/features/rates/converted-amount';
 import { TripError } from '@/features/trips/api';
 import { CATEGORY_ICONS } from '@/features/trips/category-icons';
@@ -138,6 +139,7 @@ export default function TripScreen() {
           <BudgetSummary trip={trip} />
           <ExpensesSection trip={trip} />
           <ChatPreview trip={trip} />
+          <ItinerarySection trip={trip} />
           <BlocksSection trip={trip} />
           <PeopleSection trip={trip} />
           <ClaimGuestSheet

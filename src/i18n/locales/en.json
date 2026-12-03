@@ -536,5 +536,29 @@
     "errors": {
       "invalid": "Letters and digits only, as in paypal.me/YourName."
     }
+  },
+  "itinerary": {
+    "title": "Trip plan",
+    "empty": "Write down what you will do each day: flights, visits, bookings…",
+    "add": "Add a plan",
+    "newTitle": "New plan",
+    "editTitle": "Edit plan",
+    "what": "What",
+    "whatPlaceholder": "Belém Tower, dinner in Alfama…",
+    "day": "Day",
+    "time": "Time (optional)",
+    "note": "Note (optional)",
+    "notePlaceholder": "Booked under Ana's name, tickets on the phone…",
+    "save": "Save plan",
+    "delete": "Delete plan",
+    "deleteTitle": "Delete “{{name}}”?",
+    "deleteBody": "It is deleted for the whole group.",
+    "deleteConfirm": "Delete",
+    "dayLabel": "Day {{number}} · {{date}}",
+    "outside": "Outside the trip dates",
+    "errors": {
+      "title": "Write what you will do.",
+      "time": "Write the time like 10:00."
+    }
   }
 }

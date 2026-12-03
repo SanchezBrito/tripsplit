@@ -536,5 +536,29 @@
     "errors": {
       "invalid": "Solo letras y números, como en paypal.me/TuNombre."
     }
+  },
+  "itinerary": {
+    "title": "Plan del viaje",
+    "empty": "Apunta qué vais a hacer cada día: vuelos, visitas, reservas…",
+    "add": "Añadir un plan",
+    "newTitle": "Nuevo plan",
+    "editTitle": "Editar plan",
+    "what": "Qué",
+    "whatPlaceholder": "Torre de Belém, cena en Alfama…",
+    "day": "Día",
+    "time": "Hora (opcional)",
+    "note": "Nota (opcional)",
+    "notePlaceholder": "Reserva a nombre de Ana, entradas en el móvil…",
+    "save": "Guardar plan",
+    "delete": "Borrar plan",
+    "deleteTitle": "¿Borrar «{{name}}»?",
+    "deleteBody": "Se borra para todo el grupo.",
+    "deleteConfirm": "Borrar",
+    "dayLabel": "Día {{number}} · {{date}}",
+    "outside": "Fuera de las fechas del viaje",
+    "errors": {
+      "title": "Escribe qué vais a hacer.",
+      "time": "Escribe la hora como 10:00."
+    }
   }
 }

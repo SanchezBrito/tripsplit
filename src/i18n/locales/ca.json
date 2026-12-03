@@ -536,5 +536,29 @@
     "errors": {
       "invalid": "Només lletres i números, com a paypal.me/ElTeuNom."
     }
+  },
+  "itinerary": {
+    "title": "Pla del viatge",
+    "empty": "Apunta què fareu cada dia: vols, visites, reserves…",
+    "add": "Afegeix un pla",
+    "newTitle": "Nou pla",
+    "editTitle": "Edita el pla",
+    "what": "Què",
+    "whatPlaceholder": "Torre de Belém, sopar a Alfama…",
+    "day": "Dia",
+    "time": "Hora (opcional)",
+    "note": "Nota (opcional)",
+    "notePlaceholder": "Reserva a nom de l'Ana, entrades al mòbil…",
+    "save": "Desa el pla",
+    "delete": "Esborra el pla",
+    "deleteTitle": "Vols esborrar «{{name}}»?",
+    "deleteBody": "S'esborra per a tot el grup.",
+    "deleteConfirm": "Esborra",
+    "dayLabel": "Dia {{number}} · {{date}}",
+    "outside": "Fora de les dates del viatge",
+    "errors": {
+      "title": "Escriu què fareu.",
+      "time": "Escriu l'hora com 10:00."
+    }
   }
 }

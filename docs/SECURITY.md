@@ -299,3 +299,9 @@ así que no gana permisos nuevos. Test: `supabase/tests/guests.test.sql` (11 paq
 - `profiles.paypal_username`: la ven los compañeros de viaje (política existente "read own and trip mates"), solo la
   cambia su dueño ("update own" + `grant update (paypal_username)`). Test: `paypal.test.sql` (13 paquetes): formato,
   compañero puede leer pero no cambiar, desconocido no lo ve.
+
+### Plan del viaje (2026-12-03)
+
+- `itinerary_items`, RLS: los miembros del viaje leen, crean, editan y borran (`private.is_trip_member(trip_id)`); nadie
+  más ve nada. Columnas con permiso limitado (no se puede escribir `created_by`). Triggers: el día debe estar dentro del
+  viaje, un plan no cambia de viaje y hay como mucho 300 por viaje. Test: `itinerary.test.sql` (14 paquetes).

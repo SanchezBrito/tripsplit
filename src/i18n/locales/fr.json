@@ -536,5 +536,29 @@
     "errors": {
       "invalid": "Lettres et chiffres seulement, comme dans paypal.me/TonNom."
     }
+  },
+  "itinerary": {
+    "title": "Programme du voyage",
+    "empty": "Note ce que vous ferez chaque jour : vols, visites, réservations…",
+    "add": "Ajouter une activité",
+    "newTitle": "Nouvelle activité",
+    "editTitle": "Modifier l’activité",
+    "what": "Quoi",
+    "whatPlaceholder": "Tour de Belém, dîner à Alfama…",
+    "day": "Jour",
+    "time": "Heure (facultatif)",
+    "note": "Note (facultatif)",
+    "notePlaceholder": "Réservé au nom d’Ana, billets sur le téléphone…",
+    "save": "Enregistrer",
+    "delete": "Supprimer l’activité",
+    "deleteTitle": "Supprimer « {{name}} » ?",
+    "deleteBody": "Elle est supprimée pour tout le groupe.",
+    "deleteConfirm": "Supprimer",
+    "dayLabel": "Jour {{number}} · {{date}}",
+    "outside": "Hors des dates du voyage",
+    "errors": {
+      "title": "Écris ce que vous ferez.",
+      "time": "Écris l’heure comme 10:00."
+    }
   }
 }
