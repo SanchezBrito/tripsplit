@@ -498,3 +498,8 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
 - **Viaje de ejemplo** ("Lisboa (ejemplo)") desde el inicio vacío: se crea con las mismas llamadas que un viaje real
   (mismas validaciones y RLS, sin cambios en la base de datos): 3 invitados sin cuenta (Ana, Ben, Carla), 3 bloques
   que suman 600 €, 4 gastos y 2 planes. Datos en una función pura con tests; se borra como cualquier viaje.
+
+## 064 — Inicio sin el viaje destacado
+
+A Alex no le gustaba el aviso del viaje ("Faltan 4 días") bajo la bola del mundo: se quita y el inicio deja solo el
+pasaporte y la lista de viajes. El estado del viaje sigue en su propia pantalla (chip de fase y pestaña Resumen).

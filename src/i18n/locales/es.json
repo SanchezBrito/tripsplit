@@ -25,17 +25,7 @@
     "retry": "Reintentar",
     "joinWithCode": "Tengo un código",
     "carouselLabel_one": "{{count}} viaje. Desliza para verlos.",
-    "carouselLabel_other": "{{count}} viajes. Desliza para verlos.",
-    "featured": {
-      "openHint": "Abre el viaje",
-      "next": "Próximo viaje",
-      "today": "Hoy lleváis",
-      "youOwe": "Debes {{amount}}",
-      "owedToYou": "Te deben {{amount}}",
-      "even": "En paz",
-      "scan": "Escanear",
-      "chat": "Chat"
-    }
+    "carouselLabel_other": "{{count}} viajes. Desliza para verlos."
   },
   "trip": {
     "open": "Abrir el viaje {{name}}",

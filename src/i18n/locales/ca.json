@@ -25,17 +25,7 @@
     "retry": "Torna-ho a provar",
     "joinWithCode": "Tinc un codi",
     "carouselLabel_one": "{{count}} viatge. Llisca per veure’ls.",
-    "carouselLabel_other": "{{count}} viatges. Llisca per veure’ls.",
-    "featured": {
-      "openHint": "Obre el viatge",
-      "next": "Proper viatge",
-      "today": "Avui porteu",
-      "youOwe": "Deus {{amount}}",
-      "owedToYou": "Et deuen {{amount}}",
-      "even": "En pau",
-      "scan": "Escaneja",
-      "chat": "Xat"
-    }
+    "carouselLabel_other": "{{count}} viatges. Llisca per veure’ls."
   },
   "trip": {
     "open": "Obrir el viatge {{name}}",
