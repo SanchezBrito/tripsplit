@@ -110,12 +110,9 @@
 - [x] Pasar el rol de organizador a otro miembro
 - [ ] Notificaciones push con la app cerrada (necesita build propia + cuenta de Apple Developer)
 - [ ] **Siguiente:** más dinamismo y claridad de uso en el diseño (lo pidió Alex)
-- [ ] "¿Olvidaste la contraseña?" con código por email
 
 ## Ideas para después
 
-- [ ] Foto propia de portada (Supabase Storage + `expo-image-picker`)
-- [ ] Borrar la cuenta (traspasando los viajes que organizas)
 - [ ] Build propia con EAS para enlaces de invitación `tripsplit://join?code=`
 
 Detalle de todas las fases: `docs/PRODUCT.md`.
