@@ -390,7 +390,11 @@
     "newPassword": "New password",
     "repeatPassword": "Repeat it",
     "passwordsDiffer": "The two passwords don't match.",
-    "save": "Save"
+    "save": "Save",
+    "delete": "Delete my account",
+    "deleteTitle": "Delete your account for good?",
+    "deleteBody": "You'll leave all your trips and the account can't be recovered. Your expenses stay in shared trips so the group's balances still add up. Trips you organise with others go to whoever joined first.",
+    "deleteConfirm": "Delete account"
   },
   "history": {
     "button": "See travel history",

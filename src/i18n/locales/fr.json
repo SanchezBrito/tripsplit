@@ -390,7 +390,11 @@
     "newPassword": "Nouveau mot de passe",
     "repeatPassword": "Répétez-le",
     "passwordsDiffer": "Les deux mots de passe ne correspondent pas.",
-    "save": "Enregistrer"
+    "save": "Enregistrer",
+    "delete": "Supprimer mon compte",
+    "deleteTitle": "Supprimer votre compte définitivement ?",
+    "deleteBody": "Vous quitterez tous vos voyages et le compte ne pourra pas être récupéré. Vos dépenses restent dans les voyages partagés pour que les comptes du groupe restent justes. Les voyages que vous organisez avec d’autres passent à la première personne arrivée.",
+    "deleteConfirm": "Supprimer le compte"
   },
   "history": {
     "button": "Voir l’historique des voyages",

@@ -390,7 +390,11 @@
     "newPassword": "Contrasenya nova",
     "repeatPassword": "Repeteix-la",
     "passwordsDiffer": "Les dues contrasenyes no coincideixen.",
-    "save": "Desa"
+    "save": "Desa",
+    "delete": "Esborra el meu compte",
+    "deleteTitle": "Vols esborrar el teu compte per sempre?",
+    "deleteBody": "Sortiràs de tots els teus viatges i no podràs recuperar el compte. Les teves despeses es queden als viatges compartits perquè els comptes del grup quadrin. Si organitzes un viatge amb més gent, passarà a qui s'hi va unir primer.",
+    "deleteConfirm": "Esborra el compte"
   },
   "history": {
     "button": "Veure l’historial de viatges",

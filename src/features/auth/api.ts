@@ -92,6 +92,16 @@ export async function changePassword(newPassword: string): Promise<AuthResult> {
   return error ? { ok: false, errorKey: authErrorKey(error) } : { ok: true };
 }
 
+/** Deletes my account for good (see the delete_account migration), then signs out here. */
+export async function deleteAccount(): Promise<AuthResult> {
+  if (!supabase) return { ok: false, errorKey: 'auth.errors.generic' };
+  const { error } = await supabase.rpc('delete_my_account');
+  if (error) return { ok: false, errorKey: 'auth.errors.generic' };
+  // The login no longer exists: only this device's session needs clearing.
+  await supabase.auth.signOut({ scope: 'local' });
+  return { ok: true };
+}
+
 export async function signOut(): Promise<void> {
   await supabase?.auth.signOut();
 }

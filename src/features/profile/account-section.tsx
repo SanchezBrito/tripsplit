@@ -1,4 +1,4 @@
-import { Check, KeyRound, LogOut, UserRound } from 'lucide-react-native';
+import { Check, KeyRound, LogOut, Trash2, UserRound } from 'lucide-react-native';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -9,7 +9,8 @@ import { ListGroup } from '@/components/list-group';
 import { PressableScale } from '@/components/pressable-scale';
 import { Text } from '@/components/text';
 import { TextField } from '@/components/text-field';
-import { changePassword, signOut } from '@/features/auth/api';
+import { changePassword, deleteAccount, signOut } from '@/features/auth/api';
+import { confirmDestructive, showMessage } from '@/lib/confirm';
 import { useAuth } from '@/features/auth/auth-provider';
 import { displayNameSchema, newPasswordSchema } from '@/features/auth/schemas';
 import { haptics } from '@/lib/haptics';
@@ -24,6 +25,18 @@ export function AccountSection() {
   const { data: profile } = useProfile();
   const [nameOpen, setNameOpen] = useState(false);
   const [passwordOpen, setPasswordOpen] = useState(false);
+
+  const removeAccount = async () => {
+    const confirmed = await confirmDestructive({
+      title: t('account.deleteTitle'),
+      message: t('account.deleteBody'),
+      confirmLabel: t('account.deleteConfirm'),
+      cancelLabel: t('common.cancel'),
+    });
+    if (!confirmed) return;
+    const result = await deleteAccount();
+    if (!result.ok) showMessage(t('account.delete'), t(result.errorKey));
+  };
 
   return (
     <>
@@ -76,6 +89,17 @@ export function AccountSection() {
           </Text>
         </PressableScale>
       </ListGroup>
+
+      <PressableScale
+        accessibilityRole="button"
+        onPress={() => void removeAccount()}
+        style={styles.deleteRow}
+      >
+        <Trash2 size={sizes.icon.sm} color={colors.danger} strokeWidth={sizes.iconStroke} />
+        <Text variant="captionStrong" color={colors.danger}>
+          {t('account.delete')}
+        </Text>
+      </PressableScale>
 
       <NameSheet
         key={`name-${nameOpen}`}
@@ -209,6 +233,13 @@ function PasswordSheet({ visible, onClose }: { visible: boolean; onClose: () => 
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
+  deleteRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.xs,
+    minHeight: sizes.touchTarget,
+  },
   row: {
     minHeight: sizes.row,
     flexDirection: 'row',

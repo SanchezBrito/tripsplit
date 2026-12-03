@@ -471,6 +471,10 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      delete_my_account: {
+        Args: Record<PropertyKey, never>;
+        Returns: undefined;
+      };
       join_trip: { Args: { code: string }; Returns: string };
       regenerate_invite_code: { Args: { p_trip_id: string }; Returns: string };
       save_expense: {

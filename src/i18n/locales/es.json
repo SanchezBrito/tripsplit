@@ -390,7 +390,11 @@
     "newPassword": "Contraseña nueva",
     "repeatPassword": "Repítela",
     "passwordsDiffer": "Las dos contraseñas no coinciden.",
-    "save": "Guardar"
+    "save": "Guardar",
+    "delete": "Borrar mi cuenta",
+    "deleteTitle": "¿Borrar tu cuenta para siempre?",
+    "deleteBody": "Saldrás de todos tus viajes y no podrás recuperar la cuenta. Tus gastos se quedan en los viajes compartidos para que las cuentas del grupo sigan cuadrando. Si organizas un viaje con más gente, pasará a quien se unió primero.",
+    "deleteConfirm": "Borrar cuenta"
   },
   "history": {
     "button": "Ver historial de viajes",
