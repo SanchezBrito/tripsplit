@@ -153,6 +153,15 @@ export async function regenerateInviteCode(tripId: string): Promise<string> {
   return data;
 }
 
+/** The organiser hands the trip over to another member. */
+export async function transferOwnership(tripId: string, newOwner: string): Promise<void> {
+  const { error } = await client().rpc('transfer_trip_ownership', {
+    p_trip_id: tripId,
+    p_new_owner: newOwner,
+  });
+  if (error) fail(error);
+}
+
 /** Leaving the trip (my own user) or, for the organiser, removing a member. */
 export async function leaveTrip(tripId: string, userId: string): Promise<void> {
   const { error } = await client()

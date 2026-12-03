@@ -68,7 +68,11 @@
     "removeMember": "Treu {{name}} del viatge",
     "removeTitle": "Vols treure {{name}}?",
     "removeBody": "Deixarà de veure el viatge. Les seves despeses es queden als saldos.",
-    "removeConfirm": "Treu"
+    "removeConfirm": "Treu",
+    "makeOwner": "Fes organitzador {{name}}",
+    "makeOwnerTitle": "Vols passar el viatge a {{name}}?",
+    "makeOwnerBody": "Serà qui l'organitza: podrà editar el viatge, convidar i treure gent. Tu seguiràs al viatge com a membre.",
+    "makeOwnerConfirm": "Passa el viatge"
   },
   "actions": {
     "createTrip": "Crear viatge",

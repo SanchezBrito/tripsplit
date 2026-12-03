@@ -68,7 +68,11 @@
     "removeMember": "Quitar a {{name}} del viaje",
     "removeTitle": "¿Quitar a {{name}}?",
     "removeBody": "Dejará de ver el viaje. Sus gastos se quedan en los saldos.",
-    "removeConfirm": "Quitar"
+    "removeConfirm": "Quitar",
+    "makeOwner": "Hacer organizador a {{name}}",
+    "makeOwnerTitle": "¿Pasar el viaje a {{name}}?",
+    "makeOwnerBody": "Será quien organiza: podrá editar el viaje, invitar y quitar gente. Tú seguirás en el viaje como miembro.",
+    "makeOwnerConfirm": "Pasar el viaje"
   },
   "actions": {
     "createTrip": "Crear viaje",

@@ -70,6 +70,12 @@ export function useRegenerateInviteCode() {
   return useTripMutation((tripId: string) => api.regenerateInviteCode(tripId));
 }
 
+export function useTransferOwnership() {
+  return useTripMutation(({ tripId, userId }: { tripId: string; userId: string }) =>
+    api.transferOwnership(tripId, userId),
+  );
+}
+
 /** The organiser removes someone from the trip. */
 export function useRemoveMember() {
   return useTripMutation(({ tripId, userId }: { tripId: string; userId: string }) =>

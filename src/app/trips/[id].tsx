@@ -1,5 +1,14 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { Camera, ChevronLeft, LogOut, Pencil, Plus, Share2, UserMinus } from 'lucide-react-native';
+import {
+  Camera,
+  ChevronLeft,
+  Crown,
+  LogOut,
+  Pencil,
+  Plus,
+  Share2,
+  UserMinus,
+} from 'lucide-react-native';
 import { useState } from 'react';
 import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -29,9 +38,15 @@ import { CATEGORY_ICONS } from '@/features/trips/category-icons';
 import { CompletedBanner, CompleteTripButton } from '@/features/history/complete-trip';
 import { InviteSheet } from '@/features/trips/invite-sheet';
 import type { BudgetBlock, TripSummary } from '@/features/trips/types';
-import { useLeaveTrip, useRemoveMember, useTrip } from '@/features/trips/use-trips';
-import { confirmDestructive } from '@/lib/confirm';
+import {
+  useLeaveTrip,
+  useRemoveMember,
+  useTransferOwnership,
+  useTrip,
+} from '@/features/trips/use-trips';
+import { confirmAction, confirmDestructive } from '@/lib/confirm';
 import { formatDateRange } from '@/lib/date';
+import { haptics } from '@/lib/haptics';
 import { formatMoney } from '@/lib/money';
 import { colors, motion, radius, screenPadding, sizes, spacing } from '@/theme';
 
@@ -292,6 +307,22 @@ function PeopleSection({ trip }: { trip: TripSummary }) {
   const { session } = useAuth();
   const leaveTrip = useLeaveTrip();
   const remove = useRemoveMember();
+  const transfer = useTransferOwnership();
+
+  const makeOwner = async (member: { id: string; name: string }) => {
+    const confirmed = await confirmAction({
+      title: t('trip.makeOwnerTitle', { name: member.name }),
+      message: t('trip.makeOwnerBody'),
+      confirmLabel: t('trip.makeOwnerConfirm'),
+      cancelLabel: t('common.cancel'),
+    });
+    if (confirmed) {
+      transfer.mutate(
+        { tripId: trip.id, userId: member.id },
+        { onSuccess: () => haptics.success() },
+      );
+    }
+  };
 
   const removeMember = async (member: { id: string; name: string }) => {
     const confirmed = await confirmDestructive({
@@ -333,11 +364,18 @@ function PeopleSection({ trip }: { trip: TripSummary }) {
                   </Text>
                 </View>
               ) : trip.myRole === 'owner' ? (
-                <IconButton
-                  icon={UserMinus}
-                  accessibilityLabel={t('trip.removeMember', { name: member.name })}
-                  onPress={() => void removeMember(member)}
-                />
+                <View style={styles.memberActions}>
+                  <IconButton
+                    icon={Crown}
+                    accessibilityLabel={t('trip.makeOwner', { name: member.name })}
+                    onPress={() => void makeOwner(member)}
+                  />
+                  <IconButton
+                    icon={UserMinus}
+                    accessibilityLabel={t('trip.removeMember', { name: member.name })}
+                    onPress={() => void removeMember(member)}
+                  />
+                </View>
               ) : null}
             </View>
           );
@@ -364,6 +402,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   scroll: { paddingBottom: spacing.huge },
   hero: { overflow: 'hidden', backgroundColor: colors.backgroundDeep },
+  memberActions: { flexDirection: 'row', gap: spacing.xs },
   topActions: { flexDirection: 'row', gap: spacing.sm },
   topBar: {
     position: 'absolute',

@@ -68,7 +68,11 @@
     "removeMember": "Remove {{name}} from the trip",
     "removeTitle": "Remove {{name}}?",
     "removeBody": "They will stop seeing the trip. Their expenses stay in the balances.",
-    "removeConfirm": "Remove"
+    "removeConfirm": "Remove",
+    "makeOwner": "Make {{name}} the organiser",
+    "makeOwnerTitle": "Hand the trip to {{name}}?",
+    "makeOwnerBody": "They'll organise it: edit the trip, invite and remove people. You stay in the trip as a member.",
+    "makeOwnerConfirm": "Hand it over"
   },
   "actions": {
     "createTrip": "Create trip",

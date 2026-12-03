@@ -68,7 +68,11 @@
     "removeMember": "Retirer {{name}} du voyage",
     "removeTitle": "Retirer {{name}} ?",
     "removeBody": "Cette personne ne verra plus le voyage. Ses dépenses restent dans les soldes.",
-    "removeConfirm": "Retirer"
+    "removeConfirm": "Retirer",
+    "makeOwner": "Faire de {{name}} l’organisateur",
+    "makeOwnerTitle": "Confier le voyage à {{name}} ?",
+    "makeOwnerBody": "Cette personne pourra modifier le voyage, inviter et retirer des participants. Vous restez dans le voyage comme membre.",
+    "makeOwnerConfirm": "Confier le voyage"
   },
   "actions": {
     "createTrip": "Créer un voyage",

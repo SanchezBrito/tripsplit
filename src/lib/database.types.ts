@@ -506,6 +506,10 @@ export type Database = {
         };
         Returns: string;
       };
+      transfer_trip_ownership: {
+        Args: { p_new_owner: string; p_trip_id: string };
+        Returns: undefined;
+      };
     };
     Enums: {
       [_ in never]: never;
