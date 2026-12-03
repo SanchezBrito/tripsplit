@@ -250,3 +250,18 @@ para las pruebas) y configurar un SMTP propio antes de abrir la app a más gente
 Tests: `settlements_rls.test.sql` e `invite_code.test.sql` (en `npm run db:test`, 6 paquetes, todos pasan).
 Avisos aceptados del revisor: `join_trip` y `regenerate_invite_code` (privilegiadas a propósito) y la protección de
 contraseñas filtradas (plan de pago).
+
+### Ronda del historial, portadas y cuenta (2026-12-03)
+
+| Pieza                               | Regla                                                                                      |
+| ----------------------------------- | ------------------------------------------------------------------------------------------ |
+| `trips.completed_at`                | Solo el organizador (política existente + permiso solo de esa columna); nunca en el futuro |
+| Bucket `trip-covers` (privado)      | Ver: miembros del viaje. Subir/cambiar/borrar: organizador. JPEG/PNG/WebP, máx. 5 MB       |
+| `trips.cover_photo_path`            | Debe estar dentro de la carpeta del propio viaje (check)                                   |
+| `delete_my_account()` (definer)     | Sin parámetros: solo actúa sobre quien llama; borra el login y anonimiza el perfil         |
+| `transfer_trip_ownership` (definer) | Solo el organizador; el nuevo debe ser miembro del viaje                                   |
+| Recuperar contraseña                | Misma respuesta exista o no el email (no revela quién tiene cuenta)                        |
+
+Tests: `trip_completed`, `delete_account`, `trip_covers`, `transfer_ownership` (10 paquetes en `npm run db:test`, todos pasan).
+Avisos del revisor aceptados: las 4 funciones privilegiadas a propósito (`join_trip`, `regenerate_invite_code`,
+`delete_my_account`, `transfer_trip_ownership`) y la protección de contraseñas filtradas (plan de pago).

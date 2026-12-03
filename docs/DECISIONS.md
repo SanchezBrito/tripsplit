@@ -316,3 +316,36 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
 - **Elegido:** `regenerate_invite_code` (`SECURITY DEFINER`) porque nadie tiene permiso para escribir
   `invite_code` (así nadie elige un código fácil de adivinar). Comprueba que quien llama es el organizador y
   siempre genera un código aleatorio. El aviso del revisor de Supabase sobre ella es intencionado.
+
+## 044 — Historial tipo "Wrapped"
+
+- **Elegido:** `trips.completed_at` (solo el organizador; reabrir = null). La Home muestra solo viajes activos; el
+  historial es una pantalla de diapositivas a pantalla completa (scroll con "paging") con una intro, una por viaje y un
+  resumen. Las cifras salen de una función pura (`features/history/recap.ts`) con tests.
+- Los totales no se suman entre monedas distintas: se muestra un total por moneda.
+
+## 045 — Gráficos sin librería
+
+- **Elegido:** barras dibujadas con `View` (un solo color, el acento), no una librería de gráficos: solo hay dos
+  gráficos sencillos y así no añadimos peso ni dependencias nativas. Tocar una barra muestra el importe de ese día.
+
+## 046 — Recuperar contraseña con código, no con enlace
+
+- **Elegido:** `resetPasswordForEmail` + `verifyOtp({ type: 'recovery' })`. Un enlace necesitaría deep links (que en
+  Expo Go no funcionan bien); un código se escribe en la propia app. Requiere `{{ .Token }}` en la plantilla de email.
+
+## 047 — Borrar cuenta sin romper los viajes de los demás
+
+- **Elegido:** `delete_my_account()` pasa los viajes que organizo a quien se unió primero, borra los viajes donde estoy
+  solo, me saca de todos, deja mis gastos (para que los saldos del grupo no cambien), anonimiza mi perfil y borra mi
+  login. Para que el perfil anónimo sobreviva, `profiles` ya no se borra en cascada desde `auth.users`.
+
+## 048 — Portadas propias en Storage privado
+
+- **Elegido:** bucket privado `trip-covers` con carpetas por viaje y URLs firmadas de 1 h. Solo el organizador sube o
+  borra; los miembros ven. La foto se reduce a un JPEG de ~200 KB en el móvil antes de subirla.
+
+## 049 — Pasar el viaje a otro organizador
+
+- **Elegido:** `transfer_trip_ownership` (privilegiada, como `regenerate_invite_code`): nadie puede escribir `role`
+  directamente para que ningún miembro se ascienda solo.

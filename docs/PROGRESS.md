@@ -99,8 +99,12 @@
 - [x] Marcar deudas como pagadas (y deshacer): los saldos se actualizan para todos
 - [x] Cambiar tu nombre y tu contraseña desde Ajustes
 - [x] El organizador puede quitar miembros y generar un código de invitación nuevo
-- [ ] Gráficos de gasto por categoría y por día; filtros y búsqueda en la lista de gastos
-- [ ] Foto propia de portada (Supabase Storage)
+- [x] Gráficos de gasto por categoría y por día; búsqueda y filtro "quién pagó" en la lista de gastos
+- [x] Foto propia de portada (Supabase Storage privado, solo el organizador)
+- [x] Viaje completado + historial tipo "Wrapped" (dónde, cuándo, con quién, cuánto; resumen final para compartir)
+- [x] ¿Olvidaste la contraseña? con código por email (falta que Alex añada {{ .Token }} a la plantilla de Supabase)
+- [x] Borrar la cuenta sin romper los viajes compartidos
+- [x] Pasar el rol de organizador a otro miembro
 - [ ] Notificaciones push con la app cerrada (necesita build propia + cuenta de Apple Developer)
 - [ ] **Siguiente:** más dinamismo y claridad de uso en el diseño (lo pidió Alex)
 - [ ] "¿Olvidaste la contraseña?" con código por email
