@@ -7,7 +7,9 @@
   "header": {
     "account": "Your account",
     "createTrip": "Create trip",
-    "joinTrip": "Join a trip"
+    "joinTrip": "Join a trip",
+    "language": "Language: {{language}}. Tap to change it",
+    "currency": "Currency: {{currency}}. Tap to change it"
   },
   "home": {
     "title": "Your trips",
@@ -67,7 +69,6 @@
   "settings": {
     "title": "Settings",
     "close": "Close settings",
-    "preferences": "Preferences",
     "language": "Language",
     "languages": {
       "es": "Castellano",

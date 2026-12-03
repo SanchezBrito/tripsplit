@@ -14,6 +14,11 @@ import { Text } from '@/components/text';
 import { useAuth } from '@/features/auth/auth-provider';
 import { Globe } from '@/features/globe/globe';
 import { useProfile } from '@/features/profile/use-profile';
+import {
+  PreferenceSheets,
+  useCurrentPreferences,
+  type PreferenceSheet,
+} from '@/features/settings/preference-sheets';
 import { mockMe } from '@/features/trips/mock-trips';
 import type { Person, TripSummary } from '@/features/trips/types';
 import { TripError } from '@/features/trips/api';
@@ -36,6 +41,8 @@ export default function HomeScreen() {
   const { data: trips, isPending, isError, refetch } = useTrips();
   const { width } = useWindowDimensions();
   const [focus, setFocus] = useState<{ lat: number; lng: number } | null>(null);
+  const preferences = useCurrentPreferences();
+  const [sheet, setSheet] = useState<PreferenceSheet>(null);
   // The globe stops drawing while another screen covers the home.
   const [visible, setVisible] = useState(true);
   useFocusEffect(
@@ -101,6 +108,12 @@ export default function HomeScreen() {
         <View style={styles.hero}>
           <HomeHeader
             me={me}
+            languageFlag={preferences.languageFlag}
+            languageName={preferences.languageName}
+            currencySymbol={preferences.currencySymbol}
+            currencyCode={preferences.currency}
+            onLanguagePress={() => setSheet('language')}
+            onCurrencyPress={() => setSheet('currency')}
             onAccountPress={() => router.push('/settings')}
             onJoinPress={joinTrip}
             onCreateTripPress={createTrip}
@@ -182,6 +195,7 @@ export default function HomeScreen() {
           </Animated.View>
         )}
       </ScrollView>
+      <PreferenceSheets open={sheet} onClose={() => setSheet(null)} />
     </SafeAreaView>
   );
 }

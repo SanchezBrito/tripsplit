@@ -100,3 +100,19 @@ export function currencyForCountry(countryCode: string, fallback: Currency): Cur
   if (EURO_COUNTRIES.has(country)) return 'EUR';
   return SUPPORTED_CURRENCIES.find((code) => currencyFlagCode(code) === country) ?? fallback;
 }
+
+/** "€", "$", "¥"… the short symbol of a currency; the code itself if there is none. */
+export function currencySymbol(code: string, locale: string): string {
+  try {
+    const part = new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency: code,
+      currencyDisplay: 'narrowSymbol',
+    })
+      .formatToParts(0)
+      .find((piece) => piece.type === 'currency');
+    return part?.value ?? code;
+  } catch {
+    return code;
+  }
+}

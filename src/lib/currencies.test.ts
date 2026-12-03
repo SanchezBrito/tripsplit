@@ -4,6 +4,7 @@ import {
   currencyFlagCode,
   currencyForCountry,
   currencyName,
+  currencySymbol,
   isSupportedCurrency,
   pickDefaultCurrency,
 } from './currencies';
@@ -53,5 +54,13 @@ describe('currencyForCountry', () => {
   it('falls back when the local currency is not supported', () => {
     expect(currencyForCountry('MA', 'EUR')).toBe('EUR');
     expect(currencyForCountry('PE', 'USD')).toBe('USD');
+  });
+});
+
+describe('currencySymbol', () => {
+  it('gives the short symbol of a currency', () => {
+    expect(currencySymbol('EUR', 'es')).toBe('€');
+    expect(currencySymbol('USD', 'es')).toBe('$');
+    expect(currencySymbol('JPY', 'en')).toBe('¥');
   });
 });

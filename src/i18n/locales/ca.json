@@ -7,7 +7,9 @@
   "header": {
     "account": "El teu compte",
     "createTrip": "Crear viatge",
-    "joinTrip": "Uneix-me a un viatge"
+    "joinTrip": "Uneix-me a un viatge",
+    "language": "Idioma: {{language}}. Toca per canviar-lo",
+    "currency": "Moneda: {{currency}}. Toca per canviar-la"
   },
   "home": {
     "title": "Els teus viatges",
@@ -67,7 +69,6 @@
   "settings": {
     "title": "Configuració",
     "close": "Tancar la configuració",
-    "preferences": "Preferències",
     "language": "Idioma",
     "languages": {
       "es": "Castellano",

@@ -7,7 +7,9 @@
   "header": {
     "account": "Tu cuenta",
     "createTrip": "Crear viaje",
-    "joinTrip": "Unirme a un viaje"
+    "joinTrip": "Unirme a un viaje",
+    "language": "Idioma: {{language}}. Toca para cambiarlo",
+    "currency": "Moneda: {{currency}}. Toca para cambiarla"
   },
   "home": {
     "title": "Tus viajes",
@@ -67,7 +69,6 @@
   "settings": {
     "title": "Ajustes",
     "close": "Cerrar ajustes",
-    "preferences": "Preferencias",
     "language": "Idioma",
     "languages": {
       "es": "Castellano",
