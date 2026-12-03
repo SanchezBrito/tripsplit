@@ -30,6 +30,7 @@ function trip(overrides: Partial<TripSummary>): TripSummary {
     myRole: 'owner',
     inviteCode: 'ABCDEFGHJK',
     completedAt: '2027-03-20T10:00:00Z',
+    coverPhotoPath: null,
     ...overrides,
   };
 }

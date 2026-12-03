@@ -445,5 +445,12 @@
     "byDay": "Spending per day",
     "byDayHint": "Tap a bar to see that day.",
     "busiest": "the biggest day"
+  },
+  "cover": {
+    "title": "Cover photo",
+    "hint": "Use a photo of your own or keep the automatic photo of the destination.",
+    "choose": "Choose a photo",
+    "change": "Change the photo",
+    "automatic": "Use the automatic photo"
   }
 }

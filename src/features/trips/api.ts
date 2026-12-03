@@ -126,6 +126,11 @@ export async function setTripCompleted(id: string, completed: boolean): Promise<
 }
 
 export async function deleteTrip(id: string): Promise<void> {
+  // Storage files are not deleted by the database cascade: remove the cover photos first.
+  const covers = client().storage.from('trip-covers');
+  const { data: files } = await covers.list(id);
+  if (files && files.length > 0) await covers.remove(files.map((file) => `${id}/${file.name}`));
+
   const { error } = await client().from('trips').delete().eq('id', id);
   if (error) fail(error);
 }

@@ -445,5 +445,12 @@
     "byDay": "Gasto por día",
     "byDayHint": "Toca una barra para ver ese día.",
     "busiest": "el día de más gasto"
+  },
+  "cover": {
+    "title": "Foto de portada",
+    "hint": "Pon una foto vuestra o deja la foto automática del destino.",
+    "choose": "Elegir una foto",
+    "change": "Cambiar la foto",
+    "automatic": "Usar la foto automática"
   }
 }

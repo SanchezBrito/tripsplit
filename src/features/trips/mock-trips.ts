@@ -56,6 +56,7 @@ export const mockTrips: TripSummary[] = [
     myRole: 'owner',
     inviteCode: 'DEMO000001',
     completedAt: null,
+    coverPhotoPath: null,
   },
   {
     id: 't-japan',
@@ -100,5 +101,6 @@ export const mockTrips: TripSummary[] = [
     myRole: 'member',
     inviteCode: 'DEMO000002',
     completedAt: null,
+    coverPhotoPath: null,
   },
 ];

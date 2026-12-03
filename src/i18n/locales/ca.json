@@ -445,5 +445,12 @@
     "byDay": "Despesa per dia",
     "byDayHint": "Toca una barra per veure aquell dia.",
     "busiest": "el dia de més despesa"
+  },
+  "cover": {
+    "title": "Foto de portada",
+    "hint": "Posa-hi una foto vostra o deixa la foto automàtica del destí.",
+    "choose": "Tria una foto",
+    "change": "Canvia la foto",
+    "automatic": "Fes servir la foto automàtica"
   }
 }

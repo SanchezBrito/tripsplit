@@ -3,8 +3,8 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { badgeLabel, useUnreadCount } from '@/features/chat/unread';
-import { useDestinationPhoto } from '@/features/destinations/use-destination-photo';
 import { ConvertedAmount } from '@/features/rates/converted-amount';
+import { useTripPhoto } from '@/features/trips/cover-photo';
 import type { TripSummary } from '@/features/trips/types';
 import { formatDateRange } from '@/lib/date';
 import { formatMoney } from '@/lib/money';
@@ -38,11 +38,7 @@ type Props = {
 export function TripCard({ trip, onPress, onLongPress }: Props) {
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
-  const { data: photo } = useDestinationPhoto({
-    name: trip.destinationName,
-    lat: trip.lat,
-    lng: trip.lng,
-  });
+  const { photo } = useTripPhoto(trip);
   const { data: unread = 0 } = useUnreadCount(trip.id);
   const money = (minor: number) => formatMoney(minor, trip.currency, locale, { compact: true });
   const dates = formatDateRange(trip.startDate, trip.endDate, locale);

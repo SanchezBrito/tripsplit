@@ -99,6 +99,7 @@ describe('toTripSummary', () => {
     currency: 'EUR',
     cover: 'dusk',
     completed_at: null,
+    cover_photo_path: null,
     invite_code: 'A1B2C3D4E5',
     trip_members: [
       { user_id: 'u-ben', role: 'member', profiles: { display_name: 'Ben' } },

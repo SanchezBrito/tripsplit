@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { ChevronLeft, LogOut, Pencil, Plus, Share2, UserMinus } from 'lucide-react-native';
+import { Camera, ChevronLeft, LogOut, Pencil, Plus, Share2, UserMinus } from 'lucide-react-native';
 import { useState } from 'react';
 import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -20,7 +20,8 @@ import { Text } from '@/components/text';
 import { useAuth } from '@/features/auth/auth-provider';
 import { ChatPreview } from '@/features/chat/chat-preview';
 import type { DestinationPhoto } from '@/features/destinations/photo';
-import { useDestinationPhoto } from '@/features/destinations/use-destination-photo';
+import { useTripPhoto } from '@/features/trips/cover-photo';
+import { CoverSheet } from '@/features/trips/cover-sheet';
 import { ExpensesSection } from '@/features/expenses/trip-expenses';
 import { ConvertedAmount } from '@/features/rates/converted-amount';
 import { TripError } from '@/features/trips/api';
@@ -43,9 +44,7 @@ export default function TripScreen() {
   const { data: trip, error, refetch, isPending } = useTrip(id);
   const insets = useSafeAreaInsets();
   const [inviteOpen, setInviteOpen] = useState(false);
-  const { data: photo } = useDestinationPhoto(
-    trip ? { name: trip.destinationName, lat: trip.lat, lng: trip.lng } : null,
-  );
+  const { photo, isCustom } = useTripPhoto(trip);
 
   const back = (
     <View style={[styles.topBar, { top: insets.top + spacing.sm }]}>
@@ -114,7 +113,7 @@ export default function TripScreen() {
               {trip.destinationName} ·{' '}
               {formatDateRange(trip.startDate, trip.endDate, i18n.language)}
             </Text>
-            {photo ? <PhotoCredit photo={photo} /> : null}
+            {photo && !isCustom ? <PhotoCredit photo={photo} /> : null}
           </Animated.View>
 
           <CompletedBanner trip={trip} />
@@ -152,13 +151,27 @@ function PhotoCredit({ photo }: { photo: DestinationPhoto }) {
 
 function TopActions({ trip }: { trip: TripSummary }) {
   const { t } = useTranslation();
+  const [coverOpen, setCoverOpen] = useState(false);
   if (trip.myRole !== 'owner') return null;
   return (
-    <IconButton
-      icon={Pencil}
-      accessibilityLabel={t('trip.edit')}
-      onPress={() => router.push({ pathname: '/trips/[id]/edit', params: { id: trip.id } })}
-    />
+    <View style={styles.topActions}>
+      <IconButton
+        icon={Camera}
+        accessibilityLabel={t('cover.title')}
+        onPress={() => setCoverOpen(true)}
+      />
+      <IconButton
+        icon={Pencil}
+        accessibilityLabel={t('trip.edit')}
+        onPress={() => router.push({ pathname: '/trips/[id]/edit', params: { id: trip.id } })}
+      />
+      <CoverSheet
+        key={String(coverOpen)}
+        trip={trip}
+        visible={coverOpen}
+        onClose={() => setCoverOpen(false)}
+      />
+    </View>
   );
 }
 
@@ -351,6 +364,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   scroll: { paddingBottom: spacing.huge },
   hero: { overflow: 'hidden', backgroundColor: colors.backgroundDeep },
+  topActions: { flexDirection: 'row', gap: spacing.sm },
   topBar: {
     position: 'absolute',
     left: screenPadding,

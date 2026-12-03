@@ -445,5 +445,12 @@
     "byDay": "Dépenses par jour",
     "byDayHint": "Touchez une barre pour voir ce jour.",
     "busiest": "le jour le plus cher"
+  },
+  "cover": {
+    "title": "Photo de couverture",
+    "hint": "Mettez votre propre photo ou gardez la photo automatique de la destination.",
+    "choose": "Choisir une photo",
+    "change": "Changer la photo",
+    "automatic": "Utiliser la photo automatique"
   }
 }

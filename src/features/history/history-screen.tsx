@@ -21,7 +21,7 @@ import { Flag } from '@/components/flag';
 import { PressableScale } from '@/components/pressable-scale';
 import { Text } from '@/components/text';
 import { useAuth } from '@/features/auth/auth-provider';
-import { useDestinationPhoto } from '@/features/destinations/use-destination-photo';
+import { useTripPhoto } from '@/features/trips/cover-photo';
 import { mockMe } from '@/features/trips/mock-trips';
 import type { TripSummary } from '@/features/trips/types';
 import { useSetTripCompleted, useTrips } from '@/features/trips/use-trips';
@@ -237,11 +237,7 @@ function TripSlide({
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
   const recap = tripRecap(trip, myId);
-  const { data: photo } = useDestinationPhoto({
-    name: trip.destinationName,
-    lat: trip.lat,
-    lng: trip.lng,
-  });
+  const { photo } = useTripPhoto(trip);
   const setCompleted = useSetTripCompleted();
   const money = (minor: number) => formatMoney(minor, trip.currency, locale);
   const names = recap.companions.map((person) => person.name.split(' ')[0]).join(', ');

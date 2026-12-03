@@ -408,6 +408,7 @@ export type Database = {
           completed_at: string | null;
           country_code: string;
           cover: string;
+          cover_photo_path: string | null;
           created_at: string;
           created_by: string;
           currency: string;
@@ -426,6 +427,7 @@ export type Database = {
           completed_at?: string | null;
           country_code: string;
           cover?: string;
+          cover_photo_path?: string | null;
           created_at?: string;
           created_by?: string;
           currency: string;
@@ -443,6 +445,7 @@ export type Database = {
           completed_at?: string | null;
           country_code?: string;
           cover?: string;
+          cover_photo_path?: string | null;
           created_at?: string;
           created_by?: string;
           currency?: string;
