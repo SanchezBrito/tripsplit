@@ -12,6 +12,7 @@ import { SegmentedControl } from '@/components/segmented-control';
 import { Text } from '@/components/text';
 import { TextField } from '@/components/text-field';
 import { ForgotPasswordSheet } from '@/features/auth/forgot-password-sheet';
+import { LegalLinks } from '@/features/legal/legal-links';
 import { signIn, signUp, type AuthErrorKey } from '@/features/auth/api';
 import { fieldErrors, signInSchema, signUpSchema } from '@/features/auth/schemas';
 import { Globe } from '@/features/globe/globe';
@@ -246,6 +247,16 @@ export default function SignInScreen() {
                 loading={submitting}
               />
             </Animated.View>
+            {isSignUp ? (
+              <Animated.View entering={ENTER} exiting={EXIT} layout={LAYOUT}>
+                <Text variant="caption" style={styles.legalNotice}>
+                  {t('legal.signUpNotice')}
+                </Text>
+              </Animated.View>
+            ) : null}
+            <Animated.View layout={LAYOUT}>
+              <LegalLinks />
+            </Animated.View>
           </View>
         </View>
       </ScrollView>
@@ -260,6 +271,7 @@ export default function SignInScreen() {
 }
 
 const styles = StyleSheet.create({
+  legalNotice: { textAlign: 'center' },
   forgotRow: { alignItems: 'flex-end', marginTop: -spacing.sm },
   forgot: { minHeight: sizes.touchTarget, justifyContent: 'center' },
   safe: { flex: 1, backgroundColor: colors.background },

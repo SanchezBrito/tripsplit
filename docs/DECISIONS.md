@@ -438,3 +438,12 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
 - **Elegido:** 3 pantallas solo la primera vez, antes de iniciar sesión: planear, apuntar gastos y quedar en paz (el
   orden de un viaje). "Saltar" siempre visible. Se guarda en el móvil (kv-store / localStorage, lectura síncrona como el
   tema) y la ruta `welcome` va con `Stack.Protected`, así que al acabar se abre el inicio de sesión sin parpadeos.
+
+## 060 — Privacidad y condiciones (BORRADOR)
+
+- **Elegido:** dos textos en lenguaje claro dentro de la app (ruta `/legal?doc=privacy|terms`), en los 4 idiomas,
+  accesibles con y sin sesión: enlaces en el inicio de sesión (con aviso al crear cuenta) y en Ajustes.
+- Basados en lo que la app hace de verdad: qué se guarda, proveedores (Supabase, Anthropic, Expo, Open-Meteo,
+  Wikipedia/Wikidata, Frankfurter, PayPal), sin publicidad ni analítica, borrado de cuenta, edad mínima 14 (España).
+- **Pendiente de Alex:** es un borrador, no asesoría legal. Rellenar `LEGAL_CONTACT` en `src/features/legal/legal.ts`
+  y que lo revise alguien antes de publicar en las tiendas. Al cambiar los textos, actualizar `LEGAL_UPDATED`.

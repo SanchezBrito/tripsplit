@@ -586,5 +586,86 @@
       "title": "Soyez quittes",
       "body": "TripSplit calcule qui paie qui avec le moins de paiements possible. Paie avec PayPal et exporte le résumé à la fin."
     }
+  },
+  "legal": {
+    "privacyTitle": "Politique de confidentialité",
+    "termsTitle": "Conditions d'utilisation",
+    "updated": "Dernière mise à jour : {{date}}",
+    "contactMissing": "(adresse de contact à venir)",
+    "privacyLink": "Confidentialité",
+    "termsLink": "Conditions",
+    "signUpNotice": "En créant le compte, tu acceptes les conditions d'utilisation et la politique de confidentialité.",
+    "privacy": {
+      "who": {
+        "title": "Qui est responsable",
+        "body": "TripSplit est un projet personnel de son développeur, responsable de tes données. Pour toute question : {{contact}}."
+      },
+      "data": {
+        "title": "Ce que nous gardons",
+        "body": "Ton compte : e-mail, nom et mot de passe (chiffré : même nous ne pouvons pas le voir). Ce que le groupe note dans chaque voyage : destination, dates, budget, dépenses, programme, messages du chat et photo de couverture. Le nom des personnes sans compte ajoutées par le groupe. Ton nom PayPal.me, seulement si tu l’ajoutes. Nous ne gardons ni numéro de carte, ni compte bancaire, ni ta position."
+      },
+      "why": {
+        "title": "À quoi elles servent",
+        "body": "Uniquement au fonctionnement de l’app : montrer chaque voyage à ses membres et calculer les soldes et qui paie qui. C’est nécessaire pour te fournir le service demandé (art. 6.1.b du RGPD). Pas de publicité, aucune vente de données, aucun outil de suivi ni d’analyse."
+      },
+      "sharing": {
+        "title": "Qui les voit",
+        "body": "Seuls les membres de chaque voyage voient ses données ; la base de données l’interdit à toute autre personne. Pour fonctionner nous utilisons ces prestataires : Supabase (base de données, comptes et photos), Anthropic (lit la photo d’un ticket quand tu le scannes ; la photo n’est pas gardée), Expo (héberge la version web), Open-Meteo et Wikipédia/Wikidata (reçoivent le texte tapé pour chercher une destination), Frankfurter (taux de change ; ne reçoit que des devises) et PayPal (seulement si tu ouvres un lien de paiement)."
+      },
+      "transfers": {
+        "title": "Où elles sont traitées",
+        "body": "Certains prestataires peuvent traiter des données hors de l’Espace économique européen, avec les garanties exigées par le RGPD, comme les clauses contractuelles types de la Commission européenne."
+      },
+      "retention": {
+        "title": "Combien de temps",
+        "body": "Tant que tu as un compte. Tu peux le supprimer dans Réglages > Compte : ton profil et tes identifiants sont effacés. Les dépenses que tu as payées dans des voyages partagés restent au nom d’un « ancien membre » pour que les comptes des autres restent justes. La copie gardée sur ton téléphone dure 7 jours au plus et est effacée à la déconnexion."
+      },
+      "rights": {
+        "title": "Tes droits",
+        "body": "Tu peux demander l’accès à tes données, leur rectification, leur effacement, leur portabilité ou t’opposer à leur usage en écrivant au contact ci-dessus. Tu peux faire beaucoup de choses toi-même : changer ton nom, exporter les dépenses ou supprimer le compte. En cas de problème, tu peux saisir l’autorité de protection des données (en Espagne, aepd.es ; en France, la CNIL)."
+      },
+      "minors": {
+        "title": "Âge minimum",
+        "body": "Il faut avoir au moins 14 ans pour créer un compte."
+      },
+      "changes": {
+        "title": "Modifications",
+        "body": "Si nous modifions cette politique, nous le signalerons dans l’app avant son application."
+      }
+    },
+    "terms": {
+      "what": {
+        "title": "Ce qu’est TripSplit",
+        "body": "Un outil gratuit pour organiser le budget des voyages en groupe et partager les dépenses. Nous le proposons tel quel, comme projet personnel."
+      },
+      "account": {
+        "title": "Ton compte",
+        "body": "Utilise des informations réelles et garde ton mot de passe en sécurité. Il faut avoir au moins 14 ans. Tu es responsable de ce qui est fait avec ton compte."
+      },
+      "content": {
+        "title": "Ce que tu publies",
+        "body": "Tu es responsable de ce que tu écris et envoies (dépenses, messages, photos). Ne publie rien d’illégal ou d’offensant, ni les données d’autres personnes sans leur accord. L’organisateur d’un voyage peut retirer des membres."
+      },
+      "money": {
+        "title": "Argent et calculs",
+        "body": "TripSplit ne déplace pas d’argent : il calcule et propose seulement. Les taux de change sont approximatifs et les calculs dépendent de ce que vous saisissez. Vérifie les montants avant de payer. Les paiements PayPal se font entre toi et PayPal, selon ses conditions."
+      },
+      "ai": {
+        "title": "Lecture des tickets",
+        "body": "La lecture des tickets par IA peut se tromper. Vérifie toujours le résultat avant de l’enregistrer. Le nombre de scans par jour est limité."
+      },
+      "liability": {
+        "title": "Disponibilité et responsabilité",
+        "body": "Nous essayons que l’app fonctionne toujours, sans pouvoir le garantir. Dans la mesure permise par la loi, nous ne sommes pas responsables des pertes dues à des erreurs de calcul, des interruptions ou des données mal saisies."
+      },
+      "ending": {
+        "title": "Fin du service",
+        "body": "Tu peux arrêter d’utiliser TripSplit et supprimer ton compte quand tu veux. Nous pouvons suspendre les comptes qui abusent du service ou ne respectent pas ces conditions."
+      },
+      "law": {
+        "title": "Droit applicable",
+        "body": "Ces conditions relèvent du droit espagnol. Si tu es consommateur, tu conserves les droits que te donne la loi de ton pays."
+      }
+    }
   }
 }

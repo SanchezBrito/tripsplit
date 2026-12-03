@@ -586,5 +586,86 @@
       "title": "Quedeu en pau",
       "body": "TripSplit calcula qui paga a qui amb el menor nombre de pagaments. Paga amb PayPal i exporta el resum en acabar."
     }
+  },
+  "legal": {
+    "privacyTitle": "Política de privadesa",
+    "termsTitle": "Condicions d'ús",
+    "updated": "Última actualització: {{date}}",
+    "contactMissing": "(adreça de contacte pendent)",
+    "privacyLink": "Privadesa",
+    "termsLink": "Condicions",
+    "signUpNotice": "En crear el compte acceptes les condicions d'ús i la política de privadesa.",
+    "privacy": {
+      "who": {
+        "title": "Qui és responsable",
+        "body": "TripSplit és un projecte personal del seu desenvolupador, que és el responsable de les teves dades. Per a qualsevol consulta: {{contact}}."
+      },
+      "data": {
+        "title": "Quines dades guardem",
+        "body": "El teu compte: correu, nom i contrasenya (xifrada: ni tan sols nosaltres la podem veure). El que el grup apunta a cada viatge: destinació, dates, pressupost, despeses, pla per dies, missatges del xat i foto de portada. El nom de les persones sense compte que afegeix el grup. El teu usuari de PayPal.me, només si l'afegeixes. No guardem números de targeta, comptes bancaris ni la teva ubicació."
+      },
+      "why": {
+        "title": "Per a què les fem servir",
+        "body": "Només perquè l'app funcioni: mostrar cada viatge als seus membres i calcular saldos i qui paga a qui. És necessari per donar-te el servei que demanes (art. 6.1.b del RGPD). No hi ha publicitat, no venem dades i no fem servir eines de seguiment ni d'analítica."
+      },
+      "sharing": {
+        "title": "Qui les veu",
+        "body": "Només els membres de cada viatge en veuen les dades; la base de dades ho impedeix a qualsevol altra persona. Per funcionar fem servir aquests proveïdors: Supabase (base de dades, comptes i fotos), Anthropic (llegeix la foto d'un tiquet quan l'escaneges; la foto no es guarda), Expo (allotja la versió web), Open-Meteo i Wikipedia/Wikidata (reben el text que escrius en cercar una destinació), Frankfurter (tipus de canvi; només rep monedes) i PayPal (només si obres un enllaç de pagament)."
+      },
+      "transfers": {
+        "title": "On es tracten",
+        "body": "Alguns proveïdors poden tractar dades fora de l'Espai Econòmic Europeu. En aquest cas ho fan amb les garanties que exigeix el RGPD, com les clàusules contractuals tipus de la Comissió Europea."
+      },
+      "retention": {
+        "title": "Quant de temps",
+        "body": "Mentre tinguis el compte. A Ajustos > Compte el pots esborrar: s'esborren el teu perfil i les teves dades d'accés. Les despeses que vas pagar en viatges compartits queden com d'«antic membre» perquè els comptes de la resta continuïn quadrant. La còpia guardada al mòbil dura com a molt 7 dies i s'esborra en tancar la sessió."
+      },
+      "rights": {
+        "title": "Els teus drets",
+        "body": "Pots demanar accedir a les teves dades, corregir-les, esborrar-les, emportar-te-les o oposar-te al seu ús escrivint al contacte de dalt. Molts els pots exercir tu mateix: canviar el nom, exportar les despeses o esborrar el compte. Si creus que no tractem bé les teves dades, pots reclamar a l'Agència Espanyola de Protecció de Dades (aepd.es)."
+      },
+      "minors": {
+        "title": "Edat mínima",
+        "body": "Has de tenir com a mínim 14 anys per crear un compte."
+      },
+      "changes": {
+        "title": "Canvis",
+        "body": "Si canviem aquesta política, ho avisarem a l'app abans que s'apliqui."
+      }
+    },
+    "terms": {
+      "what": {
+        "title": "Què és TripSplit",
+        "body": "Una eina gratuïta per organitzar el pressupost de viatges en grup i repartir despeses. La oferim tal com és, com a projecte personal."
+      },
+      "account": {
+        "title": "El teu compte",
+        "body": "Fes servir dades reals i guarda bé la contrasenya. Has de tenir com a mínim 14 anys. Ets responsable del que es faci amb el teu compte."
+      },
+      "content": {
+        "title": "El que publiques",
+        "body": "Ets responsable del que escrius i puges (despeses, missatges, fotos). No publiquis contingut il·legal, ofensiu ni dades d'altres persones sense permís. L'organitzador d'un viatge pot treure membres."
+      },
+      "money": {
+        "title": "Diners i càlculs",
+        "body": "TripSplit no mou diners: només calcula i proposa. Els tipus de canvi són aproximats i els càlculs depenen del que apunteu. Revisa els imports abans de pagar. Els pagaments per PayPal són entre tu i PayPal, amb les seves pròpies condicions."
+      },
+      "ai": {
+        "title": "Lectura de tiquets",
+        "body": "La lectura de tiquets amb IA es pot equivocar. Revisa sempre el resultat abans de desar-lo. Hi ha un límit d'escanejos diaris."
+      },
+      "liability": {
+        "title": "Disponibilitat i responsabilitat",
+        "body": "Intentem que l'app funcioni sempre, però no ho podem garantir. En la mesura que la llei ho permeti, no responem de pèrdues causades per errors de càlcul, caigudes del servei o dades mal apuntades."
+      },
+      "ending": {
+        "title": "Fi del servei",
+        "body": "Pots deixar de fer servir TripSplit i esborrar el compte quan vulguis. Podem suspendre comptes que abusin del servei o incompleixin aquestes condicions."
+      },
+      "law": {
+        "title": "Llei aplicable",
+        "body": "Aquestes condicions es regeixen per la llei espanyola. Si ets consumidor, conserves els drets que et dona la llei del teu país."
+      }
+    }
   }
 }

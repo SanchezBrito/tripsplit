@@ -8,6 +8,7 @@ import { ListGroup } from '@/components/list-group';
 import { Text } from '@/components/text';
 import { useAuth } from '@/features/auth/auth-provider';
 import { AccountSection } from '@/features/profile/account-section';
+import { LegalLinks } from '@/features/legal/legal-links';
 import { AppearanceEditor } from '@/features/settings/appearance-editor';
 import { colors, screenPadding, sizes, spacing } from '@/theme';
 
@@ -40,6 +41,8 @@ export default function SettingsScreen() {
       ) : (
         <AccountSection />
       )}
+
+      <LegalLinks />
     </ScrollView>
   );
 }
