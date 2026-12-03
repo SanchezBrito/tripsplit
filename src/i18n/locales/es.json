@@ -272,7 +272,15 @@
     "settleTitle": "Para quedar en paz",
     "allSettled": "Todo cuadra: nadie debe nada.",
     "transfer": "{{from}} paga a {{to}}",
-    "transferLabel": "{{from}} paga {{amount}} a {{to}}"
+    "markPaid": "Pagado",
+    "markPaidTitle": "¿{{from}} ya ha pagado {{amount}} a {{to}}?",
+    "markPaidBody": "Se apuntará el pago y los saldos se actualizarán para todo el grupo.",
+    "markPaidConfirm": "Sí, está pagado",
+    "settlementLine": "{{from}} pagó a {{to}}",
+    "undoTitle": "¿Deshacer este pago?",
+    "undoBody": "Los saldos volverán a como estaban antes de apuntarlo.",
+    "undoConfirm": "Deshacer pago",
+    "undoHint": "Toca para deshacer el pago."
   },
   "split": {
     "errors": {

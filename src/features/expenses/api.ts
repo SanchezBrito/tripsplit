@@ -8,7 +8,7 @@ import { SPLIT_MODES, type Expense, type ExpenseShare, type SplitMode } from './
 
 const EXPENSE_SELECT = `
   id, trip_id, block_id, paid_by, description, amount_minor, currency,
-  trip_amount_minor, rate, split_mode, spent_on, created_at,
+  trip_amount_minor, rate, split_mode, spent_on, created_at, kind,
   expense_shares ( user_id, share_minor, weight )
 `;
 
@@ -25,6 +25,7 @@ const expenseRowSchema = z.object({
   // Postgres `numeric` can arrive as a string: coerce it.
   rate: z.coerce.number(),
   split_mode: z.enum(SPLIT_MODES),
+  kind: z.enum(['expense', 'settlement']).catch('expense'),
   spent_on: z.string(),
   expense_shares: z.array(
     z.object({ user_id: z.string(), share_minor: z.number(), weight: z.number() }),
@@ -45,6 +46,7 @@ export function toExpense(row: ExpenseRow): Expense {
     tripAmountMinor: row.trip_amount_minor,
     rate: row.rate,
     splitMode: row.split_mode,
+    kind: row.kind,
     spentOn: row.spent_on,
     shares: row.expense_shares.map((share) => ({
       userId: share.user_id,
@@ -105,6 +107,23 @@ export async function saveExpense(input: SaveExpenseInput): Promise<string> {
   });
   if (error) throw new TripError(tripErrorKey(error));
   return data;
+}
+
+/** Records that `from` paid `to` an amount (trip currency): a settlement. */
+export async function settleDebt(
+  tripId: string,
+  from: string,
+  to: string,
+  amountMinor: number,
+): Promise<void> {
+  if (!supabase) throw new TripError('trips.errors.demo');
+  const { error } = await supabase.rpc('settle_debt', {
+    p_trip_id: tripId,
+    p_from: from,
+    p_to: to,
+    p_amount_minor: amountMinor,
+  });
+  if (error) throw new TripError(tripErrorKey(error));
 }
 
 export async function deleteExpense(id: string): Promise<void> {

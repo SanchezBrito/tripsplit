@@ -272,7 +272,15 @@
     "settleTitle": "Per quedar en pau",
     "allSettled": "Tot quadra: ningú no deu res.",
     "transfer": "{{from}} paga a {{to}}",
-    "transferLabel": "{{from}} paga {{amount}} a {{to}}"
+    "markPaid": "Pagat",
+    "markPaidTitle": "{{from}} ja ha pagat {{amount}} a {{to}}?",
+    "markPaidBody": "S'apuntarà el pagament i els saldos s'actualitzaran per a tot el grup.",
+    "markPaidConfirm": "Sí, està pagat",
+    "settlementLine": "{{from}} va pagar a {{to}}",
+    "undoTitle": "Vols desfer aquest pagament?",
+    "undoBody": "Els saldos tornaran a com estaven abans d'apuntar-lo.",
+    "undoConfirm": "Desfés el pagament",
+    "undoHint": "Toca per desfer el pagament."
   },
   "split": {
     "errors": {

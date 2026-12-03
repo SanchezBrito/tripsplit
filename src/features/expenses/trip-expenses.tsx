@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { ArrowRight, Plus, ReceiptText, ScanLine } from 'lucide-react-native';
+import { ArrowRight, Check, HandCoins, Plus, ReceiptText, ScanLine } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -13,12 +13,15 @@ import { useAuth } from '@/features/auth/auth-provider';
 import { CATEGORY_ICONS } from '@/features/trips/category-icons';
 import { mockMe } from '@/features/trips/mock-trips';
 import type { Person, TripSummary } from '@/features/trips/types';
+import { TripError } from '@/features/trips/api';
+import { confirmAction, confirmDestructive, showMessage } from '@/lib/confirm';
+import { haptics } from '@/lib/haptics';
 import { formatMoney } from '@/lib/money';
 import { colors, radius, sizes, spacing } from '@/theme';
 
 import { computeBalances, settleUp } from './settle-up';
 import type { Expense } from './types';
-import { useExpenses } from './use-expenses';
+import { useDeleteExpense, useExpenses, useSettleDebt } from './use-expenses';
 
 /** Expenses part of the trip screen: add button, balances, how to settle, and the list. */
 export function ExpensesSection({ trip }: { trip: TripSummary }) {
@@ -87,6 +90,32 @@ function Balances({ trip, expenses }: { trip: TripSummary; expenses: Expense[] }
   // Every current member appears, even with nothing pending.
   for (const member of trip.members) if (!net.has(member.id)) net.set(member.id, 0);
   const transfers = settleUp(computed);
+  const settle = useSettleDebt(trip.id);
+
+  const markPaid = async (transfer: { from: string; to: string; amount: number }) => {
+    const confirmed = await confirmAction({
+      title: t('balances.markPaidTitle', {
+        from: label(transfer.from),
+        to: label(transfer.to),
+        amount: money(transfer.amount),
+      }),
+      message: t('balances.markPaidBody'),
+      confirmLabel: t('balances.markPaidConfirm'),
+      cancelLabel: t('common.cancel'),
+    });
+    if (!confirmed) return;
+    settle.mutate(
+      { from: transfer.from, to: transfer.to, amountMinor: transfer.amount },
+      {
+        onSuccess: () => haptics.success(),
+        onError: (error) =>
+          showMessage(
+            t('balances.settleTitle'),
+            t(error instanceof TripError ? error.key : 'trips.errors.generic'),
+          ),
+      },
+    );
+  };
 
   return (
     <>
@@ -125,23 +154,28 @@ function Balances({ trip, expenses }: { trip: TripSummary; expenses: Expense[] }
           </View>
         ) : (
           transfers.map((transfer) => (
-            <View
-              key={`${transfer.from}-${transfer.to}`}
-              style={styles.row}
-              accessible
-              accessibilityLabel={t('balances.transferLabel', {
-                from: label(transfer.from),
-                to: label(transfer.to),
-                amount: money(transfer.amount),
-              })}
-            >
+            <View key={`${transfer.from}-${transfer.to}`} style={styles.row}>
               <Avatar person={person(transfer.from)} size="sm" />
               <ArrowRight size={sizes.icon.sm} color={colors.accentText} strokeWidth={2} />
               <Avatar person={person(transfer.to)} size="sm" />
               <Text variant="body" style={styles.flex} numberOfLines={2}>
                 {t('balances.transfer', { from: label(transfer.from), to: label(transfer.to) })}
               </Text>
-              <Text variant="bodyStrong">{money(transfer.amount)}</Text>
+              <View style={styles.right}>
+                <Text variant="bodyStrong">{money(transfer.amount)}</Text>
+                <PressableScale
+                  haptic="select"
+                  accessibilityRole="button"
+                  accessibilityLabel={t('balances.markPaid')}
+                  onPress={() => void markPaid(transfer)}
+                  style={styles.paidButton}
+                >
+                  <Check size={sizes.icon.sm - 2} color={colors.onAccent} strokeWidth={2.6} />
+                  <Text variant="captionStrong" color={colors.onAccent}>
+                    {t('balances.markPaid')}
+                  </Text>
+                </PressableScale>
+              </View>
             </View>
           ))
         )}
@@ -153,6 +187,17 @@ function Balances({ trip, expenses }: { trip: TripSummary; expenses: Expense[] }
 function ExpenseList({ trip, expenses }: { trip: TripSummary; expenses: Expense[] }) {
   const { t, i18n } = useTranslation();
   const { label } = usePeople(trip);
+  const remove = useDeleteExpense();
+
+  const undoPayment = async (expense: Expense) => {
+    const confirmed = await confirmDestructive({
+      title: t('balances.undoTitle'),
+      message: t('balances.undoBody'),
+      confirmLabel: t('balances.undoConfirm'),
+      cancelLabel: t('common.cancel'),
+    });
+    if (confirmed) remove.mutate(expense.id);
+  };
   const locale = i18n.language;
   const blocks = new Map(trip.blocks.map((block) => [block.id, block]));
   const dayFormat = new Intl.DateTimeFormat(locale, {
@@ -168,6 +213,42 @@ function ExpenseList({ trip, expenses }: { trip: TripSummary; expenses: Expense[
         const Icon = block ? CATEGORY_ICONS[block.category] : ReceiptText;
         const amount = formatMoney(expense.tripAmountMinor, trip.currency, locale);
         const day = dayFormat.format(new Date(`${expense.spentOn}T00:00:00Z`));
+
+        if (expense.kind === 'settlement') {
+          const receiver = expense.shares[0]?.userId ?? '';
+          const line = t('balances.settlementLine', {
+            from: label(expense.paidBy),
+            to: label(receiver),
+          });
+          return (
+            <PressableScale
+              key={expense.id}
+              haptic={false}
+              accessibilityRole="button"
+              accessibilityLabel={`${line}, ${amount}. ${t('balances.undoHint')}`}
+              onPress={() => void undoPayment(expense)}
+              style={styles.row}
+            >
+              <View style={[styles.iconCircle, styles.paidCircle]}>
+                <HandCoins
+                  size={sizes.icon.sm}
+                  color={colors.route}
+                  strokeWidth={sizes.iconStroke}
+                />
+              </View>
+              <View style={styles.flex}>
+                <Text variant="bodyStrong" numberOfLines={1} color={colors.route}>
+                  {line}
+                </Text>
+                <Text variant="caption">{day}</Text>
+              </View>
+              <Text variant="bodyStrong" color={colors.route}>
+                {amount}
+              </Text>
+            </PressableScale>
+          );
+        }
+
         return (
           <PressableScale
             key={expense.id}
@@ -219,7 +300,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.sm,
   },
-  right: { alignItems: 'flex-end' },
+  right: { alignItems: 'flex-end', gap: spacing.xs },
+  paidButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    minHeight: sizes.touchTarget - spacing.md,
+    paddingHorizontal: spacing.sm,
+    borderRadius: radius.full,
+    backgroundColor: colors.accent,
+  },
+  paidCircle: { backgroundColor: colors.glass },
   iconCircle: {
     width: sizes.touchTarget - spacing.sm,
     height: sizes.touchTarget - spacing.sm,

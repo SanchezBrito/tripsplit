@@ -1,6 +1,8 @@
 export const SPLIT_MODES = ['equal', 'percent', 'amount'] as const;
 export type SplitMode = (typeof SPLIT_MODES)[number];
 
+export type ExpenseKind = 'expense' | 'settlement';
+
 export type ExpenseShare = {
   userId: string;
   /** This person's part, in minor units of the trip currency. */
@@ -22,6 +24,8 @@ export type Expense = {
   tripAmountMinor: number;
   rate: number;
   splitMode: SplitMode;
+  /** "settlement": a recorded payment between two people (not spending). */
+  kind: ExpenseKind;
   /** "YYYY-MM-DD" */
   spentOn: string;
   shares: ExpenseShare[];

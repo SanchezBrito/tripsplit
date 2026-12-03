@@ -71,7 +71,7 @@
     "test": "jest",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm test",
     "db:types": "npx supabase gen types --remote --lang typescript --schema public > src/lib/database.types.ts && prettier --write src/lib/database.types.ts",
-    "db:test": "npx supabase db query --remote --yes -f supabase/tests/trips_rls.test.sql && npx supabase db query --remote --yes -f supabase/tests/expenses_rls.test.sql && npx supabase db query --remote --yes -f supabase/tests/messages_rls.test.sql && npx supabase db query --remote --yes -f supabase/tests/chat_extras_rls.test.sql",
+    "db:test": "npx supabase db query --remote --yes -f supabase/tests/trips_rls.test.sql && npx supabase db query --remote --yes -f supabase/tests/expenses_rls.test.sql && npx supabase db query --remote --yes -f supabase/tests/messages_rls.test.sql && npx supabase db query --remote --yes -f supabase/tests/chat_extras_rls.test.sql && npx supabase db query --remote --yes -f supabase/tests/settlements_rls.test.sql",
     "deploy:web": "expo export -p web && npx eas-cli@latest deploy --prod"
   },
   "private": true,

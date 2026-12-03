@@ -272,7 +272,15 @@
     "settleTitle": "To settle up",
     "allSettled": "All square: nobody owes anything.",
     "transfer": "{{from}} pays {{to}}",
-    "transferLabel": "{{from}} pays {{amount}} to {{to}}"
+    "markPaid": "Paid",
+    "markPaidTitle": "Has {{from}} paid {{amount}} to {{to}}?",
+    "markPaidBody": "The payment will be recorded and balances will update for the whole group.",
+    "markPaidConfirm": "Yes, it's paid",
+    "settlementLine": "{{from}} paid {{to}}",
+    "undoTitle": "Undo this payment?",
+    "undoBody": "Balances will go back to how they were before.",
+    "undoConfirm": "Undo payment",
+    "undoHint": "Tap to undo the payment."
   },
   "split": {
     "errors": {

@@ -142,7 +142,13 @@ export const tripRowSchema = z.object({
       position: z.number(),
     }),
   ),
-  expenses: z.array(z.object({ trip_amount_minor: z.number(), block_id: z.string().nullable() })),
+  expenses: z.array(
+    z.object({
+      trip_amount_minor: z.number(),
+      block_id: z.string().nullable(),
+      kind: z.enum(['expense', 'settlement']).catch('expense'),
+    }),
+  ),
 });
 
 export type TripRow = z.infer<typeof tripRowSchema>;
@@ -153,7 +159,7 @@ export const TRIP_SELECT = `
   currency, cover, invite_code,
   trip_members ( user_id, role, profiles ( display_name ) ),
   budget_blocks ( id, name, category, amount_minor, position ),
-  expenses ( trip_amount_minor, block_id )
+  expenses ( trip_amount_minor, block_id, kind )
 `;
 
 export function toTripSummary(row: TripRow, myUserId: string): TripSummary {
@@ -201,7 +207,10 @@ export function toTripSummary(row: TripRow, myUserId: string): TripSummary {
     currency: row.currency,
     cover: row.cover,
     budgetMinor: blocks.reduce((sum, block) => sum + block.amountMinor, 0),
-    spentMinor: row.expenses.reduce((sum, expense) => sum + expense.trip_amount_minor, 0),
+    // Payments between people (settlements) are not spending.
+    spentMinor: row.expenses
+      .filter((expense) => expense.kind === 'expense')
+      .reduce((sum, expense) => sum + expense.trip_amount_minor, 0),
     members,
     blocks,
     myRole: members.find((member) => member.id === myUserId)?.role ?? 'member',

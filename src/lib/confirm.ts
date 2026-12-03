@@ -42,3 +42,26 @@ export function confirmDestructive({
     );
   });
 }
+
+/** Asks before a normal action (not destructive): the confirm button is not red. */
+export function confirmAction({
+  title,
+  message,
+  confirmLabel,
+  cancelLabel,
+}: ConfirmOptions): Promise<boolean> {
+  if (Platform.OS === 'web') {
+    return Promise.resolve(window.confirm(`${title}\n\n${message}`));
+  }
+  return new Promise((resolve) => {
+    Alert.alert(
+      title,
+      message,
+      [
+        { text: cancelLabel, style: 'cancel', onPress: () => resolve(false) },
+        { text: confirmLabel, onPress: () => resolve(true) },
+      ],
+      { cancelable: true, onDismiss: () => resolve(false) },
+    );
+  });
+}

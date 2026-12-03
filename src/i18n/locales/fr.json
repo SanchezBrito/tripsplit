@@ -272,7 +272,15 @@
     "settleTitle": "Pour être quittes",
     "allSettled": "Tout est réglé : personne ne doit rien.",
     "transfer": "{{from}} paie {{to}}",
-    "transferLabel": "{{from}} paie {{amount}} à {{to}}"
+    "markPaid": "Payé",
+    "markPaidTitle": "{{from}} a-t-il payé {{amount}} à {{to}} ?",
+    "markPaidBody": "Le paiement sera enregistré et les soldes mis à jour pour tout le groupe.",
+    "markPaidConfirm": "Oui, c'est payé",
+    "settlementLine": "{{from}} a payé {{to}}",
+    "undoTitle": "Annuler ce paiement ?",
+    "undoBody": "Les soldes reviendront à l'état d'avant.",
+    "undoConfirm": "Annuler le paiement",
+    "undoHint": "Touchez pour annuler le paiement."
   },
   "split": {
     "errors": {

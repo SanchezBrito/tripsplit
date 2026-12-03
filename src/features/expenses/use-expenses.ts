@@ -24,6 +24,15 @@ export function useSaveExpense() {
   });
 }
 
+export function useSettleDebt(tripId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ from, to, amountMinor }: { from: string; to: string; amountMinor: number }) =>
+      api.settleDebt(tripId, from, to, amountMinor),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: tripKeys.all }),
+  });
+}
+
 export function useDeleteExpense() {
   const queryClient = useQueryClient();
   return useMutation({

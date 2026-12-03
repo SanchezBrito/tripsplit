@@ -96,6 +96,7 @@ export type Database = {
           currency: string;
           description: string;
           id: string;
+          kind: string;
           paid_by: string;
           rate: number;
           spent_on: string;
@@ -113,6 +114,7 @@ export type Database = {
           currency: string;
           description: string;
           id?: string;
+          kind?: string;
           paid_by: string;
           rate?: number;
           spent_on?: string;
@@ -129,6 +131,7 @@ export type Database = {
           currency?: string;
           description?: string;
           id?: string;
+          kind?: string;
           paid_by?: string;
           rate?: number;
           spent_on?: string;
@@ -479,6 +482,15 @@ export type Database = {
           p_spent_on: string;
           p_split_mode: string;
           p_trip_amount_minor: number;
+          p_trip_id: string;
+        };
+        Returns: string;
+      };
+      settle_debt: {
+        Args: {
+          p_amount_minor: number;
+          p_from: string;
+          p_to: string;
           p_trip_id: string;
         };
         Returns: string;

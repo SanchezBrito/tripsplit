@@ -108,8 +108,9 @@ describe('toTripSummary', () => {
       { id: 'b1', name: 'Hotel', category: 'lodging', amount_minor: 60000, position: 0 },
     ],
     expenses: [
-      { trip_amount_minor: 25000, block_id: 'b1' },
-      { trip_amount_minor: 5000, block_id: null },
+      { trip_amount_minor: 25000, block_id: 'b1', kind: 'expense' },
+      { trip_amount_minor: 5000, block_id: null, kind: 'expense' },
+      { trip_amount_minor: 9999, block_id: null, kind: 'settlement' },
     ],
   };
 
