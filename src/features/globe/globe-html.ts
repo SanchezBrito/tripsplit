@@ -175,6 +175,10 @@ export function buildGlobeHtml(config: GlobeHtmlConfig): string {
   controls.enableZoom = false;
   controls.enablePan = false;
 
+  // Swiping up or down scrolls the screen (the browser handles it); only sideways drags
+  // spin the globe. Set after the controls, which otherwise claim every touch.
+  world.renderer().domElement.style.touchAction = 'pan-y';
+
   window.addEventListener('resize', function () {
     world.width(window.innerWidth).height(window.innerHeight);
   });
@@ -182,7 +186,10 @@ export function buildGlobeHtml(config: GlobeHtmlConfig): string {
   // One smooth move to a gentle close-up. Hopping between trips keeps that height, so the
   // globe only slides sideways (no zooming in and out that makes you dizzy). Short hops
   // are quick, long ones take a bit longer, never more than flightMs.
-  var FOCUS_ALTITUDE = 1.35;
+  // With the camera's 50° view, below ~1.4 the Earth is wider than its square and gets cut
+  // at the edges. At 1.8 it fills ~80% of the square, and only the faint end of the glow
+  // reaches the border.
+  var FOCUS_ALTITUDE = 1.8;
   var MIN_FLIGHT_MS = 500;
 
   function angularDistance(a, b) {
