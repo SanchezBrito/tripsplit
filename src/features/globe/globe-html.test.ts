@@ -1,4 +1,5 @@
 import { describe, expect, it } from '@jest/globals';
+import world from './world.json';
 
 import {
   buildGlobeHtml,
@@ -82,7 +83,7 @@ describe('buildGlobeHtml', () => {
   it('draws the real countries in the theme colors, without photo textures', () => {
     const html = buildGlobeHtml({ ...base, points: [] });
     expect(html).toContain('"land":"#8FB3E6"');
-    expect(html).toContain('"countries":[[[[');
+    expect(html).toContain('"countries":[{"iso":"AE","rings":[[[');
     expect(html).not.toContain('blue-marble');
   });
 });
@@ -94,5 +95,22 @@ describe('globe behaviour', () => {
     // Swipes over the globe scroll the screen.
     expect(html).toContain("touchAction = 'pan-y'");
     expect(html).toContain('startTour(TOUR_FIRST_STOP_MS)');
+  });
+});
+
+describe('world.json', () => {
+  const data = world as { continents: Record<string, string>; shapes: { iso: string }[] };
+
+  it('has outlines with ISO codes, Spain and France included', () => {
+    const codes = data.shapes.map((shape) => shape.iso);
+    expect(codes.every((code) => /^[A-Z]{2}$/.test(code))).toBe(true);
+    expect(codes).toEqual(expect.arrayContaining(['ES', 'FR', 'NO', 'US', 'JP']));
+  });
+
+  it('knows the continent of every country on the map, small ones too', () => {
+    for (const { iso } of data.shapes)
+      expect(data.continents[iso]).toMatch(/^(EU|AS|AF|NA|SA|OC|AN)$/);
+    expect(data.continents.AD).toBe('EU');
+    expect(data.continents.MV).toBe('AS');
   });
 });

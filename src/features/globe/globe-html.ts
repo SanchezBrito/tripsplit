@@ -1,7 +1,7 @@
 /**
  * The globe runs inside a WebView (native) or an iframe (web): a tiny web page with
  * globe.gl (three.js) drawing the real countries (Natural Earth outlines, public domain,
- * bundled in countries.json) in the colors of the user's theme. This file builds that page.
+ * bundled in world.json) in the colors of the user's theme. This file builds that page.
  *
  * Security:
  * - globe.gl is pinned to an exact version and loaded with Subresource Integrity (SRI):
@@ -10,15 +10,20 @@
  *   with "<" escaped so it can never close the <script> tag.
  */
 
-import countries from './countries.json';
+import world from './world.json';
 
 export const GLOBE_GL = {
   url: 'https://unpkg.com/globe.gl@2.46.2/dist/globe.gl.min.js',
   integrity: 'sha384-1uolMBZ25k3zJcNwCLEv49+L+m2dZudqAzsoSAJfQTzDCSBxJzrMuZ2dkp/5JKiT',
 } as const;
 
-/** Country outlines: [polygon][ring][point] = [lng, lat]. Bundled, so no extra download. */
-const COUNTRIES = countries as number[][][][];
+/**
+ * Country outlines, one entry per polygon (a country with islands has several), with its
+ * ISO code so a country can be lit up. Rings are [point] = [lng, lat]. Bundled: no download.
+ */
+const COUNTRIES: { iso: string; rings: number[][][] }[] = (
+  world.shapes as { iso: string; polygons: number[][][][] }[]
+).flatMap((shape) => shape.polygons.map((rings) => ({ iso: shape.iso, rings })));
 
 export type GlobePoint = { id: string; lat: number; lng: number };
 
@@ -125,8 +130,8 @@ export function buildGlobeHtml(config: GlobeHtmlConfig): string {
     .height(window.innerHeight)
     .backgroundColor('rgba(0,0,0,0)')
     // The real countries, flat-painted: an illustrated map rather than a satellite photo.
-    .polygonsData(config.countries.map(function (rings) {
-      return { geometry: { type: 'Polygon', coordinates: rings } };
+    .polygonsData(config.countries.map(function (country) {
+      return { iso: country.iso, geometry: { type: 'Polygon', coordinates: country.rings } };
     }))
     .polygonCapColor(function () { return config.land; })
     .polygonSideColor(function () { return 'rgba(0,0,0,0)'; })
