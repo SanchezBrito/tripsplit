@@ -325,7 +325,14 @@
     "emptyBody": "Apunta el primero o escanea un ticket: las cuentas se hacen solas.",
     "editShort": "Editar",
     "deleteShort": "Borrar",
-    "swipeHint": "Desliza a la izquierda para editar o borrar"
+    "swipeHint": "Desliza a la izquierda para editar o borrar",
+    "forWhom": "Para quién",
+    "everyoneEqual": "A partes iguales entre todos.",
+    "adjustSplit": "Ajustar reparto (porcentajes o importes)",
+    "simpleSplit": "Volver a partes iguales",
+    "today": "Hoy",
+    "yesterday": "Ayer",
+    "otherDay": "Otro día"
   },
   "balances": {
     "title": "Saldos",

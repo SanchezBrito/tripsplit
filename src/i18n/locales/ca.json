@@ -325,7 +325,14 @@
     "emptyBody": "Apunta la primera o escaneja un tiquet: els comptes es fan sols.",
     "editShort": "Edita",
     "deleteShort": "Esborra",
-    "swipeHint": "Llisca a l’esquerra per editar o esborrar"
+    "swipeHint": "Llisca a l’esquerra per editar o esborrar",
+    "forWhom": "Per a qui",
+    "everyoneEqual": "A parts iguals entre tothom.",
+    "adjustSplit": "Ajusta el repartiment (percentatges o imports)",
+    "simpleSplit": "Torna a parts iguals",
+    "today": "Avui",
+    "yesterday": "Ahir",
+    "otherDay": "Un altre dia"
   },
   "balances": {
     "title": "Saldos",

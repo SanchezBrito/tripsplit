@@ -1,15 +1,22 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { onlineManager } from '@tanstack/react-query';
 import { randomUUID } from 'expo-crypto';
-import { CalendarDays, ReceiptText, Trash2, Wallet } from 'lucide-react-native';
-import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ChevronDown, ReceiptText, SlidersHorizontal, Trash2 } from 'lucide-react-native';
+import { useState, type ReactNode } from 'react';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  TextInput,
+  View,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/button';
 import { ChoiceChips } from '@/components/choice-chips';
 import { DateRangePicker } from '@/components/date-range-picker';
-import { Disclosure } from '@/components/disclosure';
 import { Flag } from '@/components/flag';
 import { ListGroup } from '@/components/list-group';
 import { OptionList } from '@/components/option-list';
@@ -19,6 +26,8 @@ import { Text } from '@/components/text';
 import { TextField } from '@/components/text-field';
 import { useAuth } from '@/features/auth/auth-provider';
 import { buildShares } from '@/features/expenses/build-shares';
+import { CategoryPicker } from '@/features/expenses/category-picker';
+import { PeoplePicker } from '@/features/expenses/people-picker';
 import { SplitError } from '@/features/expenses/split';
 import { SplitEditor } from '@/features/expenses/split-editor';
 import { initialSplitState, toSplitInput } from '@/features/expenses/split-state';
@@ -26,15 +35,15 @@ import type { Expense } from '@/features/expenses/types';
 import { useDeleteExpense, useExpenses, useSaveExpense } from '@/features/expenses/use-expenses';
 import { useRate } from '@/features/rates/use-rate';
 import { TripError } from '@/features/trips/api';
-import type { TripSummary } from '@/features/trips/types';
+import type { Person, TripSummary } from '@/features/trips/types';
 import { useTrip } from '@/features/trips/use-trips';
 import { useBudgetWarning } from '@/features/budget-alerts/budget-alerts';
 import { confirmDestructive } from '@/lib/confirm';
 import { currencyFlagCode, currencyName, SUPPORTED_CURRENCIES } from '@/lib/currencies';
-import { today } from '@/lib/date';
+import { addDays, today } from '@/lib/date';
 import { haptics } from '@/lib/haptics';
 import { convertMinor, formatAmountInput, formatMoney, parseAmountInput } from '@/lib/money';
-import { colors, radius, screenPadding, sizes, spacing } from '@/theme';
+import { colors, radius, screenPadding, sizes, spacing, typography } from '@/theme';
 
 export default function ExpenseScreen() {
   const { id, expenseId } = useLocalSearchParams<{ id: string; expenseId?: string }>();
@@ -69,6 +78,9 @@ function ExpenseForm({ trip, expense }: { trip: TripSummary; expense?: Expense }
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [split, setSplit] = useState(() => initialSplitState(memberIds, locale, expense));
   const [errors, setErrors] = useState<Errors>({});
+  // Percentages or amounts per person: hidden until asked for (or the expense already uses them).
+  const [advancedSplit, setAdvancedSplit] = useState(split.mode !== 'equal');
+  const insets = useSafeAreaInsets();
 
   const amountMinor = parseAmountInput(amountText, currency);
   const needsRate = currency !== trip.currency;
@@ -159,223 +171,310 @@ function ExpenseForm({ trip, expense }: { trip: TripSummary; expense?: Expense }
     }
   };
 
-  const dateLabel = new Intl.DateTimeFormat(locale, { timeZone: 'UTC', dateStyle: 'full' }).format(
-    new Date(`${spentOn}T00:00:00Z`),
-  );
+  const yesterday = addDays(today(), -1);
+  const day = spentOn === today() ? 'today' : spentOn === yesterday ? 'yesterday' : 'other';
+  const shortDate = new Intl.DateTimeFormat(locale, {
+    timeZone: 'UTC',
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+  }).format(new Date(`${spentOn}T00:00:00Z`));
+  const labelFor = (person: Person) => (person.id === me ? t('trip.you') : person.name);
 
   return (
-    <ScrollView
+    <KeyboardAvoidingView
       style={styles.screen}
-      contentContainerStyle={styles.content}
-      keyboardShouldPersistTaps="handled"
-      automaticallyAdjustKeyboardInsets
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      <ScreenHeader
-        title={t(expense ? 'expenses.editTitle' : 'expenses.newTitle')}
-        dismiss="close"
-        dismissLabel={t('common.close')}
-        onDismiss={() => router.back()}
-      />
+      <ScrollView
+        style={styles.flex}
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+      >
+        <ScreenHeader
+          title={t(expense ? 'expenses.editTitle' : 'expenses.newTitle')}
+          dismiss="close"
+          dismissLabel={t('common.close')}
+          onDismiss={() => router.back()}
+        />
 
-      <View style={styles.section}>
+        {/* The amount comes first and big: it is what you type every time. */}
+        <View style={styles.amountBlock}>
+          <View style={styles.amountRow}>
+            <TextInput
+              value={amountText}
+              onChangeText={setAmountText}
+              keyboardType="decimal-pad"
+              placeholder="0"
+              placeholderTextColor={colors.textSecondary}
+              autoFocus={!expense}
+              accessibilityLabel={t('expenses.amount')}
+              style={[styles.amountInput, errors.amount ? styles.amountInvalid : null]}
+            />
+            <PressableScale
+              haptic="select"
+              accessibilityRole="button"
+              accessibilityLabel={`${t('expenses.currency')}: ${currencyName(currency, locale)}`}
+              onPress={() => setCurrencyOpen((open) => !open)}
+              style={styles.currencyChip}
+            >
+              <Flag code={currencyFlagCode(currency)} />
+              <Text variant="label">{currency}</Text>
+              <ChevronDown
+                size={sizes.icon.sm}
+                color={colors.textSecondary}
+                strokeWidth={sizes.iconStroke}
+              />
+            </PressableScale>
+          </View>
+          {errors.amount ? (
+            <Text variant="caption" color={colors.danger} accessibilityLiveRegion="polite">
+              {translate(errors.amount)}
+            </Text>
+          ) : needsRate ? (
+            <Text variant="caption" accessibilityLiveRegion="polite">
+              {tripAmount
+                ? t('expenses.converted', {
+                    amount: formatMoney(tripAmount, trip.currency, locale),
+                    rate: rate?.toLocaleString(locale, { maximumSignificantDigits: 5 }),
+                    from: currency,
+                    to: trip.currency,
+                  })
+                : rateQuery.isError
+                  ? t('expenses.errors.rateUnavailable')
+                  : t('expenses.loadingRate')}
+            </Text>
+          ) : null}
+        </View>
+
+        {currencyOpen ? (
+          <ListGroup>
+            <OptionList
+              accessibilityLabel={t('expenses.currency')}
+              selected={currency}
+              onSelect={(code) => {
+                setCurrency(code);
+                setCurrencyOpen(false);
+              }}
+              options={SUPPORTED_CURRENCIES.map((code) => ({
+                value: code,
+                label: currencyName(code, locale),
+                detail: code,
+                leading: <Flag code={currencyFlagCode(code)} />,
+              }))}
+            />
+          </ListGroup>
+        ) : null}
+
         <TextField
-          label={t('expenses.amount')}
-          icon={Wallet}
-          value={amountText}
-          onChangeText={setAmountText}
-          keyboardType="decimal-pad"
-          placeholder="0"
-          autoFocus={!expense}
-          error={translate(errors.amount)}
-          trailing={<Text variant="bodyStrong">{currency}</Text>}
+          label={t('expenses.description')}
+          icon={ReceiptText}
+          value={description}
+          onChangeText={setDescription}
+          placeholder={t('expenses.descriptionPlaceholder')}
+          maxLength={80}
+          returnKeyType="done"
+          error={translate(errors.description)}
         />
-        {needsRate ? (
-          <Text variant="caption" accessibilityLiveRegion="polite">
-            {tripAmount
-              ? t('expenses.converted', {
-                  amount: formatMoney(tripAmount, trip.currency, locale),
-                  rate: rate?.toLocaleString(locale, { maximumSignificantDigits: 5 }),
-                  from: currency,
-                  to: trip.currency,
-                })
-              : rateQuery.isError
-                ? t('expenses.errors.rateUnavailable')
-                : t('expenses.loadingRate')}
-          </Text>
-        ) : null}
-      </View>
 
-      <ListGroup>
-        <Disclosure
-          title={t('expenses.currency')}
-          value={currency}
-          leading={<Flag code={currencyFlagCode(currency)} />}
-          open={currencyOpen}
-          onToggle={() => setCurrencyOpen((open) => !open)}
-        >
-          <OptionList
-            accessibilityLabel={t('expenses.currency')}
-            selected={currency}
-            onSelect={(code) => {
-              setCurrency(code);
-              setCurrencyOpen(false);
-            }}
-            options={SUPPORTED_CURRENCIES.map((code) => ({
-              value: code,
-              label: currencyName(code, locale),
-              detail: code,
-              leading: <Flag code={currencyFlagCode(code)} />,
-            }))}
+        {trip.blocks.length > 0 ? (
+          <Section title={t('expenses.block')}>
+            <CategoryPicker
+              blocks={trip.blocks}
+              value={blockId}
+              onChange={setBlockId}
+              noneLabel={t('expenses.noBlock')}
+              accessibilityLabel={t('expenses.block')}
+            />
+          </Section>
+        ) : null}
+
+        <Section title={t('expenses.paidBy')}>
+          <PeoplePicker
+            people={trip.members}
+            selected={[paidBy]}
+            onPress={setPaidBy}
+            labelFor={labelFor}
+            accessibilityLabel={t('expenses.paidBy')}
           />
-        </Disclosure>
-      </ListGroup>
+        </Section>
 
-      <TextField
-        label={t('expenses.description')}
-        icon={ReceiptText}
-        value={description}
-        onChangeText={setDescription}
-        placeholder={t('expenses.descriptionPlaceholder')}
-        maxLength={80}
-        error={translate(errors.description)}
-      />
+        <Section title={t('expenses.forWhom')}>
+          {advancedSplit ? (
+            <SplitEditor
+              members={trip.members}
+              state={split}
+              onChange={setSplit}
+              currency={currency}
+              totalMinor={amountMinor}
+            />
+          ) : (
+            <>
+              <PeoplePicker
+                multiple
+                people={trip.members}
+                selected={split.included}
+                onPress={(id) =>
+                  setSplit({
+                    ...split,
+                    included: split.included.includes(id)
+                      ? split.included.filter((other) => other !== id)
+                      : [...split.included, id],
+                  })
+                }
+                labelFor={labelFor}
+                accessibilityLabel={t('expenses.forWhom')}
+              />
+              <Text variant="caption">
+                {split.included.length === trip.members.length
+                  ? t('expenses.everyoneEqual')
+                  : t('expenses.equalHint', { count: split.included.length })}
+              </Text>
+            </>
+          )}
+          {errors.split ? (
+            <Text variant="caption" color={colors.danger} accessibilityLiveRegion="polite">
+              {translate(errors.split)}
+            </Text>
+          ) : null}
+          <PressableScale
+            haptic="select"
+            accessibilityRole="button"
+            onPress={() => {
+              // Back to the simple view means equal parts between the people chosen.
+              if (advancedSplit) setSplit({ ...split, mode: 'equal' });
+              setAdvancedSplit((open) => !open);
+            }}
+            style={styles.link}
+          >
+            <SlidersHorizontal
+              size={sizes.icon.sm}
+              color={colors.accentText}
+              strokeWidth={sizes.iconStroke}
+            />
+            <Text variant="label" color={colors.accentText}>
+              {advancedSplit ? t('expenses.simpleSplit') : t('expenses.adjustSplit')}
+            </Text>
+          </PressableScale>
+        </Section>
 
-      <View style={styles.section}>
-        <Text variant="captionStrong" color={colors.textSecondary}>
-          {t('expenses.paidBy')}
-        </Text>
-        <ChoiceChips
-          accessibilityLabel={t('expenses.paidBy')}
-          value={paidBy}
-          onChange={setPaidBy}
-          options={trip.members.map((member) => ({
-            value: member.id,
-            label: member.id === me ? t('trip.you') : member.name,
-          }))}
-        />
-      </View>
-
-      <View style={styles.section}>
-        <Text variant="captionStrong" color={colors.textSecondary}>
-          {t('expenses.split')}
-        </Text>
-        <SplitEditor
-          members={trip.members}
-          state={split}
-          onChange={setSplit}
-          currency={currency}
-          totalMinor={amountMinor}
-        />
-        {errors.split ? (
-          <Text variant="caption" color={colors.danger} accessibilityLiveRegion="polite">
-            {translate(errors.split)}
-          </Text>
-        ) : null}
-      </View>
-
-      {trip.blocks.length > 0 ? (
-        <View style={styles.section}>
-          <Text variant="captionStrong" color={colors.textSecondary}>
-            {t('expenses.block')}
-          </Text>
+        <Section title={t('expenses.date')}>
           <ChoiceChips
-            accessibilityLabel={t('expenses.block')}
-            value={blockId}
-            onChange={setBlockId}
+            accessibilityLabel={t('expenses.date')}
+            value={day}
+            onChange={(next) => {
+              if (next === 'today') setSpentOn(today());
+              if (next === 'yesterday') setSpentOn(yesterday);
+              setCalendarOpen(next === 'other');
+            }}
             options={[
-              { value: 'none', label: t('expenses.noBlock') },
-              ...trip.blocks.map((block) => ({ value: block.id, label: block.name })),
+              { value: 'today', label: t('expenses.today') },
+              { value: 'yesterday', label: t('expenses.yesterday') },
+              { value: 'other', label: day === 'other' ? shortDate : t('expenses.otherDay') },
             ]}
           />
-        </View>
-      ) : null}
+          {calendarOpen ? (
+            <View style={styles.panel}>
+              <DateRangePicker
+                mode="single"
+                value={{ start: spentOn, end: spentOn }}
+                onChange={(range) => {
+                  if (range.start) setSpentOn(range.start);
+                  setCalendarOpen(false);
+                }}
+                locale={locale}
+                labels={{
+                  previousMonth: t('trips.previousMonth'),
+                  nextMonth: t('trips.nextMonth'),
+                }}
+              />
+            </View>
+          ) : null}
+        </Section>
 
-      <View style={styles.section}>
-        <PressableScale
-          haptic="select"
-          accessibilityRole="button"
-          accessibilityLabel={`${t('expenses.date')}: ${dateLabel}`}
-          onPress={() => setCalendarOpen((open) => !open)}
-          style={styles.dateRow}
-        >
-          <CalendarDays
-            size={sizes.icon.md}
-            color={colors.accentText}
-            strokeWidth={sizes.iconStroke}
-          />
-          <Text variant="bodyStrong" style={styles.flex}>
-            {dateLabel}
-          </Text>
-        </PressableScale>
-        {calendarOpen ? (
-          <View style={styles.panel}>
-            <DateRangePicker
-              mode="single"
-              value={{ start: spentOn, end: spentOn }}
-              onChange={(range) => {
-                if (range.start) setSpentOn(range.start);
-                setCalendarOpen(false);
-              }}
-              locale={locale}
-              labels={{ previousMonth: t('trips.previousMonth'), nextMonth: t('trips.nextMonth') }}
-            />
-          </View>
+        {expense ? (
+          <PressableScale
+            accessibilityRole="button"
+            onPress={() => void remove()}
+            style={styles.delete}
+          >
+            <Trash2 size={sizes.icon.md} color={colors.danger} strokeWidth={sizes.iconStroke} />
+            <Text variant="label" color={colors.danger}>
+              {t('expenses.delete')}
+            </Text>
+          </PressableScale>
         ) : null}
-      </View>
+      </ScrollView>
 
-      {errors.form ? (
-        <Text variant="body" color={colors.danger} accessibilityLiveRegion="polite">
-          {translate(errors.form)}
-        </Text>
-      ) : null}
-
-      <Button
-        label={t('expenses.save')}
-        size="lg"
-        onPress={() => void submit()}
-        loading={saveExpense.isPending}
-      />
-
-      {expense ? (
-        <PressableScale
-          accessibilityRole="button"
-          onPress={() => void remove()}
-          style={styles.delete}
-        >
-          <Trash2 size={sizes.icon.md} color={colors.danger} strokeWidth={sizes.iconStroke} />
-          <Text variant="label" color={colors.danger}>
-            {t('expenses.delete')}
+      {/* Always visible, above the keyboard. */}
+      <View style={[styles.footer, { paddingBottom: insets.bottom + spacing.md }]}>
+        {errors.form ? (
+          <Text variant="caption" color={colors.danger} accessibilityLiveRegion="polite">
+            {translate(errors.form)}
           </Text>
-        </PressableScale>
-      ) : null}
-    </ScrollView>
+        ) : null}
+        <Button
+          label={t('expenses.save')}
+          size="lg"
+          onPress={() => void submit()}
+          loading={saveExpense.isPending}
+        />
+      </View>
+    </KeyboardAvoidingView>
+  );
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <View style={styles.section}>
+      <Text variant="captionStrong" color={colors.textSecondary} accessibilityRole="header">
+        {title}
+      </Text>
+      {children}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
+  flex: { flex: 1 },
   content: {
     width: '100%',
     maxWidth: 520,
     alignSelf: 'center',
     padding: screenPadding,
     paddingTop: spacing.xxxl,
-    paddingBottom: spacing.huge,
-    gap: spacing.xl,
+    paddingBottom: spacing.xxl,
+    gap: spacing.xxl,
   },
   section: { gap: spacing.sm },
-  flex: { flex: 1 },
-  dateRow: {
+  amountBlock: { alignItems: 'center', gap: spacing.sm },
+  amountRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  amountInput: {
+    ...typography.hero,
+    minWidth: sizes.touchTarget * 2,
+    maxWidth: 260,
+    textAlign: 'right',
+    paddingVertical: 0,
+  },
+  amountInvalid: { color: colors.danger },
+  currencyChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.md,
-    minHeight: sizes.row,
-    paddingHorizontal: spacing.lg,
-    borderRadius: radius.md,
-    borderCurve: 'continuous',
+    gap: spacing.xs,
+    minHeight: sizes.touchTarget,
+    paddingHorizontal: spacing.md,
+    borderRadius: radius.full,
     backgroundColor: colors.glass,
     borderWidth: 1,
     borderColor: colors.glassBorder,
+  },
+  link: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+    alignSelf: 'flex-start',
+    minHeight: sizes.touchTarget,
   },
   panel: {
     padding: spacing.lg,
@@ -384,6 +483,16 @@ const styles = StyleSheet.create({
     backgroundColor: colors.glass,
     borderWidth: 1,
     borderColor: colors.glassBorder,
+  },
+  footer: {
+    width: '100%',
+    maxWidth: 520,
+    alignSelf: 'center',
+    gap: spacing.sm,
+    paddingHorizontal: screenPadding,
+    paddingTop: spacing.md,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colors.glassBorder,
   },
   delete: {
     flexDirection: 'row',

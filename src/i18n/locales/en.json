@@ -325,7 +325,14 @@
     "emptyBody": "Add the first one or scan a receipt: the maths does itself.",
     "editShort": "Edit",
     "deleteShort": "Delete",
-    "swipeHint": "Swipe left to edit or delete"
+    "swipeHint": "Swipe left to edit or delete",
+    "forWhom": "For whom",
+    "everyoneEqual": "Split equally between everyone.",
+    "adjustSplit": "Adjust split (percentages or amounts)",
+    "simpleSplit": "Back to equal parts",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "otherDay": "Another day"
   },
   "balances": {
     "title": "Balances",
