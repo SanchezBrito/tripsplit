@@ -101,7 +101,12 @@ function RootNavigator() {
     <Stack
       screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}
     >
-      <Stack.Protected guard={canUseApp}>
+      {/*
+        Each guard says where to go when it closes. Without it the router picks the first
+        open screen by FILE NAME, and "legal" sorts before "sign-in": signed-out visitors
+        landed on the privacy policy and its X looped back to it.
+      */}
+      <Stack.Protected guard={canUseApp} redirectTo={seenWelcome ? '/sign-in' : '/welcome'}>
         <Stack.Screen name="index" />
         <Stack.Screen name="settings" options={{ presentation: 'modal' }} />
         <Stack.Screen name="history" options={{ animation: 'fade' }} />
@@ -115,16 +120,13 @@ function RootNavigator() {
         <Stack.Screen name="trips/[id]/scan" options={{ presentation: 'modal' }} />
         <Stack.Screen name="trips/[id]/chat" />
       </Stack.Protected>
-      <Stack.Protected guard={!canUseApp && !seenWelcome}>
+      <Stack.Protected guard={!canUseApp && !seenWelcome} redirectTo={canUseApp ? '/' : '/sign-in'}>
         <Stack.Screen name="welcome" options={{ animation: 'fade' }} />
       </Stack.Protected>
-      <Stack.Protected guard={!canUseApp && seenWelcome}>
+      <Stack.Protected guard={!canUseApp && seenWelcome} redirectTo={canUseApp ? '/' : '/welcome'}>
         <Stack.Screen name="sign-in" options={{ animation: 'fade' }} />
       </Stack.Protected>
-      {/*
-        Readable signed in or out (linked from sign-up). It must stay LAST: when a guard
-        closes (e.g. sign out), the router opens the first screen still available.
-      */}
+      {/* Readable signed in or out (linked from sign-up). */}
       <Stack.Screen name="legal" options={{ presentation: 'modal' }} />
     </Stack>
   );
