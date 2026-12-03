@@ -22,7 +22,8 @@ export default function NewTripScreen() {
       submitLabel={t('trips.create')}
       onSubmit={async (values) => {
         const id = await createTrip.mutateAsync(values);
-        router.replace({ pathname: '/trips/[id]', params: { id } });
+        // Back to the home, which scrolls to the new card and makes it blink.
+        router.dismissTo({ pathname: '/', params: { created: id } });
       }}
     />
   );

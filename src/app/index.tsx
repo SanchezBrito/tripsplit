@@ -1,6 +1,6 @@
-import { router, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { ChevronRight, History, Plane } from 'lucide-react-native';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown } from 'react-native-reanimated';
@@ -23,7 +23,7 @@ import { mockMe } from '@/features/trips/mock-trips';
 import type { Person, TripSummary } from '@/features/trips/types';
 import { TripError } from '@/features/trips/api';
 import { TripCarousel } from '@/features/trips/trip-carousel';
-import { activeTrips } from '@/features/history/recap';
+import { activeTrips, newestFirst } from '@/features/history/recap';
 import { PressableScale } from '@/components/pressable-scale';
 import { useDeleteTrip, useLeaveTrip, useTrips } from '@/features/trips/use-trips';
 import { confirmDestructive, showMessage } from '@/lib/confirm';
@@ -32,6 +32,9 @@ import { colors, motion, radius, screenPadding, sizes, spacing } from '@/theme';
 
 /** Wait for the push animation to finish before resetting the (now hidden) globe. */
 const RESET_AFTER_OPEN_MS = 600;
+
+/** How long a new trip's card stays highlighted (its blinks fit in this time). */
+const HIGHLIGHT_MS = 2000;
 
 /** Content column width; the globe never grows past it. */
 const MAX_CONTENT_WIDTH = 520;
@@ -44,6 +47,12 @@ export default function HomeScreen() {
   // Completed trips live in the history, not here.
   const trips = allTrips ? activeTrips(allTrips) : undefined;
   const pastTrips = allTrips ? allTrips.length - (trips?.length ?? 0) : 0;
+  // The globe joins the trips in date order; the carousel shows the newest first.
+  const carouselTrips = trips ? newestFirst(trips) : undefined;
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  const [carouselY, setCarouselY] = useState<number | null>(null);
+  // Set by the "new trip" screen when it closes: the id of the trip just created.
+  const { created } = useLocalSearchParams<{ created?: string }>();
   const { width } = useWindowDimensions();
   const [focus, setFocus] = useState<{ lat: number; lng: number } | null>(null);
   const preferences = useCurrentPreferences();
@@ -100,9 +109,24 @@ export default function HomeScreen() {
 
   const hasTrips = Boolean(trips && trips.length > 0);
 
+  // A trip was just created: its card is highlighted once the refreshed list includes it.
+  const highlightId =
+    created && carouselTrips?.some((trip) => trip.id === created) ? created : null;
+
+  // Scroll down to the carousel (which then moves to the card and blinks it). The
+  // highlight ends by clearing the parameter, so coming back later doesn't repeat it.
+  useEffect(() => {
+    if (!highlightId || carouselY === null) return;
+    scroll.current?.scrollTo({ y: Math.max(0, carouselY - spacing.lg), animated: true });
+    haptics.success();
+    const timer = setTimeout(() => router.setParams({ created: undefined }), HIGHLIGHT_MS);
+    return () => clearTimeout(timer);
+  }, [highlightId, carouselY]);
+
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScrollView
+        ref={scroll}
         style={styles.scroll}
         contentContainerStyle={styles.content}
         // No rubber-band past the top or bottom: the screen ends where the content ends.
@@ -171,7 +195,7 @@ export default function HomeScreen() {
             <Text variant="body">{t('home.loadError')}</Text>
             <Button label={t('home.retry')} variant="glass" onPress={() => void refetch()} />
           </View>
-        ) : !trips || trips.length === 0 ? (
+        ) : !carouselTrips || carouselTrips.length === 0 ? (
           <EmptyState
             icon={Plane}
             title={t('home.empty.title')}
@@ -189,9 +213,13 @@ export default function HomeScreen() {
             }
           />
         ) : (
-          <Animated.View entering={FadeInDown.duration(motion.duration.slow).springify()}>
+          <Animated.View
+            entering={FadeInDown.duration(motion.duration.slow).springify()}
+            onLayout={(event) => setCarouselY(event.nativeEvent.layout.y)}
+          >
             <TripCarousel
-              trips={trips}
+              trips={carouselTrips}
+              highlightId={highlightId}
               width={contentWidth}
               onActiveChange={(trip) => setFocus({ lat: trip.lat, lng: trip.lng })}
               onOpen={openTrip}

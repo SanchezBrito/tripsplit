@@ -6,6 +6,11 @@ export function activeTrips(trips: TripSummary[]): TripSummary[] {
   return trips.filter((trip) => !trip.completedAt);
 }
 
+/** Newest created first: a trip you have just made is the first card on the home. */
+export function newestFirst(trips: TripSummary[]): TripSummary[] {
+  return [...trips].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
 /** Completed trips, most recent first: the history. */
 export function completedTrips(trips: TripSummary[]): TripSummary[] {
   return trips

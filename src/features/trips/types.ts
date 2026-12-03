@@ -61,6 +61,8 @@ export type TripSummary = {
   inviteCode: string;
   /** When the organiser marked it as completed (ISO), or null while it is active. */
   completedAt: string | null;
+  /** When the trip was created (ISO): the home carousel shows the newest first. */
+  createdAt: string;
   /** Own cover photo in Storage ("<trip id>/<file>.jpg"), or null for the automatic one. */
   coverPhotoPath: string | null;
 };

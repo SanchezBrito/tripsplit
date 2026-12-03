@@ -2,7 +2,7 @@ import { describe, expect, it } from '@jest/globals';
 
 import type { TripSummary } from '@/features/trips/types';
 
-import { activeTrips, completedTrips, historyStats, tripRecap } from './recap';
+import { activeTrips, completedTrips, historyStats, newestFirst, tripRecap } from './recap';
 
 const me = { id: 'me', name: 'Alex' };
 const ana = { id: 'ana', name: 'Ana' };
@@ -30,6 +30,7 @@ function trip(overrides: Partial<TripSummary>): TripSummary {
     myRole: 'owner',
     inviteCode: 'ABCDEFGHJK',
     completedAt: '2027-03-20T10:00:00Z',
+    createdAt: '2027-01-01T10:00:00Z',
     coverPhotoPath: null,
     ...overrides,
   };
@@ -44,6 +45,17 @@ describe('active and completed trips', () => {
     ];
     expect(activeTrips(trips).map((t) => t.id)).toEqual(['open']);
     expect(completedTrips(trips).map((t) => t.id)).toEqual(['new', 'old']);
+  });
+
+  it('puts the most recently created trip first', () => {
+    const trips = [
+      trip({ id: 'january', createdAt: '2027-01-05T10:00:00Z' }),
+      trip({ id: 'march', createdAt: '2027-03-01T10:00:00Z' }),
+      trip({ id: 'february', createdAt: '2027-02-10T10:00:00Z' }),
+    ];
+    expect(newestFirst(trips).map((t) => t.id)).toEqual(['march', 'february', 'january']);
+    // The original list keeps its order (the globe joins the trips by date).
+    expect(trips[0]?.id).toBe('january');
   });
 });
 

@@ -106,6 +106,7 @@ describe('toTripSummary', () => {
     currency: 'EUR',
     cover: 'dusk',
     completed_at: null,
+    created_at: '2027-01-10T09:00:00Z',
     cover_photo_path: null,
     invite_code: 'A1B2C3D4E5',
     trip_members: [
