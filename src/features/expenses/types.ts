@@ -29,4 +29,6 @@ export type Expense = {
   /** "YYYY-MM-DD" */
   spentOn: string;
   shares: ExpenseShare[];
+  /** Saved on this phone without connection; not on the server yet. */
+  pending?: boolean;
 };

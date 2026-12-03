@@ -1,4 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { onlineManager } from '@tanstack/react-query';
+import { randomUUID } from 'expo-crypto';
 import { Camera, Images, ScanLine } from 'lucide-react-native';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -182,7 +184,8 @@ function AssignLines({ trip, scanned }: { trip: TripSummary; scanned: Scanned })
     const tripAmount = convertMinor(amountMinor, scanned.currency, trip.currency, rate);
     try {
       const shares = buildShares(amountMinor, tripAmount, { mode: 'amount', parts: totals });
-      await saveExpense.mutateAsync({
+      const input = {
+        id: randomUUID(),
         tripId: trip.id,
         blockId: null,
         paidBy,
@@ -191,10 +194,13 @@ function AssignLines({ trip, scanned }: { trip: TripSummary; scanned: Scanned })
         currency: scanned.currency,
         tripAmountMinor: tripAmount,
         rate,
-        splitMode: 'amount',
+        splitMode: 'amount' as const,
         spentOn: scanned.date,
         shares,
-      });
+      };
+      if (onlineManager.isOnline()) await saveExpense.mutateAsync(input);
+      // Without connection it is kept on the phone and sent later.
+      else saveExpense.mutate(input);
       haptics.success();
       router.back();
     } catch (caught) {

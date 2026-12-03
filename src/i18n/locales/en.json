@@ -490,5 +490,14 @@
     "whoHint": "Someone had already added you to this trip without an account. If this is you, their expenses move to your account.",
     "imGuest": "I'm {{name}}",
     "noneOfThem": "No, none of them"
+  },
+  "offline": {
+    "noConnection": "No connection. You can keep adding expenses.",
+    "waiting_one": "No connection. {{count}} expense will be sent when you are back online.",
+    "waiting_other": "No connection. {{count}} expenses will be sent when you are back online.",
+    "sending_one": "Sending {{count}} expense…",
+    "sending_other": "Sending {{count}} expenses…",
+    "pendingExpense": "Waiting to be sent",
+    "failedTitle": "An expense couldn't be sent"
   }
 }

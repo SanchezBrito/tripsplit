@@ -490,5 +490,14 @@
     "whoHint": "Quelqu’un t’avait déjà ajouté à ce voyage sans compte. Si c’est toi, ses dépenses passeront sur ton compte.",
     "imGuest": "Je suis {{name}}",
     "noneOfThem": "Non, aucune"
+  },
+  "offline": {
+    "noConnection": "Pas de connexion. Tu peux continuer à noter des dépenses.",
+    "waiting_one": "Pas de connexion. {{count}} dépense sera envoyée au retour du réseau.",
+    "waiting_other": "Pas de connexion. {{count}} dépenses seront envoyées au retour du réseau.",
+    "sending_one": "Envoi de {{count}} dépense…",
+    "sending_other": "Envoi de {{count}} dépenses…",
+    "pendingExpense": "En attente d'envoi",
+    "failedTitle": "Une dépense n'a pas pu être envoyée"
   }
 }

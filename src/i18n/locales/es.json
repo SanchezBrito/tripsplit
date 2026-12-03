@@ -490,5 +490,14 @@
     "whoHint": "Ya te habían apuntado en este viaje sin cuenta. Si eres tú, sus gastos pasarán a tu cuenta.",
     "imGuest": "Soy {{name}}",
     "noneOfThem": "No, ninguno"
+  },
+  "offline": {
+    "noConnection": "Sin conexión. Puedes seguir apuntando gastos.",
+    "waiting_one": "Sin conexión. {{count}} gasto se subirá al volver.",
+    "waiting_other": "Sin conexión. {{count}} gastos se subirán al volver.",
+    "sending_one": "Subiendo {{count}} gasto…",
+    "sending_other": "Subiendo {{count}} gastos…",
+    "pendingExpense": "Pendiente de subir",
+    "failedTitle": "No se ha podido subir un gasto"
   }
 }

@@ -285,3 +285,11 @@ Avisos del revisor aceptados: las 4 funciones privilegiadas a propósito (`join_
 
 Riesgo aceptado: cualquier miembro puede decir "soy yo" de un invitado. Ya podía editar todos los gastos del viaje,
 así que no gana permisos nuevos. Test: `supabase/tests/guests.test.sql` (11 paquetes en `npm run db:test`).
+
+### Modo sin conexión (2026-12-03)
+
+- Los datos guardados en el móvil (AsyncStorage) se borran al cerrar sesión o cambiar de cuenta (`SessionCacheGuard`).
+  Antes de este cambio, la caché en memoria tampoco se vaciaba al cerrar sesión: arreglado.
+- No se guardan las búsquedas ni los enlaces firmados de las portadas.
+- `save_expense` acepta el id del móvil (`grant insert (id)`): reusar el id de un gasto ajeno solo provoca un error de
+  clave duplicada; RLS sigue decidiendo qué gastos ves y editas. Test: `offline_expenses.test.sql` (12 paquetes).

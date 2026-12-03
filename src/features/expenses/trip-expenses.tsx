@@ -307,7 +307,11 @@ function ExpenseList({ trip, expenses: all }: { trip: TripSummary; expenses: Exp
               key={expense.id}
               haptic={false}
               accessibilityRole="button"
-              accessibilityLabel={`${expense.description}, ${amount}`}
+              accessibilityLabel={
+                expense.pending
+                  ? `${expense.description}, ${amount}, ${t('offline.pendingExpense')}`
+                  : `${expense.description}, ${amount}`
+              }
               onPress={() =>
                 router.push({
                   pathname: '/trips/[id]/expense',
@@ -328,7 +332,9 @@ function ExpenseList({ trip, expenses: all }: { trip: TripSummary; expenses: Exp
                   {expense.description}
                 </Text>
                 <Text variant="caption" numberOfLines={1}>
-                  {t('expenses.paidByLine', { name: label(expense.paidBy), day })}
+                  {expense.pending
+                    ? t('offline.pendingExpense')
+                    : t('expenses.paidByLine', { name: label(expense.paidBy), day })}
                 </Text>
               </View>
               <View style={styles.right}>

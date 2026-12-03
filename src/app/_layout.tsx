@@ -2,7 +2,7 @@ import '@/i18n';
 
 import { Manrope_400Regular, Manrope_500Medium, Manrope_700Bold } from '@expo-google-fonts/manrope';
 import { Syne_700Bold, Syne_800ExtraBold, useFonts } from '@expo-google-fonts/syne';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -16,6 +16,15 @@ import { PreferencesSync } from '@/features/settings/preferences-sync';
 import { ChatNotifier } from '@/features/chat/chat-notifier';
 import { ChatToast } from '@/features/chat/chat-toast';
 import { RealtimeSync } from '@/features/trips/realtime-sync';
+import { registerOfflineMutations } from '@/features/expenses/use-expenses';
+import { OfflineBanner } from '@/features/offline/offline-banner';
+import { SessionCacheGuard } from '@/features/offline/session-cache-guard';
+import {
+  CACHE_MAX_AGE,
+  createQueryClient,
+  queryPersister,
+  shouldSaveQuery,
+} from '@/lib/query-client';
 import { setupWebViewport } from '@/lib/web-viewport';
 import { colors, isLight } from '@/theme';
 
@@ -35,14 +44,28 @@ export default function RootLayout() {
     Manrope_500Medium,
     Manrope_700Bold,
   });
-  // One QueryClient for the whole app: it holds the cache of server data.
-  const [queryClient] = useState(() => new QueryClient());
+  // One QueryClient for the whole app: it holds the cache of server data, which is also
+  // saved on the phone so the app works without connection.
+  const [queryClient] = useState(() => {
+    const client = createQueryClient();
+    registerOfflineMutations(client);
+    return client;
+  });
 
   if (!fontsLoaded && fontError === null) return null;
 
   return (
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.background }}>
-      <QueryClientProvider client={queryClient}>
+      <PersistQueryClientProvider
+        client={queryClient}
+        persistOptions={{
+          persister: queryPersister,
+          maxAge: CACHE_MAX_AGE,
+          dehydrateOptions: { shouldDehydrateQuery: shouldSaveQuery },
+        }}
+        // Expenses saved without connection before the app was closed are sent now.
+        onSuccess={() => void queryClient.resumePausedMutations()}
+      >
         <AuthProvider>
           <StatusBar style={isLight ? 'dark' : 'light'} />
           <PreferencesSync />
@@ -50,8 +73,10 @@ export default function RootLayout() {
           <ChatNotifier />
           <RootNavigator />
           <ChatToast />
+          <SessionCacheGuard />
+          <OfflineBanner />
         </AuthProvider>
-      </QueryClientProvider>
+      </PersistQueryClientProvider>
     </GestureHandlerRootView>
   );
 }

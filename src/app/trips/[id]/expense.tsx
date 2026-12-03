@@ -1,4 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { onlineManager } from '@tanstack/react-query';
+import { randomUUID } from 'expo-crypto';
 import { CalendarDays, ReceiptText, Trash2, Wallet } from 'lucide-react-native';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -96,21 +98,30 @@ function ExpenseForm({ trip, expense }: { trip: TripSummary; expense?: Expense }
     setErrors(next);
     if (Object.keys(next).length > 0 || !amountMinor || !tripAmount || !rate) return;
 
+    const input = {
+      // Chosen here, so sending it again (offline replay) never creates a second expense.
+      id: expense?.id ?? randomUUID(),
+      tripId: trip.id,
+      blockId: blockId === 'none' ? null : blockId,
+      paidBy,
+      description: cleanDescription.slice(0, 80),
+      amountMinor,
+      currency,
+      tripAmountMinor: tripAmount,
+      rate,
+      splitMode: split.mode,
+      spentOn,
+      shares,
+    };
+    // Without connection the expense is kept on the phone and sent later: close at once.
+    if (!onlineManager.isOnline()) {
+      saveExpense.mutate(input);
+      haptics.success();
+      router.back();
+      return;
+    }
     try {
-      await saveExpense.mutateAsync({
-        id: expense?.id,
-        tripId: trip.id,
-        blockId: blockId === 'none' ? null : blockId,
-        paidBy,
-        description: cleanDescription.slice(0, 80),
-        amountMinor,
-        currency,
-        tripAmountMinor: tripAmount,
-        rate,
-        splitMode: split.mode,
-        spentOn,
-        shares,
-      });
+      await saveExpense.mutateAsync(input);
       haptics.success();
       router.back();
     } catch (error) {

@@ -388,3 +388,13 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
   a ti. Los saldos no cambian.
 - Un invitado nunca puede ser organizador (no puede entrar). Al borrar tu cuenta, tus viajes pasan a alguien con cuenta.
 - Alternativa descartada: una tabla aparte de invitados; obligaba a duplicar toda la lógica de gastos.
+
+## 054 — Funcionar sin conexión
+
+- **Elegido:** TanStack Query guarda en el móvil (AsyncStorage, 7 días) lo que ya se cargó, así que la app abre sin
+  conexión con los últimos viajes, gastos y saldos. NetInfo avisa de si hay conexión (en la web, el propio navegador).
+- Un gasto apuntado sin conexión aparece al momento ("Pendiente de subir") y se envía solo al volver, incluso si se
+  cerró la app: su función está registrada en el cliente (`setMutationDefaults`) y la mutación pausada se guarda.
+- Sin duplicados: el móvil elige el id del gasto y `save_expense` inserta o, si ya existe, reescribe.
+- Al cambiar de usuario (o cerrar sesión) se borra todo lo guardado: en un móvil compartido nadie ve datos de otro.
+- Limitaciones: un gasto en otra moneda necesita un cambio ya cargado antes; borrar o marcar pagado sigue pidiendo conexión.

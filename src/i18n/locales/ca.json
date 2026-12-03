@@ -490,5 +490,14 @@
     "whoHint": "Ja t’havien apuntat en aquest viatge sense compte. Si ets tu, les seves despeses passaran al teu compte.",
     "imGuest": "Soc {{name}}",
     "noneOfThem": "No, cap"
+  },
+  "offline": {
+    "noConnection": "Sense connexió. Pots continuar apuntant despeses.",
+    "waiting_one": "Sense connexió. {{count}} despesa es pujarà quan tornis a tenir connexió.",
+    "waiting_other": "Sense connexió. {{count}} despeses es pujaran quan tornis a tenir connexió.",
+    "sending_one": "Pujant {{count}} despesa…",
+    "sending_other": "Pujant {{count}} despeses…",
+    "pendingExpense": "Pendent de pujar",
+    "failedTitle": "No s'ha pogut pujar una despesa"
   }
 }
