@@ -269,7 +269,11 @@
       "descriptionRequired": "Indiquez ce que vous avez payé.",
       "amountInvalid": "Saisissez un montant valide, par exemple 12,50.",
       "rateUnavailable": "Aucun taux de change disponible. Vérifiez votre connexion."
-    }
+    },
+    "search": "Rechercher une dépense",
+    "filterPaidBy": "Qui a payé",
+    "filterAll": "Tout le monde",
+    "noMatches": "Aucune dépense ne correspond à la recherche."
   },
   "balances": {
     "title": "Soldes",
@@ -419,5 +423,12 @@
     "completeConfirm": "Terminer le voyage",
     "completedBanner": "Voyage terminé",
     "seeHistory": "Voir dans l’historique"
+  },
+  "charts": {
+    "byCategory": "Où est passé l’argent",
+    "noCategory": "Sans bloc",
+    "byDay": "Dépenses par jour",
+    "byDayHint": "Touchez une barre pour voir ce jour.",
+    "busiest": "le jour le plus cher"
   }
 }

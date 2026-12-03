@@ -1,14 +1,25 @@
 import { router } from 'expo-router';
-import { ArrowRight, Check, HandCoins, Plus, ReceiptText, ScanLine } from 'lucide-react-native';
+import {
+  ArrowRight,
+  Check,
+  HandCoins,
+  Plus,
+  ReceiptText,
+  ScanLine,
+  Search,
+} from 'lucide-react-native';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { Avatar } from '@/components/avatar';
 import { Button } from '@/components/button';
+import { ChoiceChips } from '@/components/choice-chips';
 import { ListGroup } from '@/components/list-group';
 import { PressableScale } from '@/components/pressable-scale';
 import { Skeleton, SkeletonBox } from '@/components/skeleton';
 import { Text } from '@/components/text';
+import { TextField } from '@/components/text-field';
 import { useAuth } from '@/features/auth/auth-provider';
 import { CATEGORY_ICONS } from '@/features/trips/category-icons';
 import { mockMe } from '@/features/trips/mock-trips';
@@ -20,6 +31,8 @@ import { formatMoney } from '@/lib/money';
 import { colors, radius, sizes, spacing } from '@/theme';
 
 import { computeBalances, settleUp } from './settle-up';
+import { filterExpenses } from './spending';
+import { SpendingCharts } from './spending-charts';
 import type { Expense } from './types';
 import { useDeleteExpense, useExpenses, useSettleDebt } from './use-expenses';
 
@@ -56,6 +69,7 @@ export function ExpensesSection({ trip }: { trip: TripSummary }) {
       ) : expenses && expenses.length > 0 ? (
         <>
           <Balances trip={trip} expenses={expenses} />
+          <SpendingCharts trip={trip} expenses={expenses} />
           <ExpenseList trip={trip} expenses={expenses} />
         </>
       ) : null}
@@ -184,9 +198,16 @@ function Balances({ trip, expenses }: { trip: TripSummary; expenses: Expense[] }
   );
 }
 
-function ExpenseList({ trip, expenses }: { trip: TripSummary; expenses: Expense[] }) {
+/** From this many expenses on, the list gets a search box and a "who paid" filter. */
+const FILTER_FROM = 4;
+
+function ExpenseList({ trip, expenses: all }: { trip: TripSummary; expenses: Expense[] }) {
   const { t, i18n } = useTranslation();
   const { label } = usePeople(trip);
+  const [query, setQuery] = useState('');
+  const [paidBy, setPaidBy] = useState('all');
+  const expenses = filterExpenses(all, { query, paidBy: paidBy === 'all' ? null : paidBy });
+  const payers = [...new Set(all.map((expense) => expense.paidBy))];
   const remove = useDeleteExpense();
 
   const undoPayment = async (expense: Expense) => {
@@ -207,90 +228,128 @@ function ExpenseList({ trip, expenses }: { trip: TripSummary; expenses: Expense[
   });
 
   return (
-    <ListGroup title={t('expenses.title', { count: expenses.length })}>
-      {expenses.map((expense) => {
-        const block = expense.blockId ? blocks.get(expense.blockId) : undefined;
-        const Icon = block ? CATEGORY_ICONS[block.category] : ReceiptText;
-        const amount = formatMoney(expense.tripAmountMinor, trip.currency, locale);
-        const day = dayFormat.format(new Date(`${expense.spentOn}T00:00:00Z`));
+    <>
+      {all.length >= FILTER_FROM ? (
+        <View style={styles.filters}>
+          <TextField
+            label={t('expenses.search')}
+            icon={Search}
+            value={query}
+            onChangeText={setQuery}
+            autoCorrect={false}
+            returnKeyType="search"
+            clearButtonMode="while-editing"
+          />
+          {payers.length > 1 ? (
+            <ChoiceChips
+              accessibilityLabel={t('expenses.filterPaidBy')}
+              value={paidBy}
+              onChange={setPaidBy}
+              options={[
+                { value: 'all', label: t('expenses.filterAll') },
+                ...payers.map((id) => ({ value: id, label: label(id) })),
+              ]}
+            />
+          ) : null}
+        </View>
+      ) : null}
+      <ListGroup title={t('expenses.title', { count: expenses.length })}>
+        {expenses.length === 0 ? (
+          <View style={styles.row}>
+            <Text variant="body" color={colors.textSecondary}>
+              {t('expenses.noMatches')}
+            </Text>
+          </View>
+        ) : null}
+        {expenses.map((expense) => {
+          const block = expense.blockId ? blocks.get(expense.blockId) : undefined;
+          const Icon = block ? CATEGORY_ICONS[block.category] : ReceiptText;
+          const amount = formatMoney(expense.tripAmountMinor, trip.currency, locale);
+          const day = dayFormat.format(new Date(`${expense.spentOn}T00:00:00Z`));
 
-        if (expense.kind === 'settlement') {
-          const receiver = expense.shares[0]?.userId ?? '';
-          const line = t('balances.settlementLine', {
-            from: label(expense.paidBy),
-            to: label(receiver),
-          });
+          if (expense.kind === 'settlement') {
+            const receiver = expense.shares[0]?.userId ?? '';
+            const line = t('balances.settlementLine', {
+              from: label(expense.paidBy),
+              to: label(receiver),
+            });
+            return (
+              <PressableScale
+                key={expense.id}
+                haptic={false}
+                accessibilityRole="button"
+                accessibilityLabel={`${line}, ${amount}. ${t('balances.undoHint')}`}
+                onPress={() => void undoPayment(expense)}
+                style={styles.row}
+              >
+                <View style={[styles.iconCircle, styles.paidCircle]}>
+                  <HandCoins
+                    size={sizes.icon.sm}
+                    color={colors.route}
+                    strokeWidth={sizes.iconStroke}
+                  />
+                </View>
+                <View style={styles.flex}>
+                  <Text variant="bodyStrong" numberOfLines={1} color={colors.route}>
+                    {line}
+                  </Text>
+                  <Text variant="caption">{day}</Text>
+                </View>
+                <Text variant="bodyStrong" color={colors.route}>
+                  {amount}
+                </Text>
+              </PressableScale>
+            );
+          }
+
           return (
             <PressableScale
               key={expense.id}
               haptic={false}
               accessibilityRole="button"
-              accessibilityLabel={`${line}, ${amount}. ${t('balances.undoHint')}`}
-              onPress={() => void undoPayment(expense)}
+              accessibilityLabel={`${expense.description}, ${amount}`}
+              onPress={() =>
+                router.push({
+                  pathname: '/trips/[id]/expense',
+                  params: { id: trip.id, expenseId: expense.id },
+                })
+              }
               style={styles.row}
             >
-              <View style={[styles.iconCircle, styles.paidCircle]}>
-                <HandCoins
+              <View style={styles.iconCircle}>
+                <Icon
                   size={sizes.icon.sm}
-                  color={colors.route}
+                  color={colors.accentText}
                   strokeWidth={sizes.iconStroke}
                 />
               </View>
               <View style={styles.flex}>
-                <Text variant="bodyStrong" numberOfLines={1} color={colors.route}>
-                  {line}
+                <Text variant="bodyStrong" numberOfLines={1}>
+                  {expense.description}
                 </Text>
-                <Text variant="caption">{day}</Text>
+                <Text variant="caption" numberOfLines={1}>
+                  {t('expenses.paidByLine', { name: label(expense.paidBy), day })}
+                </Text>
               </View>
-              <Text variant="bodyStrong" color={colors.route}>
-                {amount}
-              </Text>
+              <View style={styles.right}>
+                <Text variant="bodyStrong">{amount}</Text>
+                {expense.currency !== trip.currency ? (
+                  <Text variant="caption">
+                    {formatMoney(expense.amountMinor, expense.currency, locale)}
+                  </Text>
+                ) : null}
+              </View>
             </PressableScale>
           );
-        }
-
-        return (
-          <PressableScale
-            key={expense.id}
-            haptic={false}
-            accessibilityRole="button"
-            accessibilityLabel={`${expense.description}, ${amount}`}
-            onPress={() =>
-              router.push({
-                pathname: '/trips/[id]/expense',
-                params: { id: trip.id, expenseId: expense.id },
-              })
-            }
-            style={styles.row}
-          >
-            <View style={styles.iconCircle}>
-              <Icon size={sizes.icon.sm} color={colors.accentText} strokeWidth={sizes.iconStroke} />
-            </View>
-            <View style={styles.flex}>
-              <Text variant="bodyStrong" numberOfLines={1}>
-                {expense.description}
-              </Text>
-              <Text variant="caption" numberOfLines={1}>
-                {t('expenses.paidByLine', { name: label(expense.paidBy), day })}
-              </Text>
-            </View>
-            <View style={styles.right}>
-              <Text variant="bodyStrong">{amount}</Text>
-              {expense.currency !== trip.currency ? (
-                <Text variant="caption">
-                  {formatMoney(expense.amountMinor, expense.currency, locale)}
-                </Text>
-              ) : null}
-            </View>
-          </PressableScale>
-        );
-      })}
-    </ListGroup>
+        })}
+      </ListGroup>
+    </>
   );
 }
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
+  filters: { gap: spacing.sm },
   actions: { flexDirection: 'row', gap: spacing.sm },
   row: {
     flexDirection: 'row',

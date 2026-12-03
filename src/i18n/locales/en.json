@@ -269,7 +269,11 @@
       "descriptionRequired": "Say what you paid for.",
       "amountInvalid": "Enter a valid amount, for example 12.50.",
       "rateUnavailable": "No exchange rate available right now. Check your connection."
-    }
+    },
+    "search": "Search an expense",
+    "filterPaidBy": "Who paid",
+    "filterAll": "Everyone",
+    "noMatches": "No expense matches the search."
   },
   "balances": {
     "title": "Balances",
@@ -419,5 +423,12 @@
     "completeConfirm": "Complete trip",
     "completedBanner": "Trip completed",
     "seeHistory": "See it in the history"
+  },
+  "charts": {
+    "byCategory": "What the money went on",
+    "noCategory": "No block",
+    "byDay": "Spending per day",
+    "byDayHint": "Tap a bar to see that day.",
+    "busiest": "the biggest day"
   }
 }

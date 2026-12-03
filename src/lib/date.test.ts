@@ -1,6 +1,14 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { addMonths, daysBetween, formatDateRange, monthGrid, monthOf, weekdayNames } from './date';
+import {
+  addDays,
+  addMonths,
+  daysBetween,
+  formatDateRange,
+  monthGrid,
+  monthOf,
+  weekdayNames,
+} from './date';
 
 describe('formatDateRange', () => {
   it('shows the month once when both days share it', () => {
@@ -41,5 +49,12 @@ describe('calendar helpers', () => {
   it('counts days and names weekdays', () => {
     expect(daysBetween('2027-03-12', '2027-03-16')).toBe(4);
     expect(weekdayNames('en')).toEqual(['M', 'T', 'W', 'T', 'F', 'S', 'S']);
+  });
+});
+
+describe('addDays', () => {
+  it('moves across months and years', () => {
+    expect(addDays('2027-02-27', 2)).toBe('2027-03-01');
+    expect(addDays('2027-01-01', -1)).toBe('2026-12-31');
   });
 });

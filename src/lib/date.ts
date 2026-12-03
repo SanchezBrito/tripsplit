@@ -87,3 +87,8 @@ export function weekdayNames(locale: string): string[] {
   // 2024-01-01 was a Monday.
   return Array.from({ length: 7 }, (_, i) => format.format(new Date(Date.UTC(2024, 0, 1 + i))));
 }
+
+/** The calendar day `count` days after `isoDay` (negative goes back). */
+export function addDays(isoDay: string, count: number): string {
+  return toDay(new Date(parseDay(isoDay).getTime() + count * 86_400_000));
+}

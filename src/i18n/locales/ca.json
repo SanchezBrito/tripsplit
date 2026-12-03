@@ -269,7 +269,11 @@
       "descriptionRequired": "Escriu què heu pagat.",
       "amountInvalid": "Escriu un import vàlid, per exemple 12,50.",
       "rateUnavailable": "Ara no hi ha tipus de canvi disponible. Revisa la connexió."
-    }
+    },
+    "search": "Cerca una despesa",
+    "filterPaidBy": "Qui va pagar",
+    "filterAll": "Tothom",
+    "noMatches": "Cap despesa coincideix amb la cerca."
   },
   "balances": {
     "title": "Saldos",
@@ -419,5 +423,12 @@
     "completeConfirm": "Completa el viatge",
     "completedBanner": "Viatge completat",
     "seeHistory": "Veure-ho a l’historial"
+  },
+  "charts": {
+    "byCategory": "En què s’ha gastat",
+    "noCategory": "Sense bloc",
+    "byDay": "Despesa per dia",
+    "byDayHint": "Toca una barra per veure aquell dia.",
+    "busiest": "el dia de més despesa"
   }
 }

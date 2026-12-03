@@ -269,7 +269,11 @@
       "descriptionRequired": "Escribe qué habéis pagado.",
       "amountInvalid": "Escribe un importe válido, por ejemplo 12,50.",
       "rateUnavailable": "No hay tipo de cambio disponible ahora. Revisa tu conexión."
-    }
+    },
+    "search": "Buscar un gasto",
+    "filterPaidBy": "Quién pagó",
+    "filterAll": "Todos",
+    "noMatches": "Ningún gasto coincide con la búsqueda."
   },
   "balances": {
     "title": "Saldos",
@@ -419,5 +423,12 @@
     "completeConfirm": "Completar viaje",
     "completedBanner": "Viaje completado",
     "seeHistory": "Ver en el historial"
+  },
+  "charts": {
+    "byCategory": "En qué se ha gastado",
+    "noCategory": "Sin bloque",
+    "byDay": "Gasto por día",
+    "byDayHint": "Toca una barra para ver ese día.",
+    "busiest": "el día de más gasto"
   }
 }
