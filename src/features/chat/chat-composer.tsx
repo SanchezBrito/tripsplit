@@ -1,6 +1,6 @@
 import { Check, Pencil, Reply, SendHorizontal, X } from 'lucide-react-native';
 import { useState } from 'react';
-import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown, FadeOut } from 'react-native-reanimated';
 
@@ -11,8 +11,6 @@ import { colors, fonts, motion, radius, sizes, spacing, typography } from '@/the
 
 type Props = {
   onSend: (text: string) => void;
-  /** Ready-made phrases about money, one tap to send. */
-  quickReplies?: string[];
   /** Answering a message: shown above the field, with a cancel button. */
   replyingTo?: { author: string; body: string } | null;
   onCancelReply?: () => void;
@@ -23,10 +21,9 @@ type Props = {
 
 const MAX_LENGTH = 500;
 
-/** Text field + send button, with quick replies, and reply / edit banners. */
+/** Text field + send button, with reply / edit banners. */
 export function ChatComposer({
   onSend,
-  quickReplies = [],
   replyingTo = null,
   onCancelReply,
   editing = null,
@@ -89,26 +86,6 @@ export function ChatComposer({
             <X size={sizes.icon.sm} color={colors.textSecondary} strokeWidth={sizes.iconStroke} />
           </PressableScale>
         </Animated.View>
-      ) : quickReplies.length > 0 ? (
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          keyboardShouldPersistTaps="handled"
-          contentContainerStyle={styles.quickRow}
-        >
-          {quickReplies.map((reply) => (
-            <PressableScale
-              key={reply}
-              haptic="select"
-              accessibilityRole="button"
-              accessibilityLabel={t('chat.sendQuick', { text: reply })}
-              onPress={() => send(reply)}
-              style={styles.quick}
-            >
-              <Text variant="captionStrong">{reply}</Text>
-            </PressableScale>
-          ))}
-        </ScrollView>
       ) : null}
 
       <View style={styles.bar}>
@@ -152,15 +129,6 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     padding: spacing.sm,
     borderRadius: radius.md,
-    backgroundColor: colors.glass,
-    borderWidth: 1,
-    borderColor: colors.glassBorder,
-  },
-  quickRow: { gap: spacing.sm },
-  quick: {
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-    borderRadius: radius.full,
     backgroundColor: colors.glass,
     borderWidth: 1,
     borderColor: colors.glassBorder,

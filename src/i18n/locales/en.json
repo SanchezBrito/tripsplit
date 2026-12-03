@@ -316,18 +316,11 @@
     "open": "Open the group chat",
     "placeholder": "Message the group…",
     "send": "Send",
-    "sendQuick": "Send: {{text}}",
     "empty": "No messages yet. Talk about the budget here without switching apps.",
     "previewEmpty": "Nobody has written yet.",
     "deleteTitle": "Unsend message?",
     "deleteBody": "It will disappear for the whole group.",
     "deleteConfirm": "Unsend",
-    "quick": {
-      "budget": "Shall we raise the budget?",
-      "paid": "I've paid my share",
-      "next": "Who pays next?",
-      "balances": "Check the balances"
-    },
     "unread_one": "{{count}} unread message",
     "unread_other": "{{count}} unread messages",
     "toastLabel": "New message from {{author}} in {{trip}}: {{body}}. Tap to open the chat.",

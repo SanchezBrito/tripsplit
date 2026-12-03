@@ -8,19 +8,19 @@ export type Reaction = (typeof REACTIONS)[number];
 export const QUICK_REACTION: Reaction = '❤️';
 
 /**
- * Chat themes, shared by everyone in the trip (like Instagram). Each one paints the chat
- * background and both kinds of bubble; text colors are derived so they always read.
- * Keys must match the check in the database.
+ * Chat themes, shared by everyone in the trip (like Instagram). A theme only colors MY
+ * bubbles: the background and the others' bubbles follow the app theme, so the chat
+ * always matches the rest of the app. Keys must match the check in the database.
  */
 const THEMES = {
-  classic: { background: null, mine: null, theirs: null },
-  sunset: { background: '#2A1B2E', mine: '#FF7A59', theirs: '#3C2A40' },
-  ocean: { background: '#0E2A3A', mine: '#2BB3C0', theirs: '#173D52' },
-  forest: { background: '#15261D', mine: '#5BBE7A', theirs: '#22382B' },
-  berry: { background: '#2B1426', mine: '#E2558E', theirs: '#3D1F37' },
-  sand: { background: '#F6EEE2', mine: '#D98A3D', theirs: '#FFFFFF' },
-  neon: { background: '#0D0D12', mine: '#C6FF3D', theirs: '#1E1E28' },
-  mono: { background: '#F2F2F2', mine: '#1F1F1F', theirs: '#FFFFFF' },
+  classic: null,
+  sunset: '#FF7A59',
+  ocean: '#2BB3C0',
+  forest: '#4CAF6E',
+  berry: '#E2558E',
+  sand: '#D98A3D',
+  neon: '#B6F23D',
+  mono: '#2B2B2B',
 } as const;
 
 export type ChatThemeKey = keyof typeof THEMES;
@@ -36,25 +36,19 @@ export type ChatColors = {
   meta: string;
 };
 
-/**
- * Colors of a chat theme. "classic" follows the app theme (`app`), so it changes with the
- * user's template; the others look the same for everyone.
- */
+/** Colors of a chat theme. "classic" uses the app's main color for my bubbles. */
 export function chatColors(
   key: ChatThemeKey,
   app: { background: string; accent: string; surface: string; textSecondary: string },
 ): ChatColors {
-  const theme = THEMES[key];
-  const background = theme.background ?? app.background;
-  const mine = theme.mine ?? app.accent;
-  const theirs = theme.theirs ?? app.surface;
+  const mine = THEMES[key] ?? app.accent;
   return {
-    background,
+    background: app.background,
     mine,
     onMine: textOn(mine),
-    theirs,
-    onTheirs: textOn(theirs),
-    meta: theme.background ? textOn(background) : app.textSecondary,
+    theirs: app.surface,
+    onTheirs: textOn(app.surface),
+    meta: app.textSecondary,
   };
 }
 

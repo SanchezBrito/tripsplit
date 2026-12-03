@@ -316,18 +316,11 @@
     "open": "Obre el xat del grup",
     "placeholder": "Escriu al grup…",
     "send": "Envia",
-    "sendQuick": "Envia: {{text}}",
     "empty": "Encara no hi ha missatges. Comenteu aquí el pressupost sense canviar d’app.",
     "previewEmpty": "Ningú no ha escrit encara.",
     "deleteTitle": "Vols desfer l'enviament?",
     "deleteBody": "El missatge desapareixerà per a tot el grup.",
     "deleteConfirm": "Desfés l'enviament",
-    "quick": {
-      "budget": "Pugem el pressupost?",
-      "paid": "Ja he pagat la meva part",
-      "next": "Qui paga la propera?",
-      "balances": "Mireu els saldos"
-    },
     "unread_one": "{{count}} missatge sense llegir",
     "unread_other": "{{count}} missatges sense llegir",
     "toastLabel": "Missatge nou de {{author}} a {{trip}}: {{body}}. Toca per obrir el xat.",

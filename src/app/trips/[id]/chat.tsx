@@ -1,13 +1,13 @@
 import * as Clipboard from 'expo-clipboard';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { MessagesSquare, Palette } from 'lucide-react-native';
+import { ChevronLeft, MessagesSquare, Palette } from 'lucide-react-native';
 import { useCallback, useEffect, useState } from 'react';
 import { FlatList, KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { IconButton } from '@/components/icon-button';
-import { ScreenHeader } from '@/components/screen-header';
+import { AvatarStack } from '@/components/avatar';
 import { Skeleton, SkeletonBox } from '@/components/skeleton';
 import { Text } from '@/components/text';
 import { useAuth } from '@/features/auth/auth-provider';
@@ -123,25 +123,31 @@ export default function ChatScreen() {
         style={styles.flex}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
-        <View style={styles.header}>
-          <ScreenHeader
-            title={t('chat.title')}
-            dismiss="back"
-            dismissLabel={t('trip.back')}
-            onDismiss={() => router.back()}
-            actions={
-              <IconButton
-                icon={Palette}
-                accessibilityLabel={t('chat.themeTitle')}
-                onPress={() => setThemeOpen(true)}
-              />
-            }
+        {/* Slim bar: back, who is in the group, and the chat theme. */}
+        <View style={styles.bar}>
+          <IconButton
+            icon={ChevronLeft}
+            accessibilityLabel={t('trip.back')}
+            onPress={() => router.back()}
           />
-          {trip ? (
-            <Text variant="caption" color={palette.meta} numberOfLines={1}>
-              {trip.name} · {t('trip.people', { count: trip.members.length })}
-            </Text>
-          ) : null}
+          <View style={styles.barTitle} accessible accessibilityRole="header">
+            {trip ? <AvatarStack people={trip.members} /> : null}
+            <View style={styles.flexShrink}>
+              <Text variant="bodyStrong" numberOfLines={1}>
+                {trip?.name ?? t('chat.title')}
+              </Text>
+              {trip ? (
+                <Text variant="caption" numberOfLines={1}>
+                  {trip.members.map((member) => nameOf(member.id)).join(', ')}
+                </Text>
+              ) : null}
+            </View>
+          </View>
+          <IconButton
+            icon={Palette}
+            accessibilityLabel={t('chat.themeTitle')}
+            onPress={() => setThemeOpen(true)}
+          />
         </View>
 
         {isPending ? (
@@ -199,12 +205,6 @@ export default function ChatScreen() {
             onCancelReply={() => setReplyTo(null)}
             editing={editing ? { body: editing.body } : null}
             onCancelEdit={() => setEditing(null)}
-            quickReplies={[
-              t('chat.quick.budget'),
-              t('chat.quick.paid'),
-              t('chat.quick.next'),
-              t('chat.quick.balances'),
-            ]}
           />
         </View>
       </KeyboardAvoidingView>
@@ -251,7 +251,17 @@ export default function ChatScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   flex: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' },
-  header: { paddingHorizontal: screenPadding, paddingTop: spacing.md, gap: spacing.xs },
+  bar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: colors.glassBorder,
+  },
+  barTitle: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  flexShrink: { flexShrink: 1 },
   loading: { padding: screenPadding, gap: spacing.md },
   list: { flexGrow: 1, paddingHorizontal: screenPadding, paddingVertical: spacing.md },
   empty: {

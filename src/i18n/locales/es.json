@@ -316,18 +316,11 @@
     "open": "Abrir el chat del grupo",
     "placeholder": "Escribe al grupo…",
     "send": "Enviar",
-    "sendQuick": "Enviar: {{text}}",
     "empty": "Aún no hay mensajes. Comentad aquí el presupuesto sin cambiar de app.",
     "previewEmpty": "Nadie ha escrito todavía.",
     "deleteTitle": "¿Deshacer el envío?",
     "deleteBody": "El mensaje desaparecerá para todo el grupo.",
     "deleteConfirm": "Deshacer envío",
-    "quick": {
-      "budget": "¿Subimos el presupuesto?",
-      "paid": "Ya he pagado mi parte",
-      "next": "¿Quién paga la próxima?",
-      "balances": "Mirad los saldos"
-    },
     "unread_one": "{{count}} mensaje sin leer",
     "unread_other": "{{count}} mensajes sin leer",
     "toastLabel": "Mensaje nuevo de {{author}} en {{trip}}: {{body}}. Toca para abrir el chat.",

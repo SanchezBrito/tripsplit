@@ -21,7 +21,7 @@ import { PressableScale } from '@/components/pressable-scale';
 import { Text } from '@/components/text';
 import type { Person } from '@/features/trips/types';
 import { haptics } from '@/lib/haptics';
-import { motion, radius, sizes, spacing } from '@/theme';
+import { colors, motion, radius, sizes, spacing } from '@/theme';
 
 import type { ChatMessage } from './api';
 import { groupReactions, QUICK_REACTION, type ChatColors, type Reaction } from './chat-themes';
@@ -226,7 +226,11 @@ const styles = StyleSheet.create({
     borderCurve: 'continuous',
   },
   mine: { borderBottomRightRadius: radius.xs },
-  theirs: { borderBottomLeftRadius: radius.xs },
+  theirs: {
+    borderBottomLeftRadius: radius.xs,
+    borderWidth: StyleSheet.hairlineWidth * 2,
+    borderColor: colors.glassBorder,
+  },
   pending: { opacity: 0.6 },
   author: { marginBottom: 2 },
   quote: {
