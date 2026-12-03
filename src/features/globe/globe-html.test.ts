@@ -5,6 +5,7 @@ import {
   buildGlobeHtml,
   DEFAULT_ALTITUDE,
   GLOBE_GL,
+  isCountryCode,
   isValidCoordinate,
   toScriptJson,
 } from './globe-html';
@@ -95,6 +96,21 @@ describe('globe behaviour', () => {
     // Swipes over the globe scroll the screen.
     expect(html).toContain("touchAction = 'pan-y'");
     expect(html).toContain('startTour(TOUR_FIRST_STOP_MS)');
+  });
+});
+
+describe('roulette spin', () => {
+  it('only accepts two-letter country codes', () => {
+    expect(isCountryCode('PT')).toBe(true);
+    expect(isCountryCode("PT'); alert(1); ('")).toBe(false);
+    expect(isCountryCode('pt')).toBe(false);
+  });
+
+  it('can spin to a country, light it in stamp ink and say when it is done', () => {
+    const html = buildGlobeHtml({ ...base, points: [], stamp: '#D7385E' });
+    expect(html).toContain('spinTo: spinTo');
+    expect(html).toContain("notify('tripsplit-spin-done')");
+    expect(html).toContain('"stamp":"#D7385E"');
   });
 });
 

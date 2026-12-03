@@ -17,10 +17,12 @@ type Props = {
   day: string;
   locale: string;
   width: number;
+  /** Hand-stamped tilt (default). Off when the tilt is animated from outside. */
+  tilted?: boolean;
 };
 
 /** A passport stamp: double ink border, flag, country and date. */
-export function Stamp({ iso, day, locale, width }: Props) {
+export function Stamp({ iso, day, locale, width, tilted = true }: Props) {
   const name = countryName(iso, locale);
   const date = new Intl.DateTimeFormat(locale, {
     timeZone: 'UTC',
@@ -31,7 +33,11 @@ export function Stamp({ iso, day, locale, width }: Props) {
 
   return (
     <View
-      style={[styles.outer, { width, transform: [{ rotate: `${stampTilt(iso)}deg` }] }]}
+      style={[
+        styles.outer,
+        { width },
+        tilted ? { transform: [{ rotate: `${stampTilt(iso)}deg` }] } : null,
+      ]}
       accessible
       accessibilityLabel={`${name}, ${date}`}
     >

@@ -754,6 +754,19 @@
         "title": "Comptes justes",
         "body": "Termine un voyage sans dépasser le budget"
       }
+    },
+    "ceremony": {
+      "completed": "Voyage terminé",
+      "globeLabel": "Le globe tourne jusqu’à {{country}}",
+      "spinning": "Recherche de ta destination sur la carte…",
+      "newCountry": "Nouveau pays dans ton passeport : {{country}} !",
+      "backAgain": "De retour en {{country}} : nouveau tampon de voyage",
+      "levelUp": "Tu passes {{level}} !",
+      "seePassport": "Voir mon passeport"
+    },
+    "newStamp": "Nouveau tampon ! Touche pour le voir",
+    "share": {
+      "button": "Partager"
     }
   }
 }

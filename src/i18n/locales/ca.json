@@ -754,6 +754,19 @@
         "title": "Comptes clars",
         "body": "Acaba un viatge sense passar-vos del pressupost"
       }
+    },
+    "ceremony": {
+      "completed": "Viatge finalitzat",
+      "globeLabel": "La bola gira fins a {{country}}",
+      "spinning": "Buscant la teva destinació al mapa…",
+      "newCountry": "Nou país al teu passaport: {{country}}!",
+      "backAgain": "Un altre cop a {{country}}: nou segell de viatge",
+      "levelUp": "Puges a {{level}}!",
+      "seePassport": "Veure el meu passaport"
+    },
+    "newStamp": "Segell nou! Toca per veure’l",
+    "share": {
+      "button": "Comparteix"
     }
   }
 }

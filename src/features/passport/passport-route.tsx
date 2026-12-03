@@ -1,6 +1,37 @@
-import { PassportScreen } from './passport-screen';
+import { router, useLocalSearchParams } from 'expo-router';
+import { StyleSheet, View } from 'react-native';
 
-/** /passport: the screen plus (later steps) ranking, sharing and the stamp ceremony. */
+import { colors } from '@/theme';
+
+import { PassportScreen } from './passport-screen';
+import { StampCeremony } from './stamp-ceremony';
+import { useNewStamps } from './use-new-stamps';
+import { usePassport } from './use-passport';
+
+/**
+ * /passport. With ?stamp=<trip id> (a trip just completed), the stamp ceremony plays
+ * on top first; closing it leaves you on the passport with the new stamp.
+ */
 export function PassportRoute() {
-  return <PassportScreen />;
+  const { stamp } = useLocalSearchParams<{ stamp?: string }>();
+  const { completed, trips } = usePassport();
+  const { markStamped } = useNewStamps();
+  // Only a trip of mine that really is completed can be stamped.
+  const trip = stamp ? completed.find((candidate) => candidate.id === stamp) : undefined;
+
+  const finish = () => {
+    if (trip) markStamped(trip.id);
+    router.setParams({ stamp: undefined });
+  };
+
+  return (
+    <View style={styles.screen}>
+      <PassportScreen />
+      {trip ? <StampCeremony key={trip.id} trip={trip} trips={trips} onClose={finish} /> : null}
+    </View>
+  );
 }
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: colors.background },
+});

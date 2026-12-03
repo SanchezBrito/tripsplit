@@ -754,6 +754,19 @@
         "title": "Cuentas claras",
         "body": "Acaba un viaje sin pasaros del presupuesto"
       }
+    },
+    "ceremony": {
+      "completed": "Viaje finalizado",
+      "globeLabel": "La bola gira hasta {{country}}",
+      "spinning": "Buscando tu destino en el mapa…",
+      "newCountry": "¡Nuevo país en tu pasaporte: {{country}}!",
+      "backAgain": "Otra vez en {{country}}: nuevo sello de viaje",
+      "levelUp": "¡Subes a {{level}}!",
+      "seePassport": "Ver mi pasaporte"
+    },
+    "newStamp": "¡Sello nuevo! Toca para verlo",
+    "share": {
+      "button": "Compartir"
     }
   }
 }

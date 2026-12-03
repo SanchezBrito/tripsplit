@@ -754,6 +754,19 @@
         "title": "On budget",
         "body": "Finish a trip without going over budget"
       }
+    },
+    "ceremony": {
+      "completed": "Trip completed",
+      "globeLabel": "The globe spins to {{country}}",
+      "spinning": "Finding your destination on the map…",
+      "newCountry": "New country in your passport: {{country}}!",
+      "backAgain": "Back in {{country}}: a new trip stamp",
+      "levelUp": "You are now a {{level}}!",
+      "seePassport": "See my passport"
+    },
+    "newStamp": "New stamp! Tap to see it",
+    "share": {
+      "button": "Share"
     }
   }
 }

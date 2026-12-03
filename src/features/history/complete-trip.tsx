@@ -35,7 +35,8 @@ export function CompleteTripButton({ trip }: { trip: TripSummary }) {
       {
         onSuccess: () => {
           haptics.success();
-          router.replace('/history');
+          // The stamp ceremony: the globe spins to the country and stamps the passport.
+          router.replace({ pathname: '/passport', params: { stamp: trip.id } });
         },
         onError: (error) =>
           showMessage(

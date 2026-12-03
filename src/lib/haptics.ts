@@ -16,6 +16,10 @@ export const haptics = {
   press: () => {
     if (enabled) void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
   },
+  /** A heavy thud: a passport stamp landing. */
+  stamp: () => {
+    if (enabled) void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {});
+  },
   /** Selection change: pickers, language switch. */
   select: () => {
     if (enabled) void Haptics.selectionAsync().catch(() => {});

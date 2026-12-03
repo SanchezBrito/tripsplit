@@ -4,7 +4,7 @@ import { useReducedMotion } from 'react-native-reanimated';
 
 import { colors, motion } from '@/theme';
 
-import { buildGlobeHtml, cleanPoints, isValidCoordinate } from './globe-html';
+import { buildGlobeHtml, cleanPoints, isCountryCode, isValidCoordinate } from './globe-html';
 import { GlobeShell } from './globe-shell';
 import type { GlobeProps } from './globe';
 
@@ -20,6 +20,8 @@ export function Globe({
   altitude,
   onPointPress,
   paused = false,
+  spin,
+  onSpinDone,
   accessibilityLabel,
 }: GlobeProps) {
   const reduceMotion = useReducedMotion();
@@ -40,6 +42,7 @@ export function Globe({
         border: colors.globe.border,
         flightMs: motion.duration.flight,
         route: colors.route,
+        stamp: colors.stamp,
         reduceMotion,
       }),
     [initialPoints, initialAltitude, reduceMotion],
@@ -48,12 +51,14 @@ export function Globe({
   // Latest values for the message listener, which is registered only once.
   const pointIds = useRef<string[]>([]);
   const pressRef = useRef(onPointPress);
+  const spinDoneRef = useRef(onSpinDone);
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
       // Only trust messages coming from our own iframe.
       if (event.source !== frame.current?.contentWindow) return;
       if (event.data === 'tripsplit-globe-ready') setReady(true);
+      else if (event.data === 'tripsplit-spin-done') spinDoneRef.current?.();
       else if (typeof event.data === 'string' && event.data.startsWith('tripsplit-point:')) {
         const id = event.data.slice('tripsplit-point:'.length);
         if (pointIds.current.includes(id)) pressRef.current?.(id);
@@ -83,6 +88,16 @@ export function Globe({
     if (!isValidCoordinate(focus.lat, focus.lng)) return;
     frame.current?.contentWindow?.postMessage({ type: 'flyTo', ...focus }, '*');
   }, [focus, ready]);
+
+  useEffect(() => {
+    spinDoneRef.current = onSpinDone;
+  }, [onSpinDone]);
+
+  useEffect(() => {
+    if (!ready || !spin) return;
+    if (!isValidCoordinate(spin.lat, spin.lng) || !isCountryCode(spin.iso)) return;
+    frame.current?.contentWindow?.postMessage({ type: 'spinTo', ...spin }, '*');
+  }, [spin, ready]);
 
   const pointsJson = JSON.stringify(cleanPoints(points));
   useEffect(() => {

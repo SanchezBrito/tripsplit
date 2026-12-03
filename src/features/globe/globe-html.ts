@@ -42,7 +42,14 @@ export type GlobeHtmlConfig = {
   route: string;
   /** System "reduce motion": no auto-rotation, no flights, no moving dashes. */
   reduceMotion: boolean;
+  /** Ink of the passport stamp: the country lit up at the end of a spin. */
+  stamp?: string;
 };
+
+/** Only ISO codes (two capital letters) ever reach the page. */
+export function isCountryCode(value: string): boolean {
+  return /^[A-Z]{2}$/.test(value);
+}
 
 export function isValidCoordinate(lat: number, lng: number): boolean {
   return (
@@ -85,6 +92,7 @@ export function buildGlobeHtml(config: GlobeHtmlConfig): string {
     countries: COUNTRIES,
     // "255, 181, 71": the accent as RGB numbers, for the fading rings.
     ringRgb: hexToRgb(config.accent),
+    stamp: config.stamp ?? config.accent,
   };
 
   return `<!doctype html>
@@ -124,6 +132,9 @@ export function buildGlobeHtml(config: GlobeHtmlConfig): string {
     return arcs;
   }
 
+  // Country lit up in stamp ink at the end of a spin (spinTo), or null.
+  var highlighted = null;
+
   var el = document.getElementById('globe');
   var world = new Globe(el, { rendererConfig: { antialias: true, alpha: true } })
     .width(window.innerWidth)
@@ -133,10 +144,10 @@ export function buildGlobeHtml(config: GlobeHtmlConfig): string {
     .polygonsData(config.countries.map(function (country) {
       return { iso: country.iso, geometry: { type: 'Polygon', coordinates: country.rings } };
     }))
-    .polygonCapColor(function () { return config.land; })
+    .polygonCapColor(function (d) { return d.iso === highlighted ? config.stamp : config.land; })
     .polygonSideColor(function () { return 'rgba(0,0,0,0)'; })
     .polygonStrokeColor(function () { return config.border; })
-    .polygonAltitude(0.006)
+    .polygonAltitude(function (d) { return d.iso === highlighted ? 0.035 : 0.006; })
     .polygonsTransitionDuration(0)
     .showAtmosphere(true)
     .atmosphereColor(config.atmosphere)
@@ -306,10 +317,62 @@ export function buildGlobeHtml(config: GlobeHtmlConfig): string {
     }
   }
 
+  // ---------------------------------------------------------------------------
+  // Roulette (completing a trip): two fast turns that slow down and stop on the trip's
+  // country, which then rises in stamp ink. Tells the app when it is done.
+  // ---------------------------------------------------------------------------
+  var SPIN_MS = 3400;
+  var SPIN_TURNS = 2;
+
+  function light(iso) {
+    highlighted = iso;
+    world.polygonsTransitionDuration(config.reduceMotion ? 0 : 700);
+    // Setting the accessors again makes globe.gl repaint the countries.
+    world
+      .polygonCapColor(function (d) { return d.iso === highlighted ? config.stamp : config.land; })
+      .polygonAltitude(function (d) { return d.iso === highlighted ? 0.035 : 0.006; });
+  }
+
+  function spinTo(lat, lng, iso) {
+    if (!isCoordinate(lat, lng)) return;
+    stopTour();
+    var country = typeof iso === 'string' && /^[A-Z]{2}$/.test(iso) ? iso : null;
+    function done() {
+      light(country);
+      notify('tripsplit-spin-done');
+    }
+    if (config.reduceMotion) {
+      world.pointOfView({ lat: lat, lng: lng, altitude: FOCUS_ALTITUDE }, 0);
+      done();
+      return;
+    }
+    var start = world.pointOfView();
+    // Always spin the same way (eastward), the full turns plus what is left to the target.
+    var rest = (((lng - start.lng) % 360) + 360) % 360;
+    var total = SPIN_TURNS * 360 + rest;
+    var began = null;
+    function frame(now) {
+      if (began === null) began = now;
+      var progress = Math.min(1, (now - began) / SPIN_MS);
+      var eased = 1 - Math.pow(1 - progress, 4); // fast start, long slow stop
+      var current = start.lng + total * eased;
+      world.pointOfView({
+        lat: start.lat + (lat - start.lat) * eased,
+        lng: ((((current + 180) % 360) + 360) % 360) - 180,
+        altitude: start.altitude + (FOCUS_ALTITUDE - start.altitude) * eased
+      }, 0);
+      if (progress < 1) requestAnimationFrame(frame);
+      else done();
+    }
+    requestAnimationFrame(frame);
+  }
+
   startTour(TOUR_FIRST_STOP_MS);
 
   // Native calls window.tripsplit.*(...) through injectJavaScript.
-  window.tripsplit = { flyTo: flyTo, reset: reset, setPoints: setPoints, setPaused: setPaused };
+  window.tripsplit = {
+    flyTo: flyTo, reset: reset, setPoints: setPoints, setPaused: setPaused, spinTo: spinTo
+  };
 
   // Web (iframe) sends { type: 'flyTo', lat, lng } with postMessage.
   window.addEventListener('message', function (event) {
@@ -318,6 +381,7 @@ export function buildGlobeHtml(config: GlobeHtmlConfig): string {
     if (data && data.type === 'setPoints') setPoints(data.points);
     if (data && data.type === 'setPaused') setPaused(data.paused === true);
     if (data && data.type === 'reset') reset(data.animate === true);
+    if (data && data.type === 'spinTo') spinTo(data.lat, data.lng, data.iso);
   });
 })();
 </script>

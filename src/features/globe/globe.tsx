@@ -8,6 +8,7 @@ import { colors, motion } from '@/theme';
 import {
   buildGlobeHtml,
   cleanPoints,
+  isCountryCode,
   isValidCoordinate,
   toScriptJson,
   type GlobePoint,
@@ -53,6 +54,10 @@ export type GlobeProps = {
   paused?: boolean;
   /** Starting camera distance in globe radii: smaller shows a bigger Earth. Default 2.3. */
   altitude?: number;
+  /** When set, the globe spins like a roulette and stops on this country (completing a trip). */
+  spin?: { lat: number; lng: number; iso: string } | null;
+  /** The spin stopped and the country is lit up. */
+  onSpinDone?: () => void;
   accessibilityLabel: string;
 };
 
@@ -64,6 +69,8 @@ export function Globe({
   altitude,
   onPointPress,
   paused = false,
+  spin,
+  onSpinDone,
   accessibilityLabel,
 }: GlobeProps) {
   const reduceMotion = useReducedMotion();
@@ -85,6 +92,7 @@ export function Globe({
         border: colors.globe.border,
         flightMs: motion.duration.flight,
         route: colors.route,
+        stamp: colors.stamp,
         reduceMotion,
       }),
     [initialPoints, initialAltitude, reduceMotion],
@@ -121,9 +129,19 @@ export function Globe({
     );
   }, [paused, ready]);
 
+  useEffect(() => {
+    if (!ready || !spin) return;
+    if (!isValidCoordinate(spin.lat, spin.lng) || !isCountryCode(spin.iso)) return;
+    // Only validated numbers and a two-letter code are interpolated into the code.
+    webView.current?.injectJavaScript(
+      `window.tripsplit && window.tripsplit.spinTo(${spin.lat}, ${spin.lng}, '${spin.iso}'); true;`,
+    );
+  }, [spin, ready]);
+
   const onMessage = (event: WebViewMessageEvent) => {
     const data = event.nativeEvent.data;
     if (data === 'tripsplit-globe-ready') setReady(true);
+    else if (data === 'tripsplit-spin-done') onSpinDone?.();
     else if (data.startsWith(POINT_MESSAGE)) {
       const id = data.slice(POINT_MESSAGE.length);
       // Only ids we sent are accepted.

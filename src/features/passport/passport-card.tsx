@@ -1,20 +1,33 @@
 import { router } from 'expo-router';
 import { ChevronRight, Stamp } from 'lucide-react-native';
+import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
+import Animated, {
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withRepeat,
+  withTiming,
+} from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 
 import { PressableScale } from '@/components/pressable-scale';
 import { ProgressBar } from '@/components/progress-bar';
 import { Text } from '@/components/text';
-import { colors, radius, sizes, spacing } from '@/theme';
+import { colors, motion, radius, sizes, spacing } from '@/theme';
 
 import { formatPercent } from './passport';
+import { useNewStamps } from './use-new-stamps';
 import { usePassport } from './use-passport';
 
 /** Home, under the globe: how much of the world I have seen. Opens the passport. */
-export function PassportCard({ footer }: { footer?: string | null }) {
+export function PassportCard() {
   const { t, i18n } = useTranslation();
   const { stats, level, isPending } = usePassport();
+  const { newIds } = useNewStamps();
+  const newStamp = newIds[0];
+  const footer = newStamp ? t('passport.newStamp') : null;
+  const glow = useGlow(Boolean(newStamp));
   if (isPending) return null;
 
   const percent = t('passport.percent', { percent: formatPercent(stats.percent, i18n.language) });
@@ -34,9 +47,12 @@ export function PassportCard({ footer }: { footer?: string | null }) {
       ]
         .filter(Boolean)
         .join('. ')}
-      onPress={() => router.push('/passport')}
+      onPress={() =>
+        router.push(newStamp ? { pathname: '/passport', params: { stamp: newStamp } } : '/passport')
+      }
       style={styles.card}
     >
+      {newStamp ? <Animated.View pointerEvents="none" style={[styles.glow, glow]} /> : null}
       <View style={styles.row}>
         <View style={styles.icon}>
           <Stamp size={sizes.icon.md} color={colors.stamp} strokeWidth={sizes.iconStroke} />
@@ -62,7 +78,25 @@ export function PassportCard({ footer }: { footer?: string | null }) {
   );
 }
 
+/** A slow pulsing ink border while there is a new stamp to see. */
+function useGlow(active: boolean) {
+  const reduceMotion = useReducedMotion();
+  const pulse = useSharedValue(1);
+  useEffect(() => {
+    if (!active || reduceMotion) return;
+    pulse.value = withRepeat(withTiming(0.25, { duration: motion.duration.slow * 2 }), -1, true);
+  }, [active, pulse, reduceMotion]);
+  return useAnimatedStyle(() => ({ opacity: pulse.value }));
+}
+
 const styles = StyleSheet.create({
+  glow: {
+    ...StyleSheet.absoluteFill,
+    borderRadius: radius.lg,
+    borderCurve: 'continuous',
+    borderWidth: 2,
+    borderColor: colors.stamp,
+  },
   card: {
     gap: spacing.sm,
     padding: spacing.md,
