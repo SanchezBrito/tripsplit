@@ -92,6 +92,15 @@
 - [x] Tres plantillas (A Día, B Costa, C Noche) + editor de colores con vista previa y "Restablecer"
 - [x] Globo "real ilustrado": países reales (Natural Earth, incluidos en la app) pintados con los colores del tema
 - [x] Chat tipo Instagram: reacciones (doble toque ❤️ / mantener pulsado), responder deslizando, editar, deshacer envío y 8 temas compartidos por viaje
+- [x] Ventanas emergentes centradas y sin saltos (fundido suave)
+- [x] Chat: barra pequeña con los avatares, sin sugerencias; los temas solo colorean mis burbujas
+- [x] Idioma y moneda en la Home (bandera y símbolo junto a "Unirme"); Ajustes = Apariencia + Cuenta
+- [x] Revisión general de seguridad (2026-12-03) y arreglo del enlace de crédito de las fotos
+- [x] Marcar deudas como pagadas (y deshacer): los saldos se actualizan para todos
+- [x] Cambiar tu nombre y tu contraseña desde Ajustes
+- [x] El organizador puede quitar miembros y generar un código de invitación nuevo
+- [ ] Gráficos de gasto por categoría y por día; filtros y búsqueda en la lista de gastos
+- [ ] Foto propia de portada (Supabase Storage)
 - [ ] Notificaciones push con la app cerrada (necesita build propia + cuenta de Apple Developer)
 - [ ] **Siguiente:** más dinamismo y claridad de uso en el diseño (lo pidió Alex)
 - [ ] "¿Olvidaste la contraseña?" con código por email
@@ -99,7 +108,6 @@
 ## Ideas para después
 
 - [ ] Foto propia de portada (Supabase Storage + `expo-image-picker`)
-- [ ] Regenerar el código de invitación y quitar miembros desde la app
 - [ ] Borrar la cuenta (traspasando los viajes que organizas)
 - [ ] Build propia con EAS para enlaces de invitación `tripsplit://join?code=`
 

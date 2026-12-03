@@ -298,3 +298,21 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
   deslizar a la derecha = responder. Los gestos son simultáneos con el scroll vertical (`failOffsetY`).
 - **Sin upsert:** los permisos por columna no dejan a PostgREST hacer `insert … on conflict update` de todas las
   columnas, así que la app decide entre insertar, actualizar o borrar (sabe cuál es su reacción actual).
+
+## 041 — Ventanas emergentes centradas y quietas
+
+- **Elegido:** un único `CenteredSheet` (Modal con fundido, tarjeta en el centro) para invitar, acciones de mensaje,
+  tema del chat, idioma y moneda. Sin deslizamientos ni rebotes: Alex dijo que el salto mareaba.
+
+## 042 — Pagos entre personas como "gasto de liquidación"
+
+- **Elegido:** `settle_debt` guarda el pago como un gasto con `kind = 'settlement'`: paga quien debía y toda la
+  parte es de quien cobra. Así la lógica de saldos existente lo resta sin cambios. Las liquidaciones no cuentan como
+  gasto del presupuesto y no pueden tener bloque (check). Deshacer = borrar ese gasto.
+- **Alternativa:** una tabla de pagos aparte. Obligaba a duplicar la lógica de saldos en la app y en la BD.
+
+## 043 — Nuevo código de invitación con una función privilegiada
+
+- **Elegido:** `regenerate_invite_code` (`SECURITY DEFINER`) porque nadie tiene permiso para escribir
+  `invite_code` (así nadie elige un código fácil de adivinar). Comprueba que quien llama es el organizador y
+  siempre genera un código aleatorio. El aviso del revisor de Supabase sobre ella es intencionado.

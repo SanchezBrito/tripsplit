@@ -238,3 +238,15 @@ Tests: `supabase/tests/chat_extras_rls.test.sql` (incluido en `npm run db:test`)
 
 **Pendiente de configuración (no de código):** volver a activar _Confirm email_ en Supabase (se desactivó
 para las pruebas) y configurar un SMTP propio antes de abrir la app a más gente.
+
+### Liquidaciones y código de invitación (migraciones `expense_settlements` y `regenerate_invite_code`)
+
+| Pieza                    | Regla                                                                                                                |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| `settle_debt` (invoker)  | RLS y triggers de gastos aplican: quien llama, quien paga y quien cobra deben ser miembros; nadie se paga a sí mismo |
+| `expenses.kind`          | `expense` o `settlement`; una liquidación nunca tiene bloque                                                         |
+| `regenerate_invite_code` | Solo el organizador (`42501` si no); el código es siempre aleatorio                                                  |
+
+Tests: `settlements_rls.test.sql` e `invite_code.test.sql` (en `npm run db:test`, 6 paquetes, todos pasan).
+Avisos aceptados del revisor: `join_trip` y `regenerate_invite_code` (privilegiadas a propósito) y la protección de
+contraseñas filtradas (plan de pago).
