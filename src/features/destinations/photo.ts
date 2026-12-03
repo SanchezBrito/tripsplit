@@ -167,9 +167,14 @@ export function parseImageInfo(json: unknown): DestinationPhoto | null {
     url: info.thumburl,
     author: stripHtml(info.extmetadata?.Artist?.value ?? '').slice(0, 80) || 'Wikimedia Commons',
     license: stripHtml(info.extmetadata?.LicenseShortName?.value ?? '').slice(0, 40),
-    sourceUrl: info.descriptionurl,
+    // The credit opens this page: only Commons is ever linked, whatever the answer says.
+    sourceUrl: COMMONS_PAGE.test(info.descriptionurl)
+      ? info.descriptionurl
+      : 'https://commons.wikimedia.org/',
   };
 }
+
+const COMMONS_PAGE = /^https:\/\/commons\.wikimedia\.org\//;
 
 // ---------------------------------------------------------------------------
 // Network

@@ -163,3 +163,25 @@ describe('enwikiTitle', () => {
     expect(enwikiTitle('oops', 'Q597')).toBeNull();
   });
 });
+
+describe('parseImageInfo credit link', () => {
+  it('only links to Wikimedia Commons', () => {
+    const answer = (descriptionurl: string) => ({
+      query: {
+        pages: [
+          {
+            imageinfo: [
+              { thumburl: 'https://upload.wikimedia.org/a/1280px-A.jpg', descriptionurl },
+            ],
+          },
+        ],
+      },
+    });
+    expect(parseImageInfo(answer('https://commons.wikimedia.org/wiki/File:A.jpg'))?.sourceUrl).toBe(
+      'https://commons.wikimedia.org/wiki/File:A.jpg',
+    );
+    expect(parseImageInfo(answer('https://evil.example/phish'))?.sourceUrl).toBe(
+      'https://commons.wikimedia.org/',
+    );
+  });
+});
