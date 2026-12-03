@@ -424,3 +424,11 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
 - Sin mapa, adjuntos ni reservas enlazadas: mantenerlo simple. Si cambian las fechas del viaje, los planes que quedan
   fuera se muestran aparte ("Fuera de las fechas") para moverlos o borrarlos, no se pierden.
 - Límite de 300 planes por viaje (trigger) para que nadie pueda llenar la base de datos.
+
+## 058 — Avisos de presupuesto
+
+- **Elegido:** avisos dentro de la app, sin notificaciones push (piden cuenta de Apple de pago). Dos sitios:
+  un recuadro en la pantalla del viaje con los presupuestos (total o bloques) al 80 % o pasados, y un mensaje con
+  vibración de aviso justo al guardar el gasto que cruza el límite (solo la primera vez para cada nivel).
+- El cálculo es puro (`budget-alerts/alerts.ts`, con tests): al editar un gasto cuenta la diferencia, y si cambia
+  de bloque, lo resta del viejo y lo suma al nuevo. Los pagos entre personas no cuentan como gasto.

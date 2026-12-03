@@ -560,5 +560,13 @@
       "title": "Escriu què fareu.",
       "time": "Escriu l'hora com 10:00."
     }
+  },
+  "budgetAlerts": {
+    "title": "Compte amb el pressupost",
+    "wholeTrip": "Pressupost total",
+    "near": "{{name}}: porteu el {{percent}} %, en queden {{left}}.",
+    "over": "{{name}}: us passeu {{over}} dels {{budget}}.",
+    "nearTitle": "S'acaba el pressupost",
+    "overTitle": "Us heu passat del pressupost"
   }
 }

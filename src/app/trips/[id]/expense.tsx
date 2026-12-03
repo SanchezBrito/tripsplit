@@ -28,6 +28,7 @@ import { useRate } from '@/features/rates/use-rate';
 import { TripError } from '@/features/trips/api';
 import type { TripSummary } from '@/features/trips/types';
 import { useTrip } from '@/features/trips/use-trips';
+import { useBudgetWarning } from '@/features/budget-alerts/budget-alerts';
 import { confirmDestructive } from '@/lib/confirm';
 import { currencyFlagCode, currencyName, SUPPORTED_CURRENCIES } from '@/lib/currencies';
 import { today } from '@/lib/date';
@@ -51,6 +52,7 @@ function ExpenseForm({ trip, expense }: { trip: TripSummary; expense?: Expense }
   const locale = i18n.language;
   const { session } = useAuth();
   const saveExpense = useSaveExpense();
+  const warnBudget = useBudgetWarning();
   const deleteExpense = useDeleteExpense();
   const memberIds = trip.members.map((member) => member.id);
   const me = session?.user.id ?? memberIds[0] ?? '';
@@ -113,17 +115,28 @@ function ExpenseForm({ trip, expense }: { trip: TripSummary; expense?: Expense }
       spentOn,
       shares,
     };
+    // Budgets that this expense pushes close to or past their limit.
+    const warn = () =>
+      warnBudget(
+        trip,
+        expense && expense.kind === 'expense'
+          ? { blockId: expense.blockId, amountMinor: expense.tripAmountMinor }
+          : null,
+        { blockId: input.blockId, amountMinor: tripAmount },
+      );
     // Without connection the expense is kept on the phone and sent later: close at once.
     if (!onlineManager.isOnline()) {
       saveExpense.mutate(input);
       haptics.success();
       router.back();
+      warn();
       return;
     }
     try {
       await saveExpense.mutateAsync(input);
       haptics.success();
       router.back();
+      warn();
     } catch (error) {
       setErrors({ form: error instanceof TripError ? error.key : 'trips.errors.generic' });
     }

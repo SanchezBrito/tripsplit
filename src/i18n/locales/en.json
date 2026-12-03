@@ -560,5 +560,13 @@
       "title": "Write what you will do.",
       "time": "Write the time like 10:00."
     }
+  },
+  "budgetAlerts": {
+    "title": "Watch the budget",
+    "wholeTrip": "Total budget",
+    "near": "{{name}}: {{percent}} % used, {{left}} left.",
+    "over": "{{name}}: {{over}} over the {{budget}}.",
+    "nearTitle": "The budget is running out",
+    "overTitle": "You went over the budget"
   }
 }

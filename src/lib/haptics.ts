@@ -20,6 +20,11 @@ export const haptics = {
   select: () => {
     if (enabled) void Haptics.selectionAsync().catch(() => {});
   },
+  /** Something needs attention (e.g. a budget is running out). */
+  warning: () => {
+    if (enabled)
+      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
+  },
   /** Something was saved. */
   success: () => {
     if (enabled)
