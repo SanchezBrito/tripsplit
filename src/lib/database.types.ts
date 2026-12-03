@@ -215,6 +215,7 @@ export type Database = {
           display_name: string;
           guest_trip_id: string | null;
           id: string;
+          paypal_username: string | null;
           preferred_currency: string;
           preferred_language: string;
           updated_at: string;
@@ -226,6 +227,7 @@ export type Database = {
           display_name: string;
           guest_trip_id?: string | null;
           id: string;
+          paypal_username?: string | null;
           preferred_currency?: string;
           preferred_language?: string;
           updated_at?: string;
@@ -236,6 +238,7 @@ export type Database = {
           display_name?: string;
           guest_trip_id?: string | null;
           id?: string;
+          paypal_username?: string | null;
           preferred_currency?: string;
           preferred_language?: string;
           updated_at?: string;

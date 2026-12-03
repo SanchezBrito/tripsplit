@@ -525,5 +525,16 @@
     "to": "Rep",
     "expenses": "Despeses",
     "footer": "Fet amb TripSplit el {{date}}"
+  },
+  "paypal": {
+    "title": "PayPal",
+    "notSet": "Afegeix-lo perquè et paguin d'un toc",
+    "hint": "Escriu el teu usuari de PayPal.me o enganxa el teu enllaç. Qui et degui diners veurà un botó per pagar-te amb l'import ja posat. No guardem cap altra dada de pagament.",
+    "username": "Usuari o enllaç de PayPal.me",
+    "pay": "Paga {{amount}} amb PayPal",
+    "payHint": "Obre PayPal amb l'import ja posat. Després, marca el deute com a pagat.",
+    "errors": {
+      "invalid": "Només lletres i números, com a paypal.me/ElTeuNom."
+    }
   }
 }

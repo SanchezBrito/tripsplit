@@ -7,10 +7,11 @@ import {
   Plus,
   ReceiptText,
   ScanLine,
+  Wallet,
   Search,
 } from 'lucide-react-native';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Linking, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { Avatar } from '@/components/avatar';
@@ -32,6 +33,7 @@ import { haptics } from '@/lib/haptics';
 import { formatMoney } from '@/lib/money';
 import { colors, radius, sizes, spacing } from '@/theme';
 
+import { paypalLink } from './paypal';
 import { computeBalances, settleUp } from './settle-up';
 import { filterExpenses } from './spending';
 import { SpendingCharts } from './spending-charts';
@@ -100,13 +102,19 @@ function usePeople(trip: TripSummary) {
   const byId = new Map(trip.members.map((member) => [member.id, member]));
   const person = (id: string): Person => byId.get(id) ?? { id, name: t('expenses.formerMember') };
   const label = (id: string) => (id === me ? t('trip.you') : person(id).name);
-  return { person, label };
+  return { person, label, me };
 }
 
 function Balances({ trip, expenses }: { trip: TripSummary; expenses: Expense[] }) {
   const { t, i18n } = useTranslation();
-  const { person, label } = usePeople(trip);
+  const { person, label, me } = usePeople(trip);
   const money = (minor: number) => formatMoney(minor, trip.currency, i18n.language);
+  // "Pay with PayPal" only on what I owe, to people who added their PayPal.
+  const payLink = (transfer: { from: string; to: string; amount: number }) => {
+    if (transfer.from !== me) return null;
+    const paypal = trip.members.find((member) => member.id === transfer.to)?.paypal;
+    return paypal ? paypalLink(paypal, transfer.amount, trip.currency) : null;
+  };
 
   const computed = computeBalances(
     expenses.map((expense) => ({
@@ -182,31 +190,53 @@ function Balances({ trip, expenses }: { trip: TripSummary; expenses: Expense[] }
             </Text>
           </View>
         ) : (
-          transfers.map((transfer) => (
-            <View key={`${transfer.from}-${transfer.to}`} style={styles.row}>
-              <Avatar person={person(transfer.from)} size="sm" />
-              <ArrowRight size={sizes.icon.sm} color={colors.accentText} strokeWidth={2} />
-              <Avatar person={person(transfer.to)} size="sm" />
-              <Text variant="body" style={styles.flex} numberOfLines={2}>
-                {t('balances.transfer', { from: label(transfer.from), to: label(transfer.to) })}
-              </Text>
-              <View style={styles.right}>
-                <Text variant="bodyStrong">{money(transfer.amount)}</Text>
-                <PressableScale
-                  haptic="select"
-                  accessibilityRole="button"
-                  accessibilityLabel={t('balances.markPaid')}
-                  onPress={() => void markPaid(transfer)}
-                  style={styles.paidButton}
-                >
-                  <Check size={sizes.icon.sm - 2} color={colors.onAccent} strokeWidth={2.6} />
-                  <Text variant="captionStrong" color={colors.onAccent}>
-                    {t('balances.markPaid')}
+          transfers.map((transfer) => {
+            const link = payLink(transfer);
+            return (
+              <View key={`${transfer.from}-${transfer.to}`} style={styles.transfer}>
+                <View style={styles.row}>
+                  <Avatar person={person(transfer.from)} size="sm" />
+                  <ArrowRight size={sizes.icon.sm} color={colors.accentText} strokeWidth={2} />
+                  <Avatar person={person(transfer.to)} size="sm" />
+                  <Text variant="body" style={styles.flex} numberOfLines={2}>
+                    {t('balances.transfer', { from: label(transfer.from), to: label(transfer.to) })}
                   </Text>
-                </PressableScale>
+                  <View style={styles.right}>
+                    <Text variant="bodyStrong">{money(transfer.amount)}</Text>
+                    <PressableScale
+                      haptic="select"
+                      accessibilityRole="button"
+                      accessibilityLabel={t('balances.markPaid')}
+                      onPress={() => void markPaid(transfer)}
+                      style={styles.paidButton}
+                    >
+                      <Check size={sizes.icon.sm - 2} color={colors.onAccent} strokeWidth={2.6} />
+                      <Text variant="captionStrong" color={colors.onAccent}>
+                        {t('balances.markPaid')}
+                      </Text>
+                    </PressableScale>
+                  </View>
+                </View>
+                {link ? (
+                  <PressableScale
+                    accessibilityRole="link"
+                    accessibilityHint={t('paypal.payHint')}
+                    onPress={() => void Linking.openURL(link)}
+                    style={styles.paypal}
+                  >
+                    <Wallet
+                      size={sizes.icon.sm}
+                      color={colors.accentText}
+                      strokeWidth={sizes.iconStroke}
+                    />
+                    <Text variant="captionStrong" color={colors.accentText}>
+                      {t('paypal.pay', { amount: money(transfer.amount) })}
+                    </Text>
+                  </PressableScale>
+                ) : null}
               </View>
-            </View>
-          ))
+            );
+          })
         )}
       </ListGroup>
     </>
@@ -369,6 +399,15 @@ function ExpenseList({ trip, expenses: all }: { trip: TripSummary; expenses: Exp
 }
 
 const styles = StyleSheet.create({
+  transfer: { gap: spacing.xs },
+  paypal: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+    alignSelf: 'flex-start',
+    minHeight: sizes.touchTarget,
+    paddingHorizontal: spacing.md,
+  },
   flex: { flex: 1 },
   filters: { gap: spacing.sm },
   actions: { flexDirection: 'row', gap: spacing.sm },

@@ -11,6 +11,7 @@ const profileSchema = z.object({
   avatar_url: z.string().nullable(),
   preferred_language: z.string(),
   preferred_currency: z.string(),
+  paypal_username: z.string().nullable(),
 });
 
 export type Profile = z.infer<typeof profileSchema>;
@@ -28,7 +29,9 @@ export function useProfile() {
       if (!supabase || !userId) throw new Error('Not signed in');
       const { data, error } = await supabase
         .from('profiles')
-        .select('id, display_name, avatar_url, preferred_language, preferred_currency')
+        .select(
+          'id, display_name, avatar_url, preferred_language, preferred_currency, paypal_username',
+        )
         .eq('id', userId)
         .single();
       if (error) throw error;
@@ -57,6 +60,28 @@ export function useUpdateDisplayName() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: profileKey(userId) });
       // Trip members show this name.
+      void queryClient.invalidateQueries({ queryKey: ['trips'] });
+    },
+  });
+}
+
+/** Saves my PayPal.me username (null removes it). Trip mates see it to pay me back. */
+export function useUpdatePaypal() {
+  const { session } = useAuth();
+  const userId = session?.user.id;
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (username: string | null) => {
+      if (!supabase || !userId) throw new Error('Not signed in');
+      const { error } = await supabase
+        .from('profiles')
+        .update({ paypal_username: username })
+        .eq('id', userId);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: profileKey(userId) });
       void queryClient.invalidateQueries({ queryKey: ['trips'] });
     },
   });

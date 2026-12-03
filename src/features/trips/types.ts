@@ -24,6 +24,8 @@ export type TripMember = Person & {
   role: MemberRole;
   /** Added by name, without an account: can't sign in, but pays and owes like anyone. */
   isGuest?: boolean;
+  /** PayPal.me username, to pay this person back in one tap. */
+  paypal?: string | null;
 };
 
 export type BudgetBlock = {

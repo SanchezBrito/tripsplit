@@ -1,4 +1,4 @@
-import { Check, KeyRound, LogOut, Trash2, UserRound } from 'lucide-react-native';
+import { AtSign, Check, KeyRound, LogOut, Trash2, UserRound, Wallet } from 'lucide-react-native';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -16,7 +16,9 @@ import { displayNameSchema, newPasswordSchema } from '@/features/auth/schemas';
 import { haptics } from '@/lib/haptics';
 import { colors, sizes, spacing } from '@/theme';
 
-import { useProfile, useUpdateDisplayName } from './use-profile';
+import { paypalUsernameSchema } from '@/features/expenses/paypal';
+
+import { useProfile, useUpdateDisplayName, useUpdatePaypal } from './use-profile';
 
 /** Settings > Account: my name, my password, and signing out. */
 export function AccountSection() {
@@ -25,6 +27,7 @@ export function AccountSection() {
   const { data: profile } = useProfile();
   const [nameOpen, setNameOpen] = useState(false);
   const [passwordOpen, setPasswordOpen] = useState(false);
+  const [paypalOpen, setPaypalOpen] = useState(false);
 
   const removeAccount = async () => {
     const confirmed = await confirmDestructive({
@@ -63,6 +66,21 @@ export function AccountSection() {
           <Text variant="label" color={colors.accentText}>
             {t('account.edit')}
           </Text>
+        </PressableScale>
+        <PressableScale
+          accessibilityRole="button"
+          onPress={() => setPaypalOpen(true)}
+          style={styles.row}
+        >
+          <Wallet size={sizes.icon.md} color={colors.textPrimary} strokeWidth={sizes.iconStroke} />
+          <View style={styles.flex}>
+            <Text variant="body">{t('paypal.title')}</Text>
+            <Text variant="caption" numberOfLines={1}>
+              {profile?.paypal_username
+                ? `paypal.me/${profile.paypal_username}`
+                : t('paypal.notSet')}
+            </Text>
+          </View>
         </PressableScale>
         <PressableScale
           accessibilityRole="button"
@@ -107,12 +125,74 @@ export function AccountSection() {
         current={profile?.display_name ?? ''}
         onClose={() => setNameOpen(false)}
       />
+      <PaypalSheet
+        key={`paypal-${paypalOpen}`}
+        visible={paypalOpen}
+        current={profile?.paypal_username ?? ''}
+        onClose={() => setPaypalOpen(false)}
+      />
       <PasswordSheet
         key={`password-${passwordOpen}`}
         visible={passwordOpen}
         onClose={() => setPasswordOpen(false)}
       />
     </>
+  );
+}
+
+/** My PayPal.me username: trip mates who owe me money get a "Pay with PayPal" button. */
+function PaypalSheet({
+  visible,
+  current,
+  onClose,
+}: {
+  visible: boolean;
+  current: string;
+  onClose: () => void;
+}) {
+  const { t } = useTranslation();
+  const update = useUpdatePaypal();
+  const [value, setValue] = useState(current);
+  const [error, setError] = useState<string | null>(null);
+
+  const save = () => {
+    const parsed = paypalUsernameSchema.safeParse(value);
+    if (!parsed.success) {
+      setError(parsed.error.issues[0]?.message ?? 'paypal.errors.invalid');
+      return;
+    }
+    update.mutate(parsed.data === '' ? null : parsed.data, {
+      onSuccess: () => {
+        haptics.success();
+        onClose();
+      },
+      onError: () => setError('trips.errors.generic'),
+    });
+  };
+
+  return (
+    <CenteredSheet
+      visible={visible}
+      onClose={onClose}
+      title={t('paypal.title')}
+      subtitle={t('paypal.hint')}
+    >
+      <TextField
+        label={t('paypal.username')}
+        icon={AtSign}
+        value={value}
+        onChangeText={setValue}
+        placeholder="paypal.me/…"
+        autoCapitalize="none"
+        autoCorrect={false}
+        maxLength={60}
+        autoFocus
+        returnKeyType="done"
+        onSubmitEditing={save}
+        error={error ? t(error as 'paypal.errors.invalid') : undefined}
+      />
+      <Button label={t('account.save')} icon={Check} onPress={save} loading={update.isPending} />
+    </CenteredSheet>
   );
 }
 

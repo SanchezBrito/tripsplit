@@ -525,5 +525,16 @@
     "to": "Reçoit",
     "expenses": "Dépenses",
     "footer": "Fait avec TripSplit le {{date}}"
+  },
+  "paypal": {
+    "title": "PayPal",
+    "notSet": "Ajoute-le pour être payé en un geste",
+    "hint": "Écris ton nom PayPal.me ou colle ton lien. Ceux qui te doivent de l’argent verront un bouton pour te payer avec le montant déjà rempli. Aucune autre donnée de paiement n’est enregistrée.",
+    "username": "Nom ou lien PayPal.me",
+    "pay": "Payer {{amount}} avec PayPal",
+    "payHint": "Ouvre PayPal avec le montant rempli. Ensuite, marque la dette comme payée.",
+    "errors": {
+      "invalid": "Lettres et chiffres seulement, comme dans paypal.me/TonNom."
+    }
   }
 }

@@ -111,6 +111,7 @@
 - [x] Personas sin cuenta en el viaje (invitados) y "¿Eres alguno de ellos?" al unirte
 - [x] Funciona sin conexión: datos guardados en el móvil y gastos que se suben solos al volver
 - [x] Exportar los gastos: resumen en PDF y hoja de cálculo (CSV)
+- [x] Pagar con PayPal con el importe ya puesto (usuario de PayPal.me en Ajustes)
 - [ ] Notificaciones push con la app cerrada (necesita build propia + cuenta de Apple Developer)
 - [ ] **Siguiente:** más dinamismo y claridad de uso en el diseño (lo pidió Alex)
 

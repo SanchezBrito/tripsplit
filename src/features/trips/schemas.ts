@@ -137,6 +137,13 @@ export const tripRowSchema = z.object({
         .object({
           display_name: z.string(),
           guest_trip_id: z.string().nullable().optional().catch(null),
+          // Only letters and digits reach the UI: it becomes part of a link.
+          paypal_username: z
+            .string()
+            .regex(/^[A-Za-z0-9]{1,20}$/)
+            .nullable()
+            .optional()
+            .catch(null),
         })
         .nullable(),
     }),
@@ -165,7 +172,7 @@ export type TripRow = z.infer<typeof tripRowSchema>;
 export const TRIP_SELECT = `
   id, name, destination_name, country_code, lat, lng, start_date, end_date,
   currency, cover, invite_code, completed_at, cover_photo_path, created_at,
-  trip_members ( user_id, role, profiles ( display_name, guest_trip_id ) ),
+  trip_members ( user_id, role, profiles ( display_name, guest_trip_id, paypal_username ) ),
   budget_blocks ( id, name, category, amount_minor, position ),
   expenses ( trip_amount_minor, block_id, kind )
 `;
@@ -201,6 +208,7 @@ export function toTripSummary(row: TripRow, myUserId: string): TripSummary {
       name: member.profiles?.display_name ?? '',
       role: member.role as MemberRole,
       isGuest: Boolean(member.profiles?.guest_trip_id),
+      paypal: member.profiles?.paypal_username ?? null,
     }))
     .sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
 

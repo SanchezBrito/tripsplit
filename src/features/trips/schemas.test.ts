@@ -6,6 +6,7 @@ import {
   inviteCodeSchema,
   toTripSummary,
   tripFormSchema,
+  tripRowSchema,
   type TripRow,
 } from './schemas';
 
@@ -110,13 +111,21 @@ describe('toTripSummary', () => {
     cover_photo_path: null,
     invite_code: 'A1B2C3D4E5',
     trip_members: [
-      { user_id: 'u-ben', role: 'member', profiles: { display_name: 'Ben' } },
+      {
+        user_id: 'u-ben',
+        role: 'member',
+        profiles: { display_name: 'Ben', paypal_username: 'javascript:alert(1)' },
+      },
       {
         user_id: 'g-laura',
         role: 'member',
         profiles: { display_name: 'Laura', guest_trip_id: 't-1' },
       },
-      { user_id: 'u-ana', role: 'owner', profiles: { display_name: 'Ana' } },
+      {
+        user_id: 'u-ana',
+        role: 'owner',
+        profiles: { display_name: 'Ana', paypal_username: 'AnaViaja' },
+      },
     ],
     budget_blocks: [
       { id: 'b2', name: 'Comida', category: 'food', amount_minor: 30000, position: 1 },
@@ -130,7 +139,7 @@ describe('toTripSummary', () => {
   };
 
   it('adds up the budget and orders blocks and members', () => {
-    const trip = toTripSummary(row, 'u-ben');
+    const trip = toTripSummary(tripRowSchema.parse(row), 'u-ben');
     expect(trip.budgetMinor).toBe(90000);
     expect(trip.blocks.map((block) => block.id)).toEqual(['b1', 'b2']);
     // Owner, then people with an account, then guests.
@@ -138,6 +147,8 @@ describe('toTripSummary', () => {
     expect(trip.members.map((member) => member.isGuest)).toEqual([false, false, true]);
     expect(trip.myRole).toBe('member');
     expect(trip.spentMinor).toBe(30000);
+    // A PayPal name that isn't letters and digits never reaches a link.
+    expect(trip.members.map((member) => member.paypal)).toEqual(['AnaViaja', null, null]);
     expect(trip.blocks[0]?.spentMinor).toBe(25000);
     expect(trip.blocks[1]?.spentMinor).toBe(0);
     expect(toTripSummary(row, 'u-ana').myRole).toBe('owner');

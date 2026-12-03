@@ -406,3 +406,13 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
   Se comparten con el menú del sistema. En la web: el CSV se descarga y el resumen abre la ventana de imprimir.
 - Seguridad: las celdas que empiezan como una fórmula (=, +, -, @) llevan un apóstrofo (evita "CSV injection"), y todo
   el texto del HTML se escapa.
+
+## 056 — Pagar con PayPal (y por qué no Bizum)
+
+- **Elegido:** cada persona puede guardar su usuario de PayPal.me (`profiles.paypal_username`). En "Para quedar en paz",
+  si debo dinero a alguien que lo tiene, aparece "Pagar X con PayPal": abre `paypal.me/<usuario>/<importe><moneda>`
+  con el importe ya puesto. Después se marca como pagado, igual que antes (la app no ve si el pago se hizo).
+- Solo se guarda el usuario: nunca emails, teléfonos ni cuentas bancarias. Restricción en BD (`^[A-Za-z0-9]{1,20}$`),
+  Zod en el formulario (acepta pegar el enlace) y otra vez al leerlo, así nunca se forma un enlace a otra web.
+- **Bizum descartado:** no tiene enlaces públicos para pedir o enviar dinero desde otra app; solo funciona dentro de
+  la app de cada banco.

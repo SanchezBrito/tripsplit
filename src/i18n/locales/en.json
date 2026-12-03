@@ -525,5 +525,16 @@
     "to": "Receives",
     "expenses": "Expenses",
     "footer": "Made with TripSplit on {{date}}"
+  },
+  "paypal": {
+    "title": "PayPal",
+    "notSet": "Add it so people can pay you in one tap",
+    "hint": "Type your PayPal.me username or paste your link. Whoever owes you money will see a button to pay you with the amount filled in. No other payment details are stored.",
+    "username": "PayPal.me username or link",
+    "pay": "Pay {{amount}} with PayPal",
+    "payHint": "Opens PayPal with the amount filled in. Then mark the debt as paid.",
+    "errors": {
+      "invalid": "Letters and digits only, as in paypal.me/YourName."
+    }
   }
 }

@@ -293,3 +293,9 @@ así que no gana permisos nuevos. Test: `supabase/tests/guests.test.sql` (11 paq
 - No se guardan las búsquedas ni los enlaces firmados de las portadas.
 - `save_expense` acepta el id del móvil (`grant insert (id)`): reusar el id de un gasto ajeno solo provoca un error de
   clave duplicada; RLS sigue decidiendo qué gastos ves y editas. Test: `offline_expenses.test.sql` (12 paquetes).
+
+### PayPal (2026-12-03)
+
+- `profiles.paypal_username`: la ven los compañeros de viaje (política existente "read own and trip mates"), solo la
+  cambia su dueño ("update own" + `grant update (paypal_username)`). Test: `paypal.test.sql` (13 paquetes): formato,
+  compañero puede leer pero no cambiar, desconocido no lo ve.
