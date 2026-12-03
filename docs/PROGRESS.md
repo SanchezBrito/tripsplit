@@ -117,6 +117,7 @@
 - [x] Pantallas de bienvenida la primera vez
 - [x] Política de privacidad y condiciones de uso (borrador; falta el email de contacto)
 - [x] Repaso de accesibilidad: barras de progreso con nombre y valor, títulos de sección como encabezados, pasos de la bienvenida
+- [x] Pasaporte de viajero: % del mundo, mapa con sellos, niveles, logros, ceremonia con ruleta al finalizar un viaje, ranking con compañeros y compartir
 - [ ] Notificaciones push con la app cerrada (necesita build propia + cuenta de Apple Developer)
 - [ ] **Siguiente:** más dinamismo y claridad de uso en el diseño (lo pidió Alex)
 

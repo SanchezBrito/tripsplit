@@ -318,3 +318,16 @@ así que no gana permisos nuevos. Test: `supabase/tests/guests.test.sql` (11 paq
 - PayPal: el usuario se valida en BD, en el formulario y al leerlo; el enlace siempre es `https://paypal.me/...`.
 - Datos en el móvil (AsyncStorage / localStorage en web) sin cifrar, como la sesión de Supabase; se borran al cerrar
   sesión. Aceptado para esta app.
+
+### Pasaporte y ranking (2026-12-03)
+
+- `profiles.passport_public` (boolean, por defecto true): solo se concede `update` de esa columna, y la política de
+  `profiles` ya limita a editar tu propio perfil (el test comprueba que Ana no puede cambiar el de Ben).
+- `public.passport_leaderboard()`: SECURITY DEFINER porque los totales de un compañero incluyen viajes que RLS te
+  oculta. Es seguro porque: exige sesión (`auth.uid()`, si no, error), `search_path = ''`, sin permiso para `anon`;
+  solo devuelve a ti y a quien comparte al menos un viaje contigo, nunca invitados sin cuenta, solo a quien tiene el
+  interruptor activado, y solo dos números por persona. Máximo 100 filas. Test: `supabase/tests/passport.test.sql`.
+- `private.world_countries`: esquema privado, sin acceso desde la API.
+- La ruleta del globo solo recibe coordenadas validadas y un código de 2 letras mayúsculas (`isCountryCode`), y el
+  parámetro `?stamp=` solo abre la ceremonia de viajes tuyos ya finalizados.
+- Política de privacidad actualizada (quién ve el ranking y cómo ocultarlo).

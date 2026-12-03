@@ -447,3 +447,22 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
   Wikipedia/Wikidata, Frankfurter, PayPal), sin publicidad ni analítica, borrado de cuenta, edad mínima 14 (España).
 - **Pendiente de Alex:** es un borrador, no asesoría legal. Rellenar `LEGAL_CONTACT` en `src/features/legal/legal.ts`
   y que lo revise alguien antes de publicar en las tiendas. Al cambiar los textos, actualizar `LEGAL_UPDATED`.
+
+## 061 — Pasaporte de viajero (sellos, logros, ranking y ceremonia)
+
+- **% del mundo:** países distintos de viajes finalizados entre 195 (ONU + Vaticano + Palestina). Los territorios
+  (Groenlandia, Puerto Rico…) dan sello y se pintan, pero no suben el %. La misma lista está en la app
+  (`world-countries.ts`) y en la base de datos (`private.world_countries`), para que el ranking y el % coincidan.
+- **Cuenta al finalizar el viaje.** Niveles y logros se calculan en el móvil (`passport.ts`, puro y con tests).
+- **Ceremonia:** al pulsar "Finalizar viaje" se abre `/passport?stamp=<id>`: la bola 3D gira como una ruleta
+  (`spinTo` en la página del globo), se para en el país y lo pinta en tinta de sello, cae el sello con rebote y
+  vibración, y salen país nuevo, subida de nivel y logros. Con "reducir movimiento", solo fundidos. Si la bola no
+  carga, el sello sale igual a los 7 s.
+- **Resto del grupo:** el móvil guarda qué viajes ya "selló" cada persona (kv-store / localStorage). La primera vez
+  marca todo lo antiguo en silencio; los nuevos ponen "¡Sello nuevo!" con pulso en la tarjeta de inicio.
+- **Ranking** con quien has compartido viaje, en el servidor (`passport_leaderboard()`, security definer) para que
+  sea igual para todos y no se pueda trucar. Solo totales (países, viajes), nunca cuáles. Cada uno puede ocultarse
+  (`profiles.passport_public`, activado por defecto, interruptor en Ajustes > Cuenta).
+- **Compartir:** imagen 9:16 (mapa, %, nivel, últimos logros) reutilizando `SharePreview`, que ahora acepta
+  cualquier tarjeta; en la web, el texto.
+- Límite conocido: un viaje = un país (el del destino principal).
