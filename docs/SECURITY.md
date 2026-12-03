@@ -305,3 +305,16 @@ así que no gana permisos nuevos. Test: `supabase/tests/guests.test.sql` (11 paq
 - `itinerary_items`, RLS: los miembros del viaje leen, crean, editan y borran (`private.is_trip_member(trip_id)`); nadie
   más ve nada. Columnas con permiso limitado (no se puede escribir `created_by`). Triggers: el día debe estar dentro del
   viaje, un plan no cambia de viaje y hay como mucho 300 por viaje. Test: `itinerary.test.sql` (14 paquetes).
+
+### Revisión de seguridad — invitados, sin conexión, exportar, PayPal, plan, avisos, bienvenida, legal (2026-12-03)
+
+- BD: 14 paquetes de tests en verde; advisors sin avisos nuevos (solo los ya aceptados: funciones definer de RPC y
+  protección de contraseñas filtradas, que se activa en el panel).
+- Arreglado en la revisión: los gastos pendientes de subir se enviaban al restaurar la copia del móvil, antes de
+  comprobar de quién era. Ahora solo los envía `SessionCacheGuard` cuando la copia es del usuario actual.
+- `save_expense` con id del móvil: un id ajeno no visible lleva al insert y falla por clave duplicada; uno visible de
+  otro viaje falla por `trip_id`. No da acceso a nada que RLS no permitiera ya.
+- Exportar: CSV con fórmulas neutralizadas y HTML escapado (tests). El archivo se crea en la caché de la app.
+- PayPal: el usuario se valida en BD, en el formulario y al leerlo; el enlace siempre es `https://paypal.me/...`.
+- Datos en el móvil (AsyncStorage / localStorage en web) sin cifrar, como la sesión de Supabase; se borran al cerrar
+  sesión. Aceptado para esta app.

@@ -64,8 +64,6 @@ export default function RootLayout() {
           maxAge: CACHE_MAX_AGE,
           dehydrateOptions: { shouldDehydrateQuery: shouldSaveQuery },
         }}
-        // Expenses saved without connection before the app was closed are sent now.
-        onSuccess={() => void queryClient.resumePausedMutations()}
       >
         <AuthProvider>
           <StatusBar style={isLight ? 'dark' : 'light'} />
