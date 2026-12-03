@@ -170,13 +170,15 @@ export function buildGlobeHtml(config: GlobeHtmlConfig): string {
   sea.shininess = 0;
 
   var controls = world.controls();
-  controls.autoRotate = !config.reduceMotion;
-  controls.autoRotateSpeed = 0.5;
+  // Nobody drags the globe: it moves by itself (tour of the trips, or a slow spin).
+  controls.enableRotate = false;
   controls.enableZoom = false;
   controls.enablePan = false;
+  controls.autoRotate = false;
+  controls.autoRotateSpeed = 0.5;
 
-  // Swiping up or down scrolls the screen (the browser handles it); only sideways drags
-  // spin the globe. Set after the controls, which otherwise claim every touch.
+  // Without dragging, every swipe over the globe scrolls the screen. Set after the
+  // controls, which otherwise claim every touch. Tapping a marker still works.
   world.renderer().domElement.style.touchAction = 'pan-y';
 
   window.addEventListener('resize', function () {
@@ -199,46 +201,107 @@ export function buildGlobeHtml(config: GlobeHtmlConfig): string {
     return (2 * Math.asin(Math.min(1, Math.sqrt(h)))) / rad;
   }
 
-  function flyTo(lat, lng) {
-    if (typeof lat !== 'number' || typeof lng !== 'number') return;
-    if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return;
-    controls.autoRotate = false;
+  function isCoordinate(lat, lng) {
+    return typeof lat === 'number' && typeof lng === 'number' &&
+      isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180;
+  }
+
+  /** Moves the camera to a place and returns how long the flight takes (ms). */
+  function flyCamera(lat, lng) {
     var target = { lat: lat, lng: lng, altitude: FOCUS_ALTITUDE };
     if (config.reduceMotion) {
       world.pointOfView(target, 0);
-      return;
+      return 0;
     }
     var distance = angularDistance(world.pointOfView(), target);
     var ms = Math.min(config.flightMs, MIN_FLIGHT_MS + distance * 5);
     world.pointOfView(target, ms);
+    return ms;
   }
 
-  // Back to the starting view, spinning again: nothing selected.
+  // ---------------------------------------------------------------------------
+  // Tour: with trips, the globe visits them one after another (a short stop at each).
+  // Without trips, it just spins slowly. "Reduce motion" turns both off.
+  // ---------------------------------------------------------------------------
+  var TOUR_FIRST_STOP_MS = 1200;
+  var TOUR_STOP_MS = 3500;
+  /** After the app shows a trip (carousel), the tour waits this long before going on. */
+  var TOUR_RESUME_MS = 10000;
+  var tourPoints = config.points;
+  var tourIndex = 0;
+  var tourTimer = null;
+  var paused = false;
+
+  function stopTour() {
+    if (tourTimer) clearTimeout(tourTimer);
+    tourTimer = null;
+    controls.autoRotate = false;
+  }
+
+  function startTour(delay) {
+    stopTour();
+    if (paused || config.reduceMotion) return;
+    if (tourPoints.length === 0) {
+      controls.autoRotate = true;
+      return;
+    }
+    tourTimer = setTimeout(tourStep, delay);
+  }
+
+  function tourStep() {
+    var point = tourPoints[tourIndex % tourPoints.length];
+    tourIndex = (tourIndex + 1) % tourPoints.length;
+    var flight = flyCamera(point.lat, point.lng);
+    // A single trip: fly there once and stay.
+    tourTimer = tourPoints.length > 1 ? setTimeout(tourStep, flight + TOUR_STOP_MS) : null;
+  }
+
+  // The app shows one trip (a card in the carousel): go there, then resume the tour.
+  function flyTo(lat, lng) {
+    if (!isCoordinate(lat, lng)) return;
+    stopTour();
+    flyCamera(lat, lng);
+    tourTimer = setTimeout(function () { startTour(0); }, TOUR_RESUME_MS);
+  }
+
+  // Back to the starting view; the tour starts again from the first trip.
   function reset(animate) {
+    stopTour();
     world.pointOfView(
       { lat: config.initial.lat, lng: config.initial.lng, altitude: config.initial.altitude },
       animate && !config.reduceMotion ? config.flightMs : 0
     );
-    controls.autoRotate = !config.reduceMotion;
+    tourIndex = 0;
+    startTour(TOUR_FIRST_STOP_MS);
   }
 
   // Trips change after the page is built (created, joined, deleted): swap the markers.
   function setPoints(points) {
     if (!Array.isArray(points)) return;
     var clean = points
-      .filter(function (p) {
-        return p && typeof p.lat === "number" && typeof p.lng === "number" &&
-          isFinite(p.lat) && isFinite(p.lng) && Math.abs(p.lat) <= 90 && Math.abs(p.lng) <= 180;
-      })
+      .filter(function (p) { return p && isCoordinate(p.lat, p.lng); })
       .map(function (p) { return { id: String(p.id), lat: p.lat, lng: p.lng }; });
     world.pointsData(clean).ringsData(clean).arcsData(arcsFor(clean));
+    var hadPoints = tourPoints.length > 0;
+    tourPoints = clean;
+    tourIndex = 0;
+    // Only restart when the tour is running, not while a chosen trip is being shown.
+    if (!paused && (tourTimer === null || !hadPoints)) startTour(TOUR_FIRST_STOP_MS);
   }
 
   // Stop drawing while the screen is hidden (another screen on top): saves battery.
-  function setPaused(paused) {
-    if (paused) world.pauseAnimation();
-    else world.resumeAnimation();
+  function setPaused(value) {
+    paused = value;
+    if (paused) {
+      stopTour();
+      world.pauseAnimation();
+    } else {
+      world.resumeAnimation();
+      startTour(TOUR_FIRST_STOP_MS);
+    }
   }
+
+  startTour(TOUR_FIRST_STOP_MS);
 
   // Native calls window.tripsplit.*(...) through injectJavaScript.
   window.tripsplit = { flyTo: flyTo, reset: reset, setPoints: setPoints, setPaused: setPaused };
