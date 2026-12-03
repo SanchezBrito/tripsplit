@@ -766,7 +766,10 @@
     },
     "newStamp": "¡Sello nuevo! Toca para verlo",
     "share": {
-      "button": "Compartir"
+      "button": "Compartir",
+      "text": "He explorado el {{percent}} del mundo 🌍 · {{level}} · ¿Cuánto llevas tú? Hecho con TripSplit",
+      "footer": "¿Cuánto llevas tú? · Hecho con TripSplit",
+      "dialog": "Compartir mi pasaporte"
     },
     "ranking": {
       "title": "Ranking con tus compañeros de viaje",

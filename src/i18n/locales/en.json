@@ -766,7 +766,10 @@
     },
     "newStamp": "New stamp! Tap to see it",
     "share": {
-      "button": "Share"
+      "button": "Share",
+      "text": "I have explored {{percent}} of the world 🌍 · {{level}} · How much have you seen? Made with TripSplit",
+      "footer": "How much have you seen? · Made with TripSplit",
+      "dialog": "Share my passport"
     },
     "ranking": {
       "title": "Ranking with your travel mates",

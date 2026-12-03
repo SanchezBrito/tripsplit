@@ -766,7 +766,10 @@
     },
     "newStamp": "Segell nou! Toca per veure’l",
     "share": {
-      "button": "Comparteix"
+      "button": "Comparteix",
+      "text": "He explorat el {{percent}} del món 🌍 · {{level}} · I tu, quant en portes? Fet amb TripSplit",
+      "footer": "I tu, quant en portes? · Fet amb TripSplit",
+      "dialog": "Comparteix el meu passaport"
     },
     "ranking": {
       "title": "Rànquing amb els teus companys de viatge",

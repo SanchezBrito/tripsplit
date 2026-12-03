@@ -766,7 +766,10 @@
     },
     "newStamp": "Nouveau tampon ! Touche pour le voir",
     "share": {
-      "button": "Partager"
+      "button": "Partager",
+      "text": "J’ai exploré {{percent}} du monde 🌍 · {{level}} · Et toi, tu en es où ? Fait avec TripSplit",
+      "footer": "Et toi, tu en es où ? · Fait avec TripSplit",
+      "dialog": "Partager mon passeport"
     },
     "ranking": {
       "title": "Classement avec tes compagnons de voyage",

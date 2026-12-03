@@ -14,6 +14,8 @@ type Props = {
   places: { lat: number; lng: number }[];
   selected?: string | null;
   onSelect?: (iso: string) => void;
+  /** Colors for a fixed dark background (the share image); default: the theme's. */
+  tones?: { ink: string; land: string; background: string };
 };
 
 /** Flat world map with the visited countries in stamp ink. Decorative for screen readers. */
@@ -23,7 +25,11 @@ export const WorldMap = memo(function WorldMap({
   places,
   selected,
   onSelect,
+  tones,
 }: Props) {
+  const ink = tones?.ink ?? colors.stamp;
+  const land = tones?.land ?? colors.track;
+  const background = tones?.background ?? colors.background;
   const height = (width * MAP_HEIGHT) / MAP_WIDTH;
   return (
     <View
@@ -38,8 +44,8 @@ export const WorldMap = memo(function WorldMap({
             <Path
               key={country.iso}
               d={country.d}
-              fill={isVisited ? colors.stamp : colors.track}
-              stroke={country.iso === selected ? colors.textPrimary : colors.background}
+              fill={isVisited ? ink : land}
+              stroke={country.iso === selected ? colors.textPrimary : background}
               strokeWidth={country.iso === selected ? 0.6 : 0.25}
               onPress={isVisited && onSelect ? () => onSelect(country.iso) : undefined}
             />
@@ -53,8 +59,8 @@ export const WorldMap = memo(function WorldMap({
               cx={x}
               cy={y}
               r={1.4}
-              fill={colors.stamp}
-              stroke={colors.background}
+              fill={ink}
+              stroke={background}
               strokeWidth={0.5}
             />
           );

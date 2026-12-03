@@ -218,3 +218,11 @@ export function newAchievements(before: TripSummary[], after: TripSummary[]): Ac
     .filter((a) => a.unlocked && !had.has(a.id))
     .map((a) => a.id);
 }
+
+/** Latest unlocked achievements (for the share image), most recent first; achievements without a day (none expected) go last. */
+export function latestAchievements(all: Achievement[], max = 3): Achievement[] {
+  return all
+    .filter((achievement) => achievement.unlocked)
+    .sort((a, b) => (b.day ?? '').localeCompare(a.day ?? ''))
+    .slice(0, max);
+}

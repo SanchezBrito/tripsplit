@@ -1,5 +1,5 @@
 import { Share2, X } from 'lucide-react-native';
-import { useRef, useState } from 'react';
+import { useRef, useState, type ComponentType, type Ref } from 'react';
 import { Modal, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -12,13 +12,22 @@ import { onPhoto, radius, sizes, spacing } from '@/theme';
 
 import type { HistoryStats } from './recap';
 import { CARD_RATIO, CARD_WIDTH, ShareCard, type CardRef } from './share-card';
+
 import { shareCardImage, type ShareResult } from './share-image';
+
+/** Any 9:16 card to share: it gets the width to draw at and the ref to capture. */
+export type ShareableCard = ComponentType<{ width: number; ref?: Ref<CardRef> }>;
 
 /** Room kept below the card for the share button and its message. */
 const ACTIONS_HEIGHT = 140;
 
 type Props = {
-  stats: HistoryStats;
+  /** The history "wrapped" card… */
+  stats?: HistoryStats;
+  /** …or any other 9:16 card (e.g. the passport). */
+  Card?: ShareableCard;
+  /** Title of the phone's share menu. Default: the history one. */
+  dialogTitle?: string;
   visible: boolean;
   onClose: () => void;
   /** The text version, for where an image can't be shared (web). */
@@ -26,7 +35,7 @@ type Props = {
 };
 
 /** Shows the card as it will be shared, with one button to share it. */
-export function SharePreview({ stats, visible, onClose, fallbackText }: Props) {
+export function SharePreview({ stats, Card, dialogTitle, visible, onClose, fallbackText }: Props) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const window = useWindowDimensions();
@@ -42,7 +51,12 @@ export function SharePreview({ stats, visible, onClose, fallbackText }: Props) {
     setBusy(true);
     setResult(null);
     try {
-      setResult(await shareCardImage(card, { dialogTitle: t('history.share'), fallbackText }));
+      setResult(
+        await shareCardImage(card, {
+          dialogTitle: dialogTitle ?? t('history.share'),
+          fallbackText,
+        }),
+      );
       haptics.success();
     } catch (caught) {
       // Closing the browser's share menu without picking an app is not an error.
@@ -66,7 +80,11 @@ export function SharePreview({ stats, visible, onClose, fallbackText }: Props) {
         ]}
         accessibilityViewIsModal
       >
-        <ShareCard ref={card} stats={stats} width={width} />
+        {Card ? (
+          <Card ref={card} width={width} />
+        ) : stats ? (
+          <ShareCard ref={card} stats={stats} width={width} />
+        ) : null}
 
         <View style={[styles.actions, { width }]}>
           <Button
