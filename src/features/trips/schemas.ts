@@ -126,6 +126,7 @@ export const tripRowSchema = z.object({
   currency: z.string(),
   cover: z.enum(TRIP_COVERS).catch('route'),
   invite_code: z.string(),
+  completed_at: z.string().nullable().catch(null),
   trip_members: z.array(
     z.object({
       user_id: z.string(),
@@ -156,7 +157,7 @@ export type TripRow = z.infer<typeof tripRowSchema>;
 /** Columns asked to the API, including members (with their names) and budget blocks. */
 export const TRIP_SELECT = `
   id, name, destination_name, country_code, lat, lng, start_date, end_date,
-  currency, cover, invite_code,
+  currency, cover, invite_code, completed_at,
   trip_members ( user_id, role, profiles ( display_name ) ),
   budget_blocks ( id, name, category, amount_minor, position ),
   expenses ( trip_amount_minor, block_id, kind )
@@ -215,5 +216,6 @@ export function toTripSummary(row: TripRow, myUserId: string): TripSummary {
     blocks,
     myRole: members.find((member) => member.id === myUserId)?.role ?? 'member',
     inviteCode: row.invite_code,
+    completedAt: row.completed_at,
   };
 }

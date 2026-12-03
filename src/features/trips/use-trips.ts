@@ -52,6 +52,12 @@ export function useUpdateTrip(id: string) {
   return useTripMutation((values: TripFormValues) => api.updateTrip(id, values));
 }
 
+export function useSetTripCompleted() {
+  return useTripMutation(({ id, completed }: { id: string; completed: boolean }) =>
+    api.setTripCompleted(id, completed),
+  );
+}
+
 export function useDeleteTrip() {
   return useTripMutation((id: string) => api.deleteTrip(id));
 }

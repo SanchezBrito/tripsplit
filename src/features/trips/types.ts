@@ -59,6 +59,8 @@ export type TripSummary = {
   /** My role in this trip. */
   myRole: MemberRole;
   inviteCode: string;
+  /** When the organiser marked it as completed (ISO), or null while it is active. */
+  completedAt: string | null;
 };
 
 /** A destination picked in the search. */

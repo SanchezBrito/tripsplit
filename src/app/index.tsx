@@ -1,5 +1,5 @@
 import { router, useFocusEffect } from 'expo-router';
-import { Plane } from 'lucide-react-native';
+import { ChevronRight, History, Plane } from 'lucide-react-native';
 import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -23,10 +23,12 @@ import { mockMe } from '@/features/trips/mock-trips';
 import type { Person, TripSummary } from '@/features/trips/types';
 import { TripError } from '@/features/trips/api';
 import { TripCarousel } from '@/features/trips/trip-carousel';
+import { activeTrips } from '@/features/history/recap';
+import { PressableScale } from '@/components/pressable-scale';
 import { useDeleteTrip, useLeaveTrip, useTrips } from '@/features/trips/use-trips';
 import { confirmDestructive, showMessage } from '@/lib/confirm';
 import { haptics } from '@/lib/haptics';
-import { colors, motion, radius, screenPadding, spacing } from '@/theme';
+import { colors, motion, radius, screenPadding, sizes, spacing } from '@/theme';
 
 /** Wait for the push animation to finish before resetting the (now hidden) globe. */
 const RESET_AFTER_OPEN_MS = 600;
@@ -38,7 +40,10 @@ export default function HomeScreen() {
   const { t } = useTranslation();
   const { isDemoMode, session } = useAuth();
   const { data: profile } = useProfile();
-  const { data: trips, isPending, isError, refetch } = useTrips();
+  const { data: allTrips, isPending, isError, refetch } = useTrips();
+  // Completed trips live in the history, not here.
+  const trips = allTrips ? activeTrips(allTrips) : undefined;
+  const pastTrips = allTrips ? allTrips.length - (trips?.length ?? 0) : 0;
   const { width } = useWindowDimensions();
   const [focus, setFocus] = useState<{ lat: number; lng: number } | null>(null);
   const preferences = useCurrentPreferences();
@@ -166,7 +171,7 @@ export default function HomeScreen() {
             <Text variant="body">{t('home.loadError')}</Text>
             <Button label={t('home.retry')} variant="glass" onPress={() => void refetch()} />
           </View>
-        ) : trips.length === 0 ? (
+        ) : !trips || trips.length === 0 ? (
           <EmptyState
             icon={Plane}
             title={t('home.empty.title')}
@@ -194,6 +199,31 @@ export default function HomeScreen() {
             />
           </Animated.View>
         )}
+        {!isPending && !isError ? (
+          <PressableScale
+            accessibilityRole="button"
+            accessibilityHint={t('history.buttonHint', { count: pastTrips })}
+            onPress={() => router.push('/history')}
+            style={styles.historyButton}
+          >
+            <View style={styles.historyIcon}>
+              <History
+                size={sizes.icon.md}
+                color={colors.onAccent}
+                strokeWidth={sizes.iconStroke}
+              />
+            </View>
+            <View style={styles.flex}>
+              <Text variant="bodyStrong">{t('history.button')}</Text>
+              <Text variant="caption">{t('history.buttonHint', { count: pastTrips })}</Text>
+            </View>
+            <ChevronRight
+              size={sizes.icon.md}
+              color={colors.textSecondary}
+              strokeWidth={sizes.iconStroke}
+            />
+          </PressableScale>
+        ) : null}
       </ScrollView>
       <PreferenceSheets open={sheet} onClose={() => setSheet(null)} />
     </SafeAreaView>
@@ -236,4 +266,24 @@ const styles = StyleSheet.create({
   list: { gap: spacing.md },
   actions: { gap: spacing.sm },
   error: { gap: spacing.md, alignItems: 'flex-start' },
+  flex: { flex: 1 },
+  historyButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    padding: spacing.md,
+    borderRadius: radius.lg,
+    borderCurve: 'continuous',
+    borderWidth: 1,
+    borderColor: colors.glassBorder,
+    backgroundColor: colors.surface,
+  },
+  historyIcon: {
+    width: sizes.touchTarget,
+    height: sizes.touchTarget,
+    borderRadius: radius.full,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.accent,
+  },
 });

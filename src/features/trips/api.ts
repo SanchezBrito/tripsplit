@@ -116,6 +116,15 @@ export async function updateTrip(id: string, values: TripFormValues): Promise<vo
   if (error) fail(error);
 }
 
+/** Organiser only: closes the trip (it moves to the history) or reopens it. */
+export async function setTripCompleted(id: string, completed: boolean): Promise<void> {
+  const { error } = await client()
+    .from('trips')
+    .update({ completed_at: completed ? new Date().toISOString() : null })
+    .eq('id', id);
+  if (error) fail(error);
+}
+
 export async function deleteTrip(id: string): Promise<void> {
   const { error } = await client().from('trips').delete().eq('id', id);
   if (error) fail(error);

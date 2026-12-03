@@ -405,6 +405,7 @@ export type Database = {
       };
       trips: {
         Row: {
+          completed_at: string | null;
           country_code: string;
           cover: string;
           created_at: string;
@@ -422,6 +423,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          completed_at?: string | null;
           country_code: string;
           cover?: string;
           created_at?: string;
@@ -438,6 +440,7 @@ export type Database = {
           updated_at?: string;
         };
         Update: {
+          completed_at?: string | null;
           country_code?: string;
           cover?: string;
           created_at?: string;

@@ -25,6 +25,7 @@ import { ExpensesSection } from '@/features/expenses/trip-expenses';
 import { ConvertedAmount } from '@/features/rates/converted-amount';
 import { TripError } from '@/features/trips/api';
 import { CATEGORY_ICONS } from '@/features/trips/category-icons';
+import { CompletedBanner, CompleteTripButton } from '@/features/history/complete-trip';
 import { InviteSheet } from '@/features/trips/invite-sheet';
 import type { BudgetBlock, TripSummary } from '@/features/trips/types';
 import { useLeaveTrip, useRemoveMember, useTrip } from '@/features/trips/use-trips';
@@ -116,11 +117,13 @@ export default function TripScreen() {
             {photo ? <PhotoCredit photo={photo} /> : null}
           </Animated.View>
 
+          <CompletedBanner trip={trip} />
           <BudgetSummary trip={trip} />
           <ExpensesSection trip={trip} />
           <ChatPreview trip={trip} />
           <BlocksSection trip={trip} />
           <PeopleSection trip={trip} />
+          <CompleteTripButton trip={trip} />
         </View>
       </ScrollView>
       {back}
