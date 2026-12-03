@@ -76,6 +76,22 @@ export function useTransferOwnership() {
   );
 }
 
+export function useAddGuest() {
+  return useTripMutation(({ tripId, name }: { tripId: string; name: string }) =>
+    api.addGuest(tripId, name),
+  );
+}
+
+export function useRenameGuest() {
+  return useTripMutation(({ guestId, name }: { guestId: string; name: string }) =>
+    api.renameGuest(guestId, name),
+  );
+}
+
+export function useClaimGuest() {
+  return useTripMutation((guestId: string) => api.claimGuest(guestId));
+}
+
 /** The organiser removes someone from the trip. */
 export function useRemoveMember() {
   return useTripMutation(({ tripId, userId }: { tripId: string; userId: string }) =>

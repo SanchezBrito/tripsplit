@@ -108,6 +108,7 @@
 - [x] ¿Olvidaste la contraseña? con código por email (falta que Alex añada {{ .Token }} a la plantilla de Supabase)
 - [x] Borrar la cuenta sin romper los viajes compartidos
 - [x] Pasar el rol de organizador a otro miembro
+- [x] Personas sin cuenta en el viaje (invitados) y "¿Eres alguno de ellos?" al unirte
 - [ ] Notificaciones push con la app cerrada (necesita build propia + cuenta de Apple Developer)
 - [ ] **Siguiente:** más dinamismo y claridad de uso en el diseño (lo pidió Alex)
 

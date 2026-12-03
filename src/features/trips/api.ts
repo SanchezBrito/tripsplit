@@ -162,6 +162,24 @@ export async function transferOwnership(tripId: string, newOwner: string): Promi
   if (error) fail(error);
 }
 
+/** Any member adds someone without an account, by name. Returns the guest's id. */
+export async function addGuest(tripId: string, name: string): Promise<string> {
+  const { data, error } = await client().rpc('add_guest', { p_trip_id: tripId, p_name: name });
+  if (error) fail(error);
+  return data;
+}
+
+export async function renameGuest(guestId: string, name: string): Promise<void> {
+  const { error } = await client().rpc('rename_guest', { p_guest_id: guestId, p_name: name });
+  if (error) fail(error);
+}
+
+/** "That guest is me": their expenses and shares become mine and the guest disappears. */
+export async function claimGuest(guestId: string): Promise<void> {
+  const { error } = await client().rpc('claim_guest', { p_guest_id: guestId });
+  if (error) fail(error);
+}
+
 /** Leaving the trip (my own user) or, for the organiser, removing a member. */
 export async function leaveTrip(tripId: string, userId: string): Promise<void> {
   const { error } = await client()

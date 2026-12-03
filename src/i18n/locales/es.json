@@ -470,5 +470,25 @@
     "choose": "Elegir una foto",
     "change": "Cambiar la foto",
     "automatic": "Usar la foto automática"
+  },
+  "guests": {
+    "noAccount": "Sin cuenta",
+    "addRow": "Añadir a alguien sin cuenta",
+    "addRowHint": "Paga y debe como los demás, aunque no use la app",
+    "addTitle": "Añadir a alguien sin cuenta",
+    "addHint": "Si luego se une al viaje con su cuenta, podrá decir que es esta persona y sus gastos pasarán a su cuenta.",
+    "name": "Nombre",
+    "add": "Añadir",
+    "edit": "Editar a {{name}}",
+    "guestHint": "No tiene cuenta. Cualquiera del viaje puede apuntar sus gastos.",
+    "claim": "Soy yo: pasar sus gastos a mi cuenta",
+    "claimTitle": "¿Eres {{name}}?",
+    "claimBody": "Todo lo que pagó y lo que debe pasará a tu cuenta, y {{name}} desaparecerá de la lista. Los saldos del grupo no cambian.",
+    "claimConfirm": "Sí, soy yo",
+    "removeBody": "Sus gastos se quedan en el viaje. Sale de la lista de personas.",
+    "whoTitle": "¿Eres alguno de ellos?",
+    "whoHint": "Ya te habían apuntado en este viaje sin cuenta. Si eres tú, sus gastos pasarán a tu cuenta.",
+    "imGuest": "Soy {{name}}",
+    "noneOfThem": "No, ninguno"
   }
 }

@@ -213,6 +213,7 @@ export type Database = {
           avatar_url: string | null;
           created_at: string;
           display_name: string;
+          guest_trip_id: string | null;
           id: string;
           preferred_currency: string;
           preferred_language: string;
@@ -223,6 +224,7 @@ export type Database = {
           avatar_url?: string | null;
           created_at?: string;
           display_name: string;
+          guest_trip_id?: string | null;
           id: string;
           preferred_currency?: string;
           preferred_language?: string;
@@ -232,12 +234,21 @@ export type Database = {
           avatar_url?: string | null;
           created_at?: string;
           display_name?: string;
+          guest_trip_id?: string | null;
           id?: string;
           preferred_currency?: string;
           preferred_language?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: 'profiles_guest_trip_id_fkey';
+            columns: ['guest_trip_id'];
+            isOneToOne: false;
+            referencedRelation: 'trips';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       receipt_scans: {
         Row: {
@@ -474,12 +485,21 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      add_guest: {
+        Args: { p_name: string; p_trip_id: string };
+        Returns: string;
+      };
+      claim_guest: { Args: { p_guest_id: string }; Returns: undefined };
       delete_my_account: {
         Args: Record<PropertyKey, never>;
         Returns: undefined;
       };
       join_trip: { Args: { code: string }; Returns: string };
       regenerate_invite_code: { Args: { p_trip_id: string }; Returns: string };
+      rename_guest: {
+        Args: { p_guest_id: string; p_name: string };
+        Returns: undefined;
+      };
       save_expense: {
         Args: {
           p_amount_minor: number;

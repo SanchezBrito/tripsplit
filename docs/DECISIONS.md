@@ -376,3 +376,15 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
   de Wikidata tardaba entre 0,3 y 5,5 s.
 - La foto ya funcionaba para estos lugares (Wikidata P18); se añadió una búsqueda de texto como último intento para
   nombres que no son título de artículo. La comprobación de distancia (60 km) evita fotos de otro sitio.
+
+## 053 — Personas sin cuenta (invitados)
+
+- **Elegido:** un invitado es un `profile` sin login con `guest_trip_id` (el único viaje al que pertenece). Como gastos,
+  repartos y saldos apuntan a `profiles`, los invitados pagan y deben sin tocar nada más. Si se borra el viaje, se
+  borran sus invitados.
+- Cualquier miembro añade o renombra invitados; el organizador los quita (regla de siempre).
+- Al unirse con código, si el viaje tiene invitados se pregunta "¿Eres alguno de ellos?". `claim_guest` pasa sus
+  gastos y repartos a tu cuenta (sumando si los dos estabais en el mismo gasto) y borra los pagos que quedarían de ti
+  a ti. Los saldos no cambian.
+- Un invitado nunca puede ser organizador (no puede entrar). Al borrar tu cuenta, tus viajes pasan a alguien con cuenta.
+- Alternativa descartada: una tabla aparte de invitados; obligaba a duplicar toda la lógica de gastos.

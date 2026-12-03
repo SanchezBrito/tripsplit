@@ -111,6 +111,11 @@ describe('toTripSummary', () => {
     invite_code: 'A1B2C3D4E5',
     trip_members: [
       { user_id: 'u-ben', role: 'member', profiles: { display_name: 'Ben' } },
+      {
+        user_id: 'g-laura',
+        role: 'member',
+        profiles: { display_name: 'Laura', guest_trip_id: 't-1' },
+      },
       { user_id: 'u-ana', role: 'owner', profiles: { display_name: 'Ana' } },
     ],
     budget_blocks: [
@@ -128,7 +133,9 @@ describe('toTripSummary', () => {
     const trip = toTripSummary(row, 'u-ben');
     expect(trip.budgetMinor).toBe(90000);
     expect(trip.blocks.map((block) => block.id)).toEqual(['b1', 'b2']);
-    expect(trip.members.map((member) => member.name)).toEqual(['Ana', 'Ben']);
+    // Owner, then people with an account, then guests.
+    expect(trip.members.map((member) => member.name)).toEqual(['Ana', 'Ben', 'Laura']);
+    expect(trip.members.map((member) => member.isGuest)).toEqual([false, false, true]);
     expect(trip.myRole).toBe('member');
     expect(trip.spentMinor).toBe(30000);
     expect(trip.blocks[0]?.spentMinor).toBe(25000);

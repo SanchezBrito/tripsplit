@@ -30,7 +30,8 @@ export default function JoinTripScreen() {
     try {
       const id = await joinTrip.mutateAsync(parsed.data);
       haptics.success();
-      router.replace({ pathname: '/trips/[id]', params: { id } });
+      // "joined" makes the trip ask whether you are one of its guests (if it has any).
+      router.replace({ pathname: '/trips/[id]', params: { id, joined: '1' } });
     } catch (caught) {
       setError(caught instanceof TripError ? caught.key : 'trips.errors.generic');
     }

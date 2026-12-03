@@ -470,5 +470,25 @@
     "choose": "Tria una foto",
     "change": "Canvia la foto",
     "automatic": "Fes servir la foto automàtica"
+  },
+  "guests": {
+    "noAccount": "Sense compte",
+    "addRow": "Afegeix algú sense compte",
+    "addRowHint": "Paga i deu com els altres, encara que no faci servir l’app",
+    "addTitle": "Afegeix algú sense compte",
+    "addHint": "Si després s’uneix al viatge amb el seu compte, podrà dir que és aquesta persona i les seves despeses passaran al seu compte.",
+    "name": "Nom",
+    "add": "Afegeix",
+    "edit": "Edita {{name}}",
+    "guestHint": "No té compte. Qualsevol del viatge pot apuntar les seves despeses.",
+    "claim": "Soc jo: passa les seves despeses al meu compte",
+    "claimTitle": "Ets {{name}}?",
+    "claimBody": "Tot el que ha pagat i el que deu passarà al teu compte, i {{name}} desapareixerà de la llista. Els saldos del grup no canvien.",
+    "claimConfirm": "Sí, soc jo",
+    "removeBody": "Les seves despeses es queden al viatge. Surt de la llista de persones.",
+    "whoTitle": "Ets algun d’ells?",
+    "whoHint": "Ja t’havien apuntat en aquest viatge sense compte. Si ets tu, les seves despeses passaran al teu compte.",
+    "imGuest": "Soc {{name}}",
+    "noneOfThem": "No, cap"
   }
 }

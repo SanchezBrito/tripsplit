@@ -20,7 +20,11 @@ export type BudgetCategory = (typeof BUDGET_CATEGORIES)[number];
 
 export type MemberRole = 'owner' | 'member';
 
-export type TripMember = Person & { role: MemberRole };
+export type TripMember = Person & {
+  role: MemberRole;
+  /** Added by name, without an account: can't sign in, but pays and owes like anyone. */
+  isGuest?: boolean;
+};
 
 export type BudgetBlock = {
   id: string;

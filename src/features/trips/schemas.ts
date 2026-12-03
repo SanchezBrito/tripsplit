@@ -133,7 +133,12 @@ export const tripRowSchema = z.object({
     z.object({
       user_id: z.string(),
       role: z.enum(['owner', 'member']),
-      profiles: z.object({ display_name: z.string() }).nullable(),
+      profiles: z
+        .object({
+          display_name: z.string(),
+          guest_trip_id: z.string().nullable().optional().catch(null),
+        })
+        .nullable(),
     }),
   ),
   budget_blocks: z.array(
@@ -160,7 +165,7 @@ export type TripRow = z.infer<typeof tripRowSchema>;
 export const TRIP_SELECT = `
   id, name, destination_name, country_code, lat, lng, start_date, end_date,
   currency, cover, invite_code, completed_at, cover_photo_path, created_at,
-  trip_members ( user_id, role, profiles ( display_name ) ),
+  trip_members ( user_id, role, profiles ( display_name, guest_trip_id ) ),
   budget_blocks ( id, name, category, amount_minor, position ),
   expenses ( trip_amount_minor, block_id, kind )
 `;
@@ -187,16 +192,17 @@ export function toTripSummary(row: TripRow, myUserId: string): TripSummary {
     }))
     .sort((a, b) => a.position - b.position || a.name.localeCompare(b.name));
 
-  // Owner first, then everyone else by name.
+  // Owner first, then members with an account, then guests; each group by name.
+  const rank = (member: { role: MemberRole; isGuest: boolean }) =>
+    member.role === 'owner' ? 0 : member.isGuest ? 2 : 1;
   const members = row.trip_members
     .map((member) => ({
       id: member.user_id,
       name: member.profiles?.display_name ?? '',
       role: member.role as MemberRole,
+      isGuest: Boolean(member.profiles?.guest_trip_id),
     }))
-    .sort((a, b) =>
-      a.role === b.role ? a.name.localeCompare(b.name) : a.role === 'owner' ? -1 : 1,
-    );
+    .sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
 
   return {
     id: row.id,

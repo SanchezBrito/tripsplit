@@ -271,3 +271,17 @@ Avisos del revisor aceptados: las 4 funciones privilegiadas a propósito (`join_
 - Solo se envía el texto escrito y el idioma (validado con `/^[a-z]{2,3}$/` antes de usarlo en el subdominio de Wikipedia).
 - Las respuestas de Wikipedia y Wikidata se validan con Zod; los ids de Wikidata (`Qd+`) y los códigos de país (`[A-Z]{2}`) se comprueban antes de usarlos.
 - El nombre del destino sigue limitado (120 caracteres) y la base de datos mantiene sus checks.
+
+### Invitados sin cuenta (2026-12-03)
+
+| Pieza                    | Regla                                                                                      |
+| ------------------------ | ------------------------------------------------------------------------------------------ |
+| `profiles.guest_trip_id` | Solo lo escriben las funciones; la app no tiene permiso de insertar perfiles               |
+| `add_guest` (definer)    | Solo miembros del viaje; nombre de 1 a 50 caracteres; máximo 20 invitados por viaje        |
+| `rename_guest` (definer) | Solo invitados (nunca un usuario real) y solo miembros de su viaje                         |
+| `claim_guest` (definer)  | Solo miembros con cuenta de ese viaje; solo toca las filas de ese invitado                 |
+| Ver invitados            | La política de siempre: solo ves perfiles de gente con la que compartes viaje              |
+| Organizador              | Un invitado nunca puede serlo (`transfer_trip_ownership` y `delete_my_account` lo impiden) |
+
+Riesgo aceptado: cualquier miembro puede decir "soy yo" de un invitado. Ya podía editar todos los gastos del viaje,
+así que no gana permisos nuevos. Test: `supabase/tests/guests.test.sql` (11 paquetes en `npm run db:test`).

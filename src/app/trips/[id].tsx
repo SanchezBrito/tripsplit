@@ -8,6 +8,7 @@ import {
   Plus,
   Share2,
   UserMinus,
+  UserPlus,
 } from 'lucide-react-native';
 import { useState } from 'react';
 import { Linking, ScrollView, StyleSheet, View } from 'react-native';
@@ -36,8 +37,9 @@ import { ConvertedAmount } from '@/features/rates/converted-amount';
 import { TripError } from '@/features/trips/api';
 import { CATEGORY_ICONS } from '@/features/trips/category-icons';
 import { CompletedBanner, CompleteTripButton } from '@/features/history/complete-trip';
+import { AddGuestSheet, ClaimGuestSheet, GuestSheet } from '@/features/trips/guest-sheet';
 import { InviteSheet } from '@/features/trips/invite-sheet';
-import type { BudgetBlock, TripSummary } from '@/features/trips/types';
+import type { BudgetBlock, TripMember, TripSummary } from '@/features/trips/types';
 import {
   useLeaveTrip,
   useRemoveMember,
@@ -55,7 +57,8 @@ const MAX_WIDTH = 520;
 
 export default function TripScreen() {
   const { t, i18n } = useTranslation();
-  const { id } = useLocalSearchParams<{ id: string }>();
+  // "joined" is set by the join screen: if the trip has guests, ask "are you one of them?".
+  const { id, joined } = useLocalSearchParams<{ id: string; joined?: string }>();
   const { data: trip, error, refetch, isPending } = useTrip(id);
   const insets = useSafeAreaInsets();
   const [inviteOpen, setInviteOpen] = useState(false);
@@ -137,6 +140,11 @@ export default function TripScreen() {
           <ChatPreview trip={trip} />
           <BlocksSection trip={trip} />
           <PeopleSection trip={trip} />
+          <ClaimGuestSheet
+            guests={trip.members.filter((member) => member.isGuest)}
+            visible={joined === '1' && trip.members.some((member) => member.isGuest)}
+            onClose={() => router.setParams({ joined: undefined })}
+          />
           <CompleteTripButton trip={trip} />
         </View>
       </ScrollView>
@@ -308,6 +316,8 @@ function PeopleSection({ trip }: { trip: TripSummary }) {
   const leaveTrip = useLeaveTrip();
   const remove = useRemoveMember();
   const transfer = useTransferOwnership();
+  const [addOpen, setAddOpen] = useState(false);
+  const [guest, setGuest] = useState<TripMember | null>(null);
 
   const makeOwner = async (member: { id: string; name: string }) => {
     const confirmed = await confirmAction({
@@ -354,10 +364,19 @@ function PeopleSection({ trip }: { trip: TripSummary }) {
           return (
             <View key={member.id} style={styles.row}>
               <Avatar person={member} size="sm" />
-              <Text variant="bodyStrong" style={styles.flex} numberOfLines={1}>
-                {isMe ? `${member.name} (${t('trip.you')})` : member.name}
-              </Text>
-              {member.role === 'owner' ? (
+              <View style={styles.flex}>
+                <Text variant="bodyStrong" numberOfLines={1}>
+                  {isMe ? `${member.name} (${t('trip.you')})` : member.name}
+                </Text>
+                {member.isGuest ? <Text variant="caption">{t('guests.noAccount')}</Text> : null}
+              </View>
+              {member.isGuest ? (
+                <IconButton
+                  icon={Pencil}
+                  accessibilityLabel={t('guests.edit', { name: member.name })}
+                  onPress={() => setGuest(member)}
+                />
+              ) : member.role === 'owner' ? (
                 <View style={styles.tag}>
                   <Text variant="captionStrong" color={colors.route}>
                     {t('trip.owner')}
@@ -380,7 +399,42 @@ function PeopleSection({ trip }: { trip: TripSummary }) {
             </View>
           );
         })}
+        <PressableScale
+          accessibilityRole="button"
+          onPress={() => setAddOpen(true)}
+          style={styles.row}
+        >
+          <View style={styles.addIcon}>
+            <UserPlus
+              size={sizes.icon.md}
+              color={colors.accentText}
+              strokeWidth={sizes.iconStroke}
+            />
+          </View>
+          <View style={styles.flex}>
+            <Text variant="bodyStrong" color={colors.accentText}>
+              {t('guests.addRow')}
+            </Text>
+            <Text variant="caption">{t('guests.addRowHint')}</Text>
+          </View>
+        </PressableScale>
       </ListGroup>
+
+      <AddGuestSheet
+        key={`add-${String(addOpen)}`}
+        trip={trip}
+        visible={addOpen}
+        onClose={() => setAddOpen(false)}
+      />
+      {guest ? (
+        <GuestSheet
+          key={guest.id}
+          trip={trip}
+          guest={guest}
+          visible
+          onClose={() => setGuest(null)}
+        />
+      ) : null}
 
       {trip.myRole === 'member' ? (
         <PressableScale
@@ -403,6 +457,16 @@ const styles = StyleSheet.create({
   scroll: { paddingBottom: spacing.huge },
   hero: { overflow: 'hidden', backgroundColor: colors.backgroundDeep },
   memberActions: { flexDirection: 'row', gap: spacing.xs },
+  addIcon: {
+    width: sizes.avatar.sm,
+    height: sizes.avatar.sm,
+    borderRadius: radius.full,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderStyle: 'dashed',
+    borderColor: colors.accentText,
+  },
   topActions: { flexDirection: 'row', gap: spacing.sm },
   topBar: {
     position: 'absolute',

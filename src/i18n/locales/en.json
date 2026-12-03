@@ -470,5 +470,25 @@
     "choose": "Choose a photo",
     "change": "Change the photo",
     "automatic": "Use the automatic photo"
+  },
+  "guests": {
+    "noAccount": "No account",
+    "addRow": "Add someone without an account",
+    "addRowHint": "They pay and owe like everyone else, even without the app",
+    "addTitle": "Add someone without an account",
+    "addHint": "If they join the trip later with their own account, they can say they are this person and their expenses move to their account.",
+    "name": "Name",
+    "add": "Add",
+    "edit": "Edit {{name}}",
+    "guestHint": "No account. Anyone in the trip can add their expenses.",
+    "claim": "That's me: move their expenses to my account",
+    "claimTitle": "Are you {{name}}?",
+    "claimBody": "Everything they paid and owe moves to your account, and {{name}} leaves the list. The group balances stay the same.",
+    "claimConfirm": "Yes, it's me",
+    "removeBody": "Their expenses stay in the trip. They leave the list of people.",
+    "whoTitle": "Are you one of them?",
+    "whoHint": "Someone had already added you to this trip without an account. If this is you, their expenses move to your account.",
+    "imGuest": "I'm {{name}}",
+    "noneOfThem": "No, none of them"
   }
 }
