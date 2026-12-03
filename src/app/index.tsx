@@ -23,6 +23,7 @@ import { mockMe } from '@/features/trips/mock-trips';
 import type { Person, TripSummary } from '@/features/trips/types';
 import { TripError } from '@/features/trips/api';
 import { FeaturedTrip } from '@/features/trips/featured-trip';
+import { SampleTripButton } from '@/features/tutorial/sample-trip-button';
 import { TripCarousel } from '@/features/trips/trip-carousel';
 import { featuredTrip } from '@/features/trips/trip-status';
 import { today } from '@/lib/date';
@@ -221,6 +222,7 @@ export default function HomeScreen() {
                   onPress={createTrip}
                 />
                 <Button label={t('home.joinWithCode')} variant="glass" onPress={joinTrip} />
+                {!isDemoMode ? <SampleTripButton /> : null}
               </View>
             }
           />

@@ -29,6 +29,7 @@ export function SplitEditor({ members, state, onChange, currency, totalMinor }: 
   const { t, i18n } = useTranslation();
   const money = (minor: number) => formatMoney(minor, currency, i18n.language);
 
+  const footer = useSummary(state, members, currency, totalMinor);
   const equalShares =
     state.mode === 'equal' && totalMinor && state.included.length > 0
       ? new Map(
@@ -48,7 +49,7 @@ export function SplitEditor({ members, state, onChange, currency, totalMinor }: 
         onChange={(mode: SplitMode) => onChange({ ...state, mode })}
       />
 
-      <ListGroup footer={summary(state, members, currency, totalMinor, t, money, i18n.language)}>
+      <ListGroup footer={footer}>
         {members.map((member) => (
           <View key={member.id} style={styles.row}>
             <Avatar person={member} size="sm" />
@@ -91,15 +92,15 @@ export function SplitEditor({ members, state, onChange, currency, totalMinor }: 
 }
 
 /** Line under the list: what each one pays, or how much is left to assign. */
-function summary(
+function useSummary(
   state: SplitState,
   members: TripMember[],
   currency: string,
   totalMinor: number | null,
-  t: ReturnType<typeof useTranslation>['t'],
-  money: (minor: number) => string,
-  locale: string,
 ): string {
+  const { t, i18n } = useTranslation();
+  const locale = i18n.language;
+  const money = (minor: number) => formatMoney(minor, currency, locale);
   if (state.mode === 'equal') {
     return t('expenses.equalHint', { count: state.included.length });
   }

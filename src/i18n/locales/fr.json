@@ -869,6 +869,18 @@
         "title": "Invite ton groupe",
         "body": "Partage le code et chacun note ses dépenses depuis son téléphone."
       }
+    },
+    "sampleData": {
+      "tripName": "Lisbonne (exemple)",
+      "lodging": "Logement",
+      "food": "Repas et visites",
+      "transport": "Transport",
+      "dinner": "Dîner à Alfama",
+      "taxi": "Taxi depuis l’aéroport",
+      "museum": "Musée des azulejos",
+      "flat": "Appartement",
+      "planTram": "Tram 28 dans Alfama",
+      "planDinner": "Dîner avec fado"
     }
   }
 }

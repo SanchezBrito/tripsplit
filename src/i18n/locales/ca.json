@@ -869,6 +869,18 @@
         "title": "Convida el teu grup",
         "body": "Comparteix el codi i cadascú apunta les seves despeses des del seu mòbil."
       }
+    },
+    "sampleData": {
+      "tripName": "Lisboa (exemple)",
+      "lodging": "Allotjament",
+      "food": "Menjar i visites",
+      "transport": "Transport",
+      "dinner": "Sopar a Alfama",
+      "taxi": "Taxi des de l’aeroport",
+      "museum": "Museu de les rajoles",
+      "flat": "Apartament",
+      "planTram": "Tramvia 28 per Alfama",
+      "planDinner": "Sopar amb fado"
     }
   }
 }

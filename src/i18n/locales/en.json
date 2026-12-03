@@ -869,6 +869,18 @@
         "title": "Invite your group",
         "body": "Share the code and everyone adds their expenses from their phone."
       }
+    },
+    "sampleData": {
+      "tripName": "Lisbon (sample)",
+      "lodging": "Accommodation",
+      "food": "Food and visits",
+      "transport": "Transport",
+      "dinner": "Dinner in Alfama",
+      "taxi": "Taxi from the airport",
+      "museum": "Tile museum",
+      "flat": "Apartment",
+      "planTram": "Tram 28 through Alfama",
+      "planDinner": "Dinner with fado"
     }
   }
 }

@@ -487,3 +487,14 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
   teclado. La validación y el guardado sin conexión no cambian.
 - **Inicio**: el viaje en curso (o el próximo) destacado con día del viaje, gasto de hoy, tu saldo y accesos rápidos.
 - En la web deslizar con el ratón funciona peor: allí se edita/borra tocando el gasto, como antes.
+
+## 063 — Tutorial: guía con burbujas y viaje de ejemplo
+
+- **Guía con burbujas** la primera vez que se abre un viaje en el móvil (pestaña Resumen): pestañas, "+ Gasto",
+  tus cuentas e invitar. La pantalla se oscurece salvo el elemento señalado (4 paneles alrededor, medido con
+  `measureInWindow`, dentro de un `Modal` para que vaya encima de todo y funcione igual en la web). Si un elemento no
+  está en pantalla, ese paso se salta. Se guarda "visto" en el móvil (`createSeenStore` ahora acepta la clave y se
+  puede reiniciar) y en Ajustes > Ayuda se puede volver a ver.
+- **Viaje de ejemplo** ("Lisboa (ejemplo)") desde el inicio vacío: se crea con las mismas llamadas que un viaje real
+  (mismas validaciones y RLS, sin cambios en la base de datos): 3 invitados sin cuenta (Ana, Ben, Carla), 3 bloques
+  que suman 600 €, 4 gastos y 2 planes. Datos en una función pura con tests; se borra como cualquier viaje.
