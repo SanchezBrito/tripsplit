@@ -1,4 +1,4 @@
-import { Children, Fragment, type ReactNode } from 'react';
+import { Children, Fragment, isValidElement, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { LinearTransition } from 'react-native-reanimated';
 
@@ -36,7 +36,8 @@ export function ListGroup({ title, footer, children }: Props) {
       ) : null}
       <Animated.View layout={LinearTransition.duration(motion.duration.base)} style={styles.group}>
         {rows.map((row, index) => (
-          <Fragment key={index}>
+          // The row's own key, so rows that move (filtering, a new expense) keep their identity.
+          <Fragment key={isValidElement(row) && row.key !== null ? row.key : index}>
             {index > 0 ? <View style={styles.separator} /> : null}
             {row}
           </Fragment>

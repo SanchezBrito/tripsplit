@@ -4,6 +4,7 @@ import { useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { AnimatedNumber } from '@/components/animated-number';
 import { IconButton } from '@/components/icon-button';
 import { ProgressBar } from '@/components/progress-bar';
 import { Skeleton, SkeletonBox } from '@/components/skeleton';
@@ -67,9 +68,15 @@ export function PassportScreen({ ranking, actions }: { ranking?: ReactNode; acti
               total: WORLD_COUNTRY_COUNT,
             })}
           >
-            <Text variant="hero" color={colors.stamp}>
-              {t('passport.percent', { percent: formatPercent(stats.percent, locale) })}
-            </Text>
+            {/* Tenths of a percent, so the count is a whole number. */}
+            <AnimatedNumber
+              variant="hero"
+              color={colors.stamp}
+              value={Math.round(stats.percent * 10)}
+              format={(tenths) =>
+                t('passport.percent', { percent: formatPercent(tenths / 10, locale) })
+              }
+            />
             <Text variant="body" color={colors.textSecondary}>
               {t('passport.ofTheWorld', { countries: stats.countries, total: WORLD_COUNTRY_COUNT })}
             </Text>

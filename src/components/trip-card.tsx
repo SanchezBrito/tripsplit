@@ -15,6 +15,7 @@ import { Badge } from './badge';
 import { DestinationBackdrop } from './destination-backdrop';
 import { Flag } from './flag';
 import { PressableScale } from './pressable-scale';
+import { AnimatedNumber } from './animated-number';
 import { ProgressBar } from './progress-bar';
 import { Text } from './text';
 
@@ -97,9 +98,14 @@ export function TripCard({ trip, onPress, onLongPress }: Props) {
           <>
             <ProgressBar progress={progress} accessibilityLabel={t('trip.budget')} />
             <View style={styles.spentRow}>
-              <Text variant="captionStrong" color={onPhoto.text}>
-                {spentOf}
-              </Text>
+              <AnimatedNumber
+                variant="captionStrong"
+                color={onPhoto.text}
+                value={trip.spentMinor}
+                format={(spent) =>
+                  t('trip.spentOf', { spent: money(spent), budget: money(trip.budgetMinor) })
+                }
+              />
               <ConvertedAmount
                 minor={trip.spentMinor}
                 currency={trip.currency}

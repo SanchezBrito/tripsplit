@@ -322,7 +322,10 @@
     "filterAll": "Tout le monde",
     "noMatches": "Aucune dépense ne correspond à la recherche.",
     "emptyTitle": "Pas encore de dépenses",
-    "emptyBody": "Ajoute la première ou scanne un ticket : les comptes se font tout seuls."
+    "emptyBody": "Ajoute la première ou scanne un ticket : les comptes se font tout seuls.",
+    "editShort": "Modifier",
+    "deleteShort": "Supprimer",
+    "swipeHint": "Glisse vers la gauche pour modifier ou supprimer"
   },
   "balances": {
     "title": "Soldes",

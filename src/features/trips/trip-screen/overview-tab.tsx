@@ -3,6 +3,7 @@ import { CalendarDays, ChevronRight, ReceiptText, Scale, Wallet } from 'lucide-r
 import { Linking, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { AnimatedNumber } from '@/components/animated-number';
 import { Avatar } from '@/components/avatar';
 import { ListGroup } from '@/components/list-group';
 import { PressableScale } from '@/components/pressable-scale';
@@ -69,9 +70,12 @@ export function BudgetSummary({ trip }: { trip: TripSummary }) {
       {hasBudget ? (
         <>
           <View style={styles.amountRow}>
-            <Text variant="display" color={progress > 1 ? colors.danger : colors.textPrimary}>
-              {money(trip.spentMinor)}
-            </Text>
+            <AnimatedNumber
+              variant="display"
+              color={progress > 1 ? colors.danger : colors.textPrimary}
+              value={trip.spentMinor}
+              format={money}
+            />
             <Text variant="body" color={colors.textSecondary}>
               {t('trip.ofBudget', { budget: money(trip.budgetMinor) })}
             </Text>

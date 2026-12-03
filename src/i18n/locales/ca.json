@@ -322,7 +322,10 @@
     "filterAll": "Tothom",
     "noMatches": "Cap despesa coincideix amb la cerca.",
     "emptyTitle": "Encara no hi ha despeses",
-    "emptyBody": "Apunta la primera o escaneja un tiquet: els comptes es fan sols."
+    "emptyBody": "Apunta la primera o escaneja un tiquet: els comptes es fan sols.",
+    "editShort": "Edita",
+    "deleteShort": "Esborra",
+    "swipeHint": "Llisca a l’esquerra per editar o esborrar"
   },
   "balances": {
     "title": "Saldos",

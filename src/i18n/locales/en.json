@@ -322,7 +322,10 @@
     "filterAll": "Everyone",
     "noMatches": "No expense matches the search.",
     "emptyTitle": "No expenses yet",
-    "emptyBody": "Add the first one or scan a receipt: the maths does itself."
+    "emptyBody": "Add the first one or scan a receipt: the maths does itself.",
+    "editShort": "Edit",
+    "deleteShort": "Delete",
+    "swipeHint": "Swipe left to edit or delete"
   },
   "balances": {
     "title": "Balances",
