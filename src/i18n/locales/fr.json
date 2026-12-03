@@ -138,7 +138,18 @@
       "emailNotConfirmed": "Confirme ton e-mail avant de te connecter : vérifie ta boîte de réception.",
       "weakPassword": "Ce mot de passe est trop facile. Essaies-en un autre.",
       "rateLimited": "Trop de tentatives. Attends une minute et réessaie.",
-      "generic": "Ça n’a pas marché. Vérifie ta connexion et réessaie."
+      "generic": "Ça n’a pas marché. Vérifie ta connexion et réessaie.",
+      "invalidCode": "Le code n’est pas valide ou a expiré. Demandez-en un nouveau."
+    },
+    "forgot": {
+      "link": "Mot de passe oublié ?",
+      "title": "Récupérer votre compte",
+      "emailStep": "Nous vous enverrons un code par e-mail pour créer un nouveau mot de passe.",
+      "send": "Envoyer le code",
+      "codeStep": "Si {{email}} a un compte, nous lui avons envoyé un code. Saisissez-le ici avec votre nouveau mot de passe.",
+      "code": "Code reçu par e-mail",
+      "save": "Enregistrer et se connecter",
+      "resend": "Utiliser un autre e-mail"
     }
   },
   "trips": {

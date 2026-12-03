@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { fieldErrors, signInSchema, signUpSchema } from './schemas';
+import { fieldErrors, recoveryCodeSchema, signInSchema, signUpSchema } from './schemas';
 
 describe('signUpSchema', () => {
   it('accepts valid data and normalises the email', () => {
@@ -47,5 +47,14 @@ describe('signInSchema', () => {
   it('only requires a password to be present', () => {
     expect(signInSchema.safeParse({ email: 'a@b.co', password: 'x' }).success).toBe(true);
     expect(signInSchema.safeParse({ email: 'a@b.co', password: '' }).success).toBe(false);
+  });
+});
+
+describe('recoveryCodeSchema', () => {
+  it('accepts the digits of the email code and nothing else', () => {
+    expect(recoveryCodeSchema.safeParse(' 123456 ').success).toBe(true);
+    expect(recoveryCodeSchema.safeParse('12345678').success).toBe(true);
+    expect(recoveryCodeSchema.safeParse('12345').success).toBe(false);
+    expect(recoveryCodeSchema.safeParse('12a456').success).toBe(false);
   });
 });

@@ -138,7 +138,18 @@
       "emailNotConfirmed": "Confirma el correu abans d’entrar: revisa la safata d’entrada.",
       "weakPassword": "Aquesta contrasenya és massa fàcil. Prova’n una altra.",
       "rateLimited": "Massa intents. Espera un minut i torna-ho a provar.",
-      "generic": "No s'ha pogut completar. Revisa la connexió i torna-ho a provar."
+      "generic": "No s'ha pogut completar. Revisa la connexió i torna-ho a provar.",
+      "invalidCode": "El codi no és vàlid o ha caducat. Demana’n un de nou."
+    },
+    "forgot": {
+      "link": "Has oblidat la contrasenya?",
+      "title": "Recupera el teu compte",
+      "emailStep": "T'enviarem un codi per correu per crear una contrasenya nova.",
+      "send": "Envia el codi",
+      "codeStep": "Si {{email}} té compte, t'hem enviat un codi. Escriu-lo aquí amb la contrasenya nova.",
+      "code": "Codi del correu",
+      "save": "Desa i entra",
+      "resend": "Fes servir un altre correu"
     }
   },
   "trips": {

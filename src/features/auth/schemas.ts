@@ -29,6 +29,14 @@ export const displayNameSchema = z
   .min(1, { error: 'auth.errors.nameRequired' })
   .max(50, { error: 'auth.errors.nameTooLong' });
 
+export const emailSchema = email;
+
+/** The code from the "reset password" email: only digits. */
+export const recoveryCodeSchema = z
+  .string()
+  .trim()
+  .regex(/^\d{6,10}$/, { error: 'auth.errors.invalidCode' });
+
 /** A new password follows the same rules as at sign-up. */
 export const newPasswordSchema = password;
 

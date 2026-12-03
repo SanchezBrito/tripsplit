@@ -14,6 +14,7 @@ export type AuthErrorKey =
   | 'auth.errors.emailNotConfirmed'
   | 'auth.errors.weakPassword'
   | 'auth.errors.rateLimited'
+  | 'auth.errors.invalidCode'
   | 'auth.errors.generic';
 
 /** Maps Supabase Auth error codes to our messages. */
@@ -28,6 +29,9 @@ export function authErrorKey(error: Pick<AuthError, 'code'>): AuthErrorKey {
       return 'auth.errors.emailNotConfirmed';
     case 'weak_password':
       return 'auth.errors.weakPassword';
+    case 'otp_expired':
+    case 'otp_disabled':
+      return 'auth.errors.invalidCode';
     case 'over_request_rate_limit':
     case 'over_email_send_rate_limit':
       return 'auth.errors.rateLimited';
@@ -53,6 +57,32 @@ export async function signUp({ displayName, email, password }: SignUpInput): Pro
   if (error) return { ok: false, errorKey: authErrorKey(error) };
   // With email confirmation on (Supabase default), there is no session until the link is opened.
   return { ok: true, needsEmailConfirmation: data.session === null };
+}
+
+/**
+ * "Forgot password", step 1: Supabase emails a one-time code. For privacy the answer is the
+ * same whether or not the email has an account.
+ */
+export async function sendPasswordReset(email: string): Promise<AuthResult> {
+  if (!supabase) return { ok: false, errorKey: 'auth.errors.generic' };
+  const { error } = await supabase.auth.resetPasswordForEmail(email);
+  return error ? { ok: false, errorKey: authErrorKey(error) } : { ok: true };
+}
+
+/**
+ * Step 2: the code proves the email is yours (it signs you in), then the new password is
+ * saved straight away.
+ */
+export async function resetPasswordWithCode(
+  email: string,
+  code: string,
+  newPassword: string,
+): Promise<AuthResult> {
+  if (!supabase) return { ok: false, errorKey: 'auth.errors.generic' };
+  const verified = await supabase.auth.verifyOtp({ email, token: code, type: 'recovery' });
+  if (verified.error) return { ok: false, errorKey: authErrorKey(verified.error) };
+  const { error } = await supabase.auth.updateUser({ password: newPassword });
+  return error ? { ok: false, errorKey: authErrorKey(error) } : { ok: true };
 }
 
 /** Changes the password of the signed-in user (no email needed). */

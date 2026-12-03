@@ -11,6 +11,7 @@ import { PressableScale } from '@/components/pressable-scale';
 import { SegmentedControl } from '@/components/segmented-control';
 import { Text } from '@/components/text';
 import { TextField } from '@/components/text-field';
+import { ForgotPasswordSheet } from '@/features/auth/forgot-password-sheet';
 import { signIn, signUp, type AuthErrorKey } from '@/features/auth/api';
 import { fieldErrors, signInSchema, signUpSchema } from '@/features/auth/schemas';
 import { Globe } from '@/features/globe/globe';
@@ -52,6 +53,7 @@ export default function SignInScreen() {
   const [errors, setErrors] = useState<Errors>({});
   const [notice, setNotice] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [forgotOpen, setForgotOpen] = useState(false);
 
   const isSignUp = mode === 'signUp';
   const globeSize = Math.min(width, MAX_WIDTH) * 1.1;
@@ -221,6 +223,21 @@ export default function SignInScreen() {
               </Animated.View>
             ) : null}
 
+            {!isSignUp ? (
+              <Animated.View layout={LAYOUT} style={styles.forgotRow}>
+                <PressableScale
+                  haptic="select"
+                  accessibilityRole="button"
+                  onPress={() => setForgotOpen(true)}
+                  style={styles.forgot}
+                >
+                  <Text variant="captionStrong" color={colors.accentText}>
+                    {t('auth.forgot.link')}
+                  </Text>
+                </PressableScale>
+              </Animated.View>
+            ) : null}
+
             <Animated.View layout={LAYOUT} style={styles.submit}>
               <Button
                 label={t(isSignUp ? 'auth.signUp' : 'auth.signIn')}
@@ -232,11 +249,19 @@ export default function SignInScreen() {
           </View>
         </View>
       </ScrollView>
+      <ForgotPasswordSheet
+        key={String(forgotOpen)}
+        visible={forgotOpen}
+        initialEmail={email}
+        onClose={() => setForgotOpen(false)}
+      />
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  forgotRow: { alignItems: 'flex-end', marginTop: -spacing.sm },
+  forgot: { minHeight: sizes.touchTarget, justifyContent: 'center' },
   safe: { flex: 1, backgroundColor: colors.background },
   content: {
     flexGrow: 1,

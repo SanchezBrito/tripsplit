@@ -138,7 +138,18 @@
       "emailNotConfirmed": "Confirm your email before signing in: check your inbox.",
       "weakPassword": "That password is too easy to guess. Try another one.",
       "rateLimited": "Too many attempts. Wait a minute and try again.",
-      "generic": "That did not work. Check your connection and try again."
+      "generic": "That did not work. Check your connection and try again.",
+      "invalidCode": "The code is not valid or has expired. Ask for a new one."
+    },
+    "forgot": {
+      "link": "Forgot your password?",
+      "title": "Recover your account",
+      "emailStep": "We'll email you a code to create a new password.",
+      "send": "Send code",
+      "codeStep": "If {{email}} has an account, we sent it a code. Type it here with your new password.",
+      "code": "Code from the email",
+      "save": "Save and sign in",
+      "resend": "Use another email"
     }
   },
   "trips": {

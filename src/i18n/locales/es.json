@@ -138,7 +138,18 @@
       "emailNotConfirmed": "Confirma tu email antes de entrar: revisa tu bandeja de entrada.",
       "weakPassword": "Esa contraseña es demasiado fácil. Prueba otra.",
       "rateLimited": "Demasiados intentos. Espera un minuto y vuelve a probar.",
-      "generic": "No se ha podido completar. Revisa tu conexión y vuelve a probar."
+      "generic": "No se ha podido completar. Revisa tu conexión y vuelve a probar.",
+      "invalidCode": "El código no es válido o ha caducado. Pide uno nuevo."
+    },
+    "forgot": {
+      "link": "¿Olvidaste la contraseña?",
+      "title": "Recupera tu cuenta",
+      "emailStep": "Te enviaremos un código por email para crear una contraseña nueva.",
+      "send": "Enviar código",
+      "codeStep": "Si {{email}} tiene cuenta, te hemos enviado un código. Escríbelo aquí junto a tu contraseña nueva.",
+      "code": "Código del email",
+      "save": "Guardar y entrar",
+      "resend": "Usar otro email"
     }
   },
   "trips": {
