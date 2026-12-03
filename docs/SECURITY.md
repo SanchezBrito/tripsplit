@@ -215,3 +215,26 @@ Tests: `supabase/tests/messages_rls.test.sql` (incluido en `npm run db:test`).
 | `trip_chat_settings`     | Leer y cambiar: miembros; tema de una lista cerrada; `updated_by` lo pone la BD         |
 
 Tests: `supabase/tests/chat_extras_rls.test.sql` (incluido en `npm run db:test`). Advisors: sin avisos nuevos.
+
+## Revisión general (2026-12-03)
+
+| Comprobación (en la BD real, solo lectura)                                        | Resultado  |
+| --------------------------------------------------------------------------------- | ---------- |
+| Tablas de `public` sin RLS                                                        | 0 ✅       |
+| Tablas sin ninguna política                                                       | 0 ✅       |
+| Permisos de `anon` sobre tablas                                                   | 0 ✅       |
+| Funciones `SECURITY DEFINER` ejecutables por `anon`                               | 0 ✅       |
+| Funciones sin `search_path` fijado                                                | 0 de 17 ✅ |
+| Ejecutables por usuarios con sesión: solo `join_trip` y los ayudantes `private.*` | ✅         |
+| Tests SQL de RLS (`npm run db:test`, 5 paquetes)                                  | ✅         |
+
+| Comprobación (código)                                                                  | Resultado |
+| -------------------------------------------------------------------------------------- | --------- |
+| Solo URL + clave publishable en la app; ninguna clave secreta en el bundle web         | ✅        |
+| Sin `eval`, `new Function`, `dangerouslySetInnerHTML` ni `console.log`                 | ✅        |
+| Datos externos (Open-Meteo, Frankfurter, Wikimedia, IA) validados con Zod              | ✅        |
+| **Arreglado:** el enlace del autor de la foto ahora solo abre páginas de Commons       | ✅ (test) |
+| `npm audit --omit=dev`: solo `minimatch` en `@expo/fingerprint` (herramienta de build) | Aceptado  |
+
+**Pendiente de configuración (no de código):** volver a activar _Confirm email_ en Supabase (se desactivó
+para las pruebas) y configurar un SMTP propio antes de abrir la app a más gente.
