@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { Camera, ChevronLeft, Pencil, Share2 } from 'lucide-react-native';
+import { Camera, ChevronLeft, CircleHelp, Pencil, Share2 } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import { Linking, Platform, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -37,6 +37,7 @@ import { colors, motion, screenPadding, sizes, spacing } from '@/theme';
 
 import { tripPhase } from '../trip-status';
 import { useTripTour } from '@/features/tutorial/trip-tour';
+import { tutorialSeen } from '@/features/tutorial/tutorial-seen';
 
 import { AddExpenseFab } from './add-expense-fab';
 import { GroupTab } from './group-tab';
@@ -184,6 +185,13 @@ function LoadedTrip({
     router.setParams({ tab: next === 'overview' ? undefined : next });
   };
 
+  /** "?" next to the trip name: back to the top of Overview and the tour starts again. */
+  const replayTour = () => {
+    scroll.current?.scrollTo({ y: 0, animated: false });
+    router.setParams({ tab: undefined });
+    tutorialSeen.reset();
+  };
+
   const pending = expenses?.filter((expense) => expense.pending).length ?? 0;
   const phase = tripPhase(trip, today());
 
@@ -211,6 +219,11 @@ function LoadedTrip({
               <Text variant="display" accessibilityRole="header" style={styles.flex}>
                 {trip.name}
               </Text>
+              <IconButton
+                icon={CircleHelp}
+                accessibilityLabel={t('tutorial.again')}
+                onPress={replayTour}
+              />
               <View ref={inviteRef} collapsable={false}>
                 <IconButton
                   icon={Share2}

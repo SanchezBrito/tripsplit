@@ -9,7 +9,7 @@ const START_DELAY_MS = 900;
 
 /**
  * The guided tour of the trip screen, the first time a trip is opened on this phone
- * (or again after "See the tutorial again" in Settings). Returns the refs to attach and
+ * (or again from the "?" next to the trip name). Returns the refs to attach and
  * the overlay to render.
  */
 export function useTripTour({ tab }: { tab: string }) {

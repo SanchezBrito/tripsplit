@@ -10,7 +10,6 @@ import { useAuth } from '@/features/auth/auth-provider';
 import { AccountSection } from '@/features/profile/account-section';
 import { LegalLinks } from '@/features/legal/legal-links';
 import { AppearanceEditor } from '@/features/settings/appearance-editor';
-import { TutorialSettings } from '@/features/tutorial/tutorial-settings';
 import { colors, screenPadding, sizes, spacing } from '@/theme';
 
 /** Appearance and account. Language and currency live on the home header. */
@@ -42,8 +41,6 @@ export default function SettingsScreen() {
       ) : (
         <AccountSection />
       )}
-
-      <TutorialSettings />
 
       <LegalLinks />
     </ScrollView>

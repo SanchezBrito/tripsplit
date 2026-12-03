@@ -494,7 +494,7 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
   tus cuentas e invitar. La pantalla se oscurece salvo el elemento señalado (4 paneles alrededor, medido con
   `measureInWindow`, dentro de un `Modal` para que vaya encima de todo y funcione igual en la web). Si un elemento no
   está en pantalla, ese paso se salta. Se guarda "visto" en el móvil (`createSeenStore` ahora acepta la clave y se
-  puede reiniciar) y en Ajustes > Ayuda se puede volver a ver.
+  puede reiniciar) y se puede volver a ver con el botón "?" junto al nombre del viaje (antes estaba en Ajustes, donde nadie lo encontraría).
 - **Viaje de ejemplo** ("Lisboa (ejemplo)") desde el inicio vacío: se crea con las mismas llamadas que un viaje real
   (mismas validaciones y RLS, sin cambios en la base de datos): 3 invitados sin cuenta (Ana, Ben, Carla), 3 bloques
   que suman 600 €, 4 gastos y 2 planes. Datos en una función pura con tests; se borra como cualquier viaje.
