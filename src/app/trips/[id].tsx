@@ -218,7 +218,10 @@ function BudgetSummary({ trip }: { trip: TripSummary }) {
       {hasBudget ? <ConvertedAmount minor={trip.budgetMinor} currency={trip.currency} /> : null}
       {hasBudget ? (
         <>
-          <ProgressBar progress={trip.spentMinor / trip.budgetMinor} />
+          <ProgressBar
+            progress={trip.spentMinor / trip.budgetMinor}
+            accessibilityLabel={t('trip.budget')}
+          />
           <Text variant="caption">
             {t('trip.spentOf', { spent: money(trip.spentMinor), budget: money(trip.budgetMinor) })}
           </Text>
@@ -293,7 +296,10 @@ function BlockRow({
         </Text>
         {block.amountMinor > 0 ? (
           <View style={styles.blockProgress}>
-            <ProgressBar progress={block.spentMinor / block.amountMinor} />
+            <ProgressBar
+              progress={block.spentMinor / block.amountMinor}
+              accessibilityLabel={block.name}
+            />
           </View>
         ) : null}
       </View>

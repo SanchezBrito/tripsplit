@@ -10,13 +10,20 @@ type Props = {
 
 export function ProgressBar({ progress, accessibilityLabel }: Props) {
   const over = progress > 1;
+  const percent = Math.round(Math.max(progress, 0) * 100);
   const width = `${Math.min(Math.max(progress, 0), 1) * 100}%` as const;
   return (
     <View
       style={styles.track}
       accessibilityRole="progressbar"
       accessibilityLabel={accessibilityLabel}
-      accessibilityValue={{ min: 0, max: 100, now: Math.round(progress * 100) }}
+      // Over budget reads as e.g. "120 %": the maximum grows so the value stays valid.
+      accessibilityValue={{
+        min: 0,
+        max: Math.max(100, percent),
+        now: percent,
+        text: `${percent} %`,
+      }}
     >
       <View style={[styles.fill, { width }, over ? styles.over : null]} />
     </View>

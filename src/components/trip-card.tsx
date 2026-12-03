@@ -95,7 +95,7 @@ export function TripCard({ trip, onPress, onLongPress }: Props) {
         </Text>
         {trip.budgetMinor > 0 ? (
           <>
-            <ProgressBar progress={progress} />
+            <ProgressBar progress={progress} accessibilityLabel={t('trip.budget')} />
             <View style={styles.spentRow}>
               <Text variant="captionStrong" color={onPhoto.text}>
                 {spentOf}

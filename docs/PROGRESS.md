@@ -116,6 +116,7 @@
 - [x] Avisos de presupuesto (al 80 % y al pasarse), en la pantalla del viaje y al guardar un gasto
 - [x] Pantallas de bienvenida la primera vez
 - [x] Política de privacidad y condiciones de uso (borrador; falta el email de contacto)
+- [x] Repaso de accesibilidad: barras de progreso con nombre y valor, títulos de sección como encabezados, pasos de la bienvenida
 - [ ] Notificaciones push con la app cerrada (necesita build propia + cuenta de Apple Developer)
 - [ ] **Siguiente:** más dinamismo y claridad de uso en el diseño (lo pidió Alex)
 

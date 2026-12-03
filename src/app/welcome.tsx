@@ -75,6 +75,7 @@ export default function WelcomeScreen() {
       <View style={styles.bottom}>
         <View
           style={styles.dots}
+          accessible
           accessibilityLabel={t('welcome.step', { index: index + 1, total: SLIDES.length })}
         >
           {SLIDES.map((slide, i) => (

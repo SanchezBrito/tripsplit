@@ -24,7 +24,13 @@ export function ListGroup({ title, footer, children }: Props) {
   return (
     <View style={styles.wrapper}>
       {title ? (
-        <Text variant="captionStrong" color={colors.textSecondary} style={styles.inset}>
+        <Text
+          variant="captionStrong"
+          color={colors.textSecondary}
+          style={styles.inset}
+          // Screen readers can jump from section to section.
+          accessibilityRole="header"
+        >
           {title}
         </Text>
       ) : null}
