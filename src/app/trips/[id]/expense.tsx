@@ -448,13 +448,13 @@ const styles = StyleSheet.create({
     gap: spacing.xxl,
   },
   section: { gap: spacing.sm },
-  amountBlock: { alignItems: 'center', gap: spacing.sm },
+  // Lined up with the fields below: amount on the left, currency pill on the right edge.
+  amountBlock: { gap: spacing.sm },
   amountRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   amountInput: {
     ...typography.hero,
-    minWidth: sizes.touchTarget * 2,
-    maxWidth: 260,
-    textAlign: 'right',
+    flex: 1,
+    textAlign: 'left',
     paddingVertical: 0,
   },
   amountInvalid: { color: colors.danger },

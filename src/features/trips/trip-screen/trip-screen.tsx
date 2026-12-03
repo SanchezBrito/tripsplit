@@ -172,11 +172,6 @@ function LoadedTrip({
       Extrapolation.CLAMP,
     ),
   }));
-  // The tab row scrolls with the page until it reaches the compact bar, then stays.
-  const tabsStyle = useAnimatedStyle(() => ({
-    opacity: headerHeight.get() > 0 ? 1 : 0,
-    transform: [{ translateY: Math.max(headerHeight.get() - y.get(), barHeight) }],
-  }));
 
   const openTab = (next: TripTab) => {
     // Keep the tabs where they are: if they were stuck at the top, the new tab starts there.
@@ -204,6 +199,8 @@ function LoadedTrip({
         bounces={Platform.OS === 'ios'}
         overScrollMode="never"
         contentContainerStyle={{ paddingBottom: insets.bottom + sizes.touchTarget * 3 }}
+        // The tab row is a native sticky header: it moves with the scroll itself, never a frame late.
+        stickyHeaderIndices={[1]}
       >
         <View onLayout={(event) => headerHeight.set(event.nativeEvent.layout.height)}>
           <View style={[styles.hero, { height: heroHeight }]}>
@@ -249,8 +246,21 @@ function LoadedTrip({
           </View>
         </View>
 
-        {/* Room for the tab row, which floats above and sticks to the top. */}
-        <View style={{ height: TABS_HEIGHT + spacing.lg }} />
+        {/*
+          Sticky tab row. The see-through top padding is the compact bar's height, pulled
+          back with a negative margin: the tabs sit where they always were, and once stuck
+          they rest just under the compact bar instead of behind it.
+        */}
+        <View
+          pointerEvents="box-none"
+          style={{ marginTop: -barHeight, paddingTop: barHeight, marginBottom: spacing.lg }}
+        >
+          <View ref={tabsRef} collapsable={false} style={[styles.tabs, { height: TABS_HEIGHT }]}>
+            <View style={styles.tabsInner}>
+              <TripTabs value={tab} onChange={openTab} badges={{ expenses: pending }} />
+            </View>
+          </View>
+        </View>
 
         <View key={tab} style={[styles.body, styles.content]}>
           {tab === 'overview' ? (
@@ -270,14 +280,6 @@ function LoadedTrip({
         <Text variant="headline" numberOfLines={1} style={styles.compactTitle}>
           {trip.name}
         </Text>
-      </Animated.View>
-
-      <Animated.View
-        ref={tabsRef}
-        collapsable={false}
-        style={[styles.tabs, { height: TABS_HEIGHT }, tabsStyle]}
-      >
-        <TripTabs value={tab} onChange={openTab} badges={{ expenses: pending }} />
       </Animated.View>
 
       {back}
@@ -366,15 +368,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: screenPadding + sizes.touchTarget * 2 + spacing.sm,
   },
   tabs: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
     justifyContent: 'center',
     backgroundColor: colors.background,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: colors.glassBorder,
   },
+  // The tabs line up with the content below on wide screens (web, tablets).
+  tabsInner: { width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center' },
   body: {
     width: '100%',
     maxWidth: MAX_WIDTH,

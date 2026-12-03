@@ -503,3 +503,14 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
 
 A Alex no le gustaba el aviso del viaje ("Faltan 4 días") bajo la bola del mundo: se quita y el inicio deja solo el
 pasaporte y la lista de viajes. El estado del viaje sigue en su propia pantalla (chip de fase y pestaña Resumen).
+
+## 065 — Pestañas del viaje como cabecera fija nativa
+
+- Las pestañas flotaban encima y se movían con un `translateY` calculado en cada scroll: en la web (y en Expo Go)
+  iban un fotograma tarde y "temblaban". Ahora son `stickyHeaderIndices` del propio ScrollView: el scroll las mueve
+  directamente. Un relleno transparente del alto de la barra compacta (con margen negativo) hace que, al quedarse
+  fijas, queden justo debajo de ella.
+- La fila de pestañas solo se desplaza de lado si la pestaña activa queda cortada; la primera etiqueta se alinea con
+  el borde del contenido y la píldora toma la altura y posición medidas de la pestaña.
+- En "Añadir gasto", el importe se alinea a la izquierda como el resto de campos y la píldora de moneda va al borde
+  derecho, en vez de quedar centrados.
