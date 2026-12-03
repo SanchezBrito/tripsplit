@@ -568,5 +568,23 @@
     "over": "{{name}}: os pasáis {{over}} de los {{budget}}.",
     "nearTitle": "Se acaba el presupuesto",
     "overTitle": "Os habéis pasado del presupuesto"
+  },
+  "welcome": {
+    "skip": "Saltar",
+    "next": "Siguiente",
+    "start": "Empezar",
+    "step": "Paso {{index}} de {{total}}",
+    "plan": {
+      "title": "Planead el viaje juntos",
+      "body": "Un presupuesto por bloques (alojamiento, comida, transporte…) y un plan por días que todo el grupo ve y edita."
+    },
+    "split": {
+      "title": "Apuntad cada gasto",
+      "body": "Quién pagó y cómo se reparte, en cualquier moneda. Escanea el ticket, apunta sin conexión y añade a quien no tiene cuenta."
+    },
+    "settle": {
+      "title": "Quedad en paz",
+      "body": "TripSplit calcula quién paga a quién con el menor número de pagos. Paga con PayPal y exporta el resumen al acabar."
+    }
   }
 }

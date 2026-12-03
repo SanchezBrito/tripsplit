@@ -568,5 +568,23 @@
     "over": "{{name}}: us passeu {{over}} dels {{budget}}.",
     "nearTitle": "S'acaba el pressupost",
     "overTitle": "Us heu passat del pressupost"
+  },
+  "welcome": {
+    "skip": "Omet",
+    "next": "Següent",
+    "start": "Comença",
+    "step": "Pas {{index}} de {{total}}",
+    "plan": {
+      "title": "Planifiqueu el viatge junts",
+      "body": "Un pressupost per blocs (allotjament, menjar, transport…) i un pla per dies que tot el grup veu i edita."
+    },
+    "split": {
+      "title": "Apunteu cada despesa",
+      "body": "Qui va pagar i com es reparteix, en qualsevol moneda. Escaneja el tiquet, apunta sense connexió i afegeix qui no té compte."
+    },
+    "settle": {
+      "title": "Quedeu en pau",
+      "body": "TripSplit calcula qui paga a qui amb el menor nombre de pagaments. Paga amb PayPal i exporta el resum en acabar."
+    }
   }
 }

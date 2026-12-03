@@ -568,5 +568,23 @@
     "over": "{{name}}: {{over}} over the {{budget}}.",
     "nearTitle": "The budget is running out",
     "overTitle": "You went over the budget"
+  },
+  "welcome": {
+    "skip": "Skip",
+    "next": "Next",
+    "start": "Get started",
+    "step": "Step {{index}} of {{total}}",
+    "plan": {
+      "title": "Plan the trip together",
+      "body": "A budget split into blocks (stay, food, transport…) and a day-by-day plan the whole group sees and edits."
+    },
+    "split": {
+      "title": "Add every expense",
+      "body": "Who paid and how it is split, in any currency. Scan the receipt, add offline and include people without an account."
+    },
+    "settle": {
+      "title": "Settle up",
+      "body": "TripSplit works out who pays whom with the fewest payments. Pay with PayPal and export the summary at the end."
+    }
   }
 }

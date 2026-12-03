@@ -568,5 +568,23 @@
     "over": "{{name}} : {{over}} de plus que les {{budget}}.",
     "nearTitle": "Le budget s’épuise",
     "overTitle": "Vous avez dépassé le budget"
+  },
+  "welcome": {
+    "skip": "Passer",
+    "next": "Suivant",
+    "start": "Commencer",
+    "step": "Étape {{index}} sur {{total}}",
+    "plan": {
+      "title": "Préparez le voyage ensemble",
+      "body": "Un budget par blocs (logement, repas, transport…) et un programme jour par jour que tout le groupe voit et modifie."
+    },
+    "split": {
+      "title": "Notez chaque dépense",
+      "body": "Qui a payé et comment on partage, dans n’importe quelle devise. Scanne le ticket, note hors connexion et ajoute ceux qui n’ont pas de compte."
+    },
+    "settle": {
+      "title": "Soyez quittes",
+      "body": "TripSplit calcule qui paie qui avec le moins de paiements possible. Paie avec PayPal et exporte le résumé à la fin."
+    }
   }
 }

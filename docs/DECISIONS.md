@@ -432,3 +432,9 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
   vibración de aviso justo al guardar el gasto que cruza el límite (solo la primera vez para cada nivel).
 - El cálculo es puro (`budget-alerts/alerts.ts`, con tests): al editar un gasto cuenta la diferencia, y si cambia
   de bloque, lo resta del viejo y lo suma al nuevo. Los pagos entre personas no cuentan como gasto.
+
+## 059 — Bienvenida (onboarding)
+
+- **Elegido:** 3 pantallas solo la primera vez, antes de iniciar sesión: planear, apuntar gastos y quedar en paz (el
+  orden de un viaje). "Saltar" siempre visible. Se guarda en el móvil (kv-store / localStorage, lectura síncrona como el
+  tema) y la ruta `welcome` va con `Stack.Protected`, así que al acabar se abre el inicio de sesión sin parpadeos.

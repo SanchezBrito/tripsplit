@@ -19,6 +19,7 @@ import { RealtimeSync } from '@/features/trips/realtime-sync';
 import { registerOfflineMutations } from '@/features/expenses/use-expenses';
 import { OfflineBanner } from '@/features/offline/offline-banner';
 import { SessionCacheGuard } from '@/features/offline/session-cache-guard';
+import { onboardingSeen } from '@/features/onboarding/onboarding-seen';
 import {
   CACHE_MAX_AGE,
   createQueryClient,
@@ -82,11 +83,13 @@ export default function RootLayout() {
 }
 
 /**
- * Route guards: signed-out users only see sign-in; signed-in users never see it.
+ * Route guards: signed-out users only see sign-in (and, the very first time, the welcome
+ * screens); signed-in users never see them.
  * In demo mode (no Supabase keys) everything is open and shows sample data.
  */
 function RootNavigator() {
   const { session, isLoading, isDemoMode } = useAuth();
+  const seenWelcome = onboardingSeen.useSeen();
 
   useEffect(() => {
     if (!isLoading) void SplashScreen.hideAsync();
@@ -113,8 +116,11 @@ function RootNavigator() {
         <Stack.Screen name="trips/[id]/scan" options={{ presentation: 'modal' }} />
         <Stack.Screen name="trips/[id]/chat" />
       </Stack.Protected>
-      <Stack.Protected guard={!canUseApp}>
-        <Stack.Screen name="sign-in" />
+      <Stack.Protected guard={!canUseApp && !seenWelcome}>
+        <Stack.Screen name="welcome" options={{ animation: 'fade' }} />
+      </Stack.Protected>
+      <Stack.Protected guard={!canUseApp && seenWelcome}>
+        <Stack.Screen name="sign-in" options={{ animation: 'fade' }} />
       </Stack.Protected>
     </Stack>
   );

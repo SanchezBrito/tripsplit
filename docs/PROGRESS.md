@@ -114,6 +114,7 @@
 - [x] Pagar con PayPal con el importe ya puesto (usuario de PayPal.me en Ajustes)
 - [x] Plan del viaje por días (itinerario sencillo, compartido y en tiempo real)
 - [x] Avisos de presupuesto (al 80 % y al pasarse), en la pantalla del viaje y al guardar un gasto
+- [x] Pantallas de bienvenida la primera vez
 - [ ] Notificaciones push con la app cerrada (necesita build propia + cuenta de Apple Developer)
 - [ ] **Siguiente:** más dinamismo y claridad de uso en el diseño (lo pidió Alex)
 
