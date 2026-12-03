@@ -499,5 +499,31 @@
     "sending_other": "Sending {{count}} expenses…",
     "pendingExpense": "Waiting to be sent",
     "failedTitle": "An expense couldn't be sent"
+  },
+  "export": {
+    "button": "Export the expenses",
+    "title": "Export",
+    "hint": "To keep, send or print once the trip is over.",
+    "pdf": "PDF summary",
+    "pdfHint": "Budget, balances, who pays whom and every expense",
+    "csv": "Spreadsheet (CSV)",
+    "csvHint": "One expense per row, with each person's part. Opens in Excel or Google Sheets",
+    "failed": "The file couldn't be created. Try again.",
+    "type": "Type",
+    "expense": "Expense",
+    "payment": "Payment between people",
+    "currency": "Currency",
+    "tripAmount": "Amount in {{currency}}",
+    "rate": "Rate",
+    "budget": "Budget",
+    "spent": "Spent",
+    "people": "People",
+    "byBlock": "By block",
+    "person": "Person",
+    "balance": "Balance",
+    "from": "Pays",
+    "to": "Receives",
+    "expenses": "Expenses",
+    "footer": "Made with TripSplit on {{date}}"
   }
 }

@@ -499,5 +499,31 @@
     "sending_other": "Pujant {{count}} despeses…",
     "pendingExpense": "Pendent de pujar",
     "failedTitle": "No s'ha pogut pujar una despesa"
+  },
+  "export": {
+    "button": "Exporta les despeses",
+    "title": "Exporta",
+    "hint": "Per guardar-ho, enviar-ho o imprimir-ho quan acabi el viatge.",
+    "pdf": "Resum en PDF",
+    "pdfHint": "Pressupost, saldos, qui paga a qui i totes les despeses",
+    "csv": "Full de càlcul (CSV)",
+    "csvHint": "Cada despesa en una fila, amb la part de cada persona. S'obre amb Excel o Google Sheets",
+    "failed": "No s'ha pogut crear el fitxer. Torna-ho a provar.",
+    "type": "Tipus",
+    "expense": "Despesa",
+    "payment": "Pagament entre persones",
+    "currency": "Moneda",
+    "tripAmount": "Import en {{currency}}",
+    "rate": "Canvi",
+    "budget": "Pressupost",
+    "spent": "Gastat",
+    "people": "Persones",
+    "byBlock": "Per bloc",
+    "person": "Persona",
+    "balance": "Saldo",
+    "from": "Paga",
+    "to": "Rep",
+    "expenses": "Despeses",
+    "footer": "Fet amb TripSplit el {{date}}"
   }
 }

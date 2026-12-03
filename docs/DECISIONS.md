@@ -398,3 +398,11 @@ Formato: qué elegimos, qué alternativas había y por qué. Útil para preparar
 - Sin duplicados: el móvil elige el id del gasto y `save_expense` inserta o, si ya existe, reescribe.
 - Al cambiar de usuario (o cerrar sesión) se borra todo lo guardado: en un móvil compartido nadie ve datos de otro.
 - Limitaciones: un gasto en otra moneda necesita un cambio ya cargado antes; borrar o marcar pagado sigue pidiendo conexión.
+
+## 055 — Exportar los gastos
+
+- **Elegido:** dos formatos. CSV (una fila por gasto y una columna por persona; `;` y coma decimal en es/ca/fr, como
+  espera Excel; con BOM para los acentos) y un resumen en PDF (`expo-print` convierte un HTML en PDF en el móvil).
+  Se comparten con el menú del sistema. En la web: el CSV se descarga y el resumen abre la ventana de imprimir.
+- Seguridad: las celdas que empiezan como una fórmula (=, +, -, @) llevan un apóstrofo (evita "CSV injection"), y todo
+  el texto del HTML se escapa.

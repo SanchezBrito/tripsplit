@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import {
   ArrowRight,
   Check,
+  Download,
   HandCoins,
   Plus,
   ReceiptText,
@@ -25,6 +26,7 @@ import { CATEGORY_ICONS } from '@/features/trips/category-icons';
 import { mockMe } from '@/features/trips/mock-trips';
 import type { Person, TripSummary } from '@/features/trips/types';
 import { TripError } from '@/features/trips/api';
+import { ExportSheet } from '@/features/export/export-sheet';
 import { confirmAction, confirmDestructive, showMessage } from '@/lib/confirm';
 import { haptics } from '@/lib/haptics';
 import { formatMoney } from '@/lib/money';
@@ -40,6 +42,7 @@ import { useDeleteExpense, useExpenses, useSettleDebt } from './use-expenses';
 export function ExpensesSection({ trip }: { trip: TripSummary }) {
   const { t } = useTranslation();
   const { data: expenses, isPending } = useExpenses(trip.id);
+  const [exportOpen, setExportOpen] = useState(false);
 
   const addExpense = () =>
     router.push({ pathname: '/trips/[id]/expense', params: { id: trip.id } });
@@ -71,6 +74,18 @@ export function ExpensesSection({ trip }: { trip: TripSummary }) {
           <Balances trip={trip} expenses={expenses} />
           <SpendingCharts trip={trip} expenses={expenses} />
           <ExpenseList trip={trip} expenses={expenses} />
+          <Button
+            label={t('export.button')}
+            icon={Download}
+            variant="glass"
+            onPress={() => setExportOpen(true)}
+          />
+          <ExportSheet
+            trip={trip}
+            expenses={expenses}
+            visible={exportOpen}
+            onClose={() => setExportOpen(false)}
+          />
         </>
       ) : null}
     </>

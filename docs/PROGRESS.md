@@ -110,6 +110,7 @@
 - [x] Pasar el rol de organizador a otro miembro
 - [x] Personas sin cuenta en el viaje (invitados) y "¿Eres alguno de ellos?" al unirte
 - [x] Funciona sin conexión: datos guardados en el móvil y gastos que se suben solos al volver
+- [x] Exportar los gastos: resumen en PDF y hoja de cálculo (CSV)
 - [ ] Notificaciones push con la app cerrada (necesita build propia + cuenta de Apple Developer)
 - [ ] **Siguiente:** más dinamismo y claridad de uso en el diseño (lo pidió Alex)
 

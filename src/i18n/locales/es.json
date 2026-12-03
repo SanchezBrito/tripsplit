@@ -499,5 +499,31 @@
     "sending_other": "Subiendo {{count}} gastos…",
     "pendingExpense": "Pendiente de subir",
     "failedTitle": "No se ha podido subir un gasto"
+  },
+  "export": {
+    "button": "Exportar los gastos",
+    "title": "Exportar",
+    "hint": "Para guardarlo, mandarlo o imprimirlo cuando acabe el viaje.",
+    "pdf": "Resumen en PDF",
+    "pdfHint": "Presupuesto, saldos, quién paga a quién y todos los gastos",
+    "csv": "Hoja de cálculo (CSV)",
+    "csvHint": "Cada gasto en una fila, con la parte de cada persona. Se abre en Excel o Google Sheets",
+    "failed": "No se ha podido crear el archivo. Vuelve a intentarlo.",
+    "type": "Tipo",
+    "expense": "Gasto",
+    "payment": "Pago entre personas",
+    "currency": "Moneda",
+    "tripAmount": "Importe en {{currency}}",
+    "rate": "Cambio",
+    "budget": "Presupuesto",
+    "spent": "Gastado",
+    "people": "Personas",
+    "byBlock": "Por bloque",
+    "person": "Persona",
+    "balance": "Saldo",
+    "from": "Paga",
+    "to": "Recibe",
+    "expenses": "Gastos",
+    "footer": "Hecho con TripSplit el {{date}}"
   }
 }
