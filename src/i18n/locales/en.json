@@ -840,5 +840,35 @@
       "saveErrorTitle": "Not saved",
       "saveError": "Check your connection and try again."
     }
+  },
+  "tutorial": {
+    "progress": "{{current}} of {{total}}",
+    "next": "Next",
+    "done": "Got it!",
+    "settingsTitle": "Help",
+    "again": "See the tutorial again",
+    "againHint": "Shows you how a trip works.",
+    "againReady": "It will show when you open a trip.",
+    "sample": "Try a sample trip",
+    "sampleCreating": "Getting your sample trip ready…",
+    "sampleError": "The sample trip could not be created. Try again.",
+    "steps": {
+      "tabs": {
+        "title": "The whole trip, in tabs",
+        "body": "Overview for every day, Expenses, Balances to see who pays whom, Plan and Group."
+      },
+      "fab": {
+        "title": "Add every expense here",
+        "body": "Tap to add an expense. Hold to scan a receipt."
+      },
+      "balance": {
+        "title": "Your balance at a glance",
+        "body": "See if you owe or are owed, and pay with one tap."
+      },
+      "invite": {
+        "title": "Invite your group",
+        "body": "Share the code and everyone adds their expenses from their phone."
+      }
+    }
   }
 }

@@ -29,4 +29,19 @@ describe('createSeenStore', () => {
     expect(() => broken.markSeen()).not.toThrow();
     expect(broken.get()).toBe(true);
   });
+
+  it('can use its own key and be reset', () => {
+    const saved = new Map<string, string>();
+    const storage = {
+      read: (key: string) => saved.get(key) ?? null,
+      write: (key: string, value: string) => void saved.set(key, value),
+    };
+    const tutorial = createSeenStore(storage, 'tripsplit.tutorial-seen');
+    tutorial.markSeen();
+    expect(saved.get('tripsplit.tutorial-seen')).toBe('1');
+    expect(saved.has('tripsplit.onboarding-seen')).toBe(false);
+    tutorial.reset();
+    expect(tutorial.get()).toBe(false);
+    expect(createSeenStore(storage, 'tripsplit.tutorial-seen').get()).toBe(false);
+  });
 });

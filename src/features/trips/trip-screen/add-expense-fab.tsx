@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { Plus, ScanLine } from 'lucide-react-native';
-import { useState } from 'react';
+import { useState, type ComponentRef, type Ref } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, {
@@ -26,9 +26,12 @@ const LABEL_WIDTH = 120;
 export function AddExpenseFab({
   tripId,
   collapsed,
+  ref,
 }: {
   tripId: string;
   collapsed: SharedValue<number>;
+  /** For the guided tour. */
+  ref?: Ref<ComponentRef<typeof View>>;
 }) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
@@ -66,29 +69,31 @@ export function AddExpenseFab({
           </PressableScale>
         </Animated.View>
       ) : null}
-      <PressableScale
-        accessibilityRole="button"
-        accessibilityLabel={t('expenses.add')}
-        accessibilityHint={t('trip.fab.hint')}
-        accessibilityActions={[{ name: 'scan', label: t('receipts.scan') }]}
-        onAccessibilityAction={(event) => {
-          if (event.nativeEvent.actionName === 'scan') scan();
-        }}
-        onPress={menuOpen ? () => setMenuOpen(false) : add}
-        onLongPress={() => {
-          haptics.press();
-          setMenuOpen(true);
-        }}
-        delayLongPress={350}
-        style={styles.fab}
-      >
-        <Plus size={sizes.icon.md} color={colors.onAccent} strokeWidth={2.4} />
-        <Animated.View style={[styles.labelClip, label]}>
-          <Text variant="label" color={colors.onAccent} numberOfLines={1} style={styles.label}>
-            {t('trip.fab.label')}
-          </Text>
-        </Animated.View>
-      </PressableScale>
+      <View ref={ref} collapsable={false}>
+        <PressableScale
+          accessibilityRole="button"
+          accessibilityLabel={t('expenses.add')}
+          accessibilityHint={t('trip.fab.hint')}
+          accessibilityActions={[{ name: 'scan', label: t('receipts.scan') }]}
+          onAccessibilityAction={(event) => {
+            if (event.nativeEvent.actionName === 'scan') scan();
+          }}
+          onPress={menuOpen ? () => setMenuOpen(false) : add}
+          onLongPress={() => {
+            haptics.press();
+            setMenuOpen(true);
+          }}
+          delayLongPress={350}
+          style={styles.fab}
+        >
+          <Plus size={sizes.icon.md} color={colors.onAccent} strokeWidth={2.4} />
+          <Animated.View style={[styles.labelClip, label]}>
+            <Text variant="label" color={colors.onAccent} numberOfLines={1} style={styles.label}>
+              {t('trip.fab.label')}
+            </Text>
+          </Animated.View>
+        </PressableScale>
+      </View>
     </View>
   );
 }

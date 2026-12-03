@@ -36,6 +36,8 @@ import { formatDateRange, today } from '@/lib/date';
 import { colors, motion, screenPadding, sizes, spacing } from '@/theme';
 
 import { tripPhase } from '../trip-status';
+import { useTripTour } from '@/features/tutorial/trip-tour';
+
 import { AddExpenseFab } from './add-expense-fab';
 import { GroupTab } from './group-tab';
 import { OverviewTab } from './overview-tab';
@@ -126,6 +128,8 @@ function LoadedTrip({
   const { data: expenses } = useExpenses(trip.id);
   const [inviteOpen, setInviteOpen] = useState(false);
   const scroll = useAnimatedRef<Animated.ScrollView>();
+  const tour = useTripTour({ tab });
+  const { tabsRef, fabRef, balanceRef, inviteRef } = tour.refs;
 
   // Height of the compact bar the header shrinks into (back button + trip name).
   const barHeight = insets.top + sizes.touchTarget + spacing.sm * 2;
@@ -207,11 +211,13 @@ function LoadedTrip({
               <Text variant="display" accessibilityRole="header" style={styles.flex}>
                 {trip.name}
               </Text>
-              <IconButton
-                icon={Share2}
-                accessibilityLabel={t('trip.inviteTitle')}
-                onPress={() => setInviteOpen(true)}
-              />
+              <View ref={inviteRef} collapsable={false}>
+                <IconButton
+                  icon={Share2}
+                  accessibilityLabel={t('trip.inviteTitle')}
+                  onPress={() => setInviteOpen(true)}
+                />
+              </View>
             </View>
             <Text variant="body" color={colors.textSecondary}>
               {trip.destinationName} ·{' '}
@@ -234,7 +240,9 @@ function LoadedTrip({
         <View style={{ height: TABS_HEIGHT + spacing.lg }} />
 
         <View key={tab} style={[styles.body, styles.content]}>
-          {tab === 'overview' ? <OverviewTab trip={trip} onOpenTab={openTab} /> : null}
+          {tab === 'overview' ? (
+            <OverviewTab trip={trip} onOpenTab={openTab} balanceRef={balanceRef} />
+          ) : null}
           {tab === 'expenses' ? <ExpensesTab trip={trip} /> : null}
           {tab === 'accounts' ? <AccountsTab trip={trip} /> : null}
           {tab === 'plan' ? <PlanTab trip={trip} /> : null}
@@ -251,13 +259,19 @@ function LoadedTrip({
         </Text>
       </Animated.View>
 
-      <Animated.View style={[styles.tabs, { height: TABS_HEIGHT }, tabsStyle]}>
+      <Animated.View
+        ref={tabsRef}
+        collapsable={false}
+        style={[styles.tabs, { height: TABS_HEIGHT }, tabsStyle]}
+      >
         <TripTabs value={tab} onChange={openTab} badges={{ expenses: pending }} />
       </Animated.View>
 
       {back}
 
-      {tab !== 'group' ? <AddExpenseFab tripId={trip.id} collapsed={fabCollapsed} /> : null}
+      {tab !== 'group' ? (
+        <AddExpenseFab ref={fabRef} tripId={trip.id} collapsed={fabCollapsed} />
+      ) : null}
 
       <ClaimGuestSheet
         guests={trip.members.filter((member) => member.isGuest)}
@@ -265,6 +279,7 @@ function LoadedTrip({
         onClose={() => router.setParams({ joined: undefined })}
       />
       <InviteSheet trip={trip} visible={inviteOpen} onClose={() => setInviteOpen(false)} />
+      {tour.element}
     </View>
   );
 }

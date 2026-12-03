@@ -840,5 +840,35 @@
       "saveErrorTitle": "No s’ha desat",
       "saveError": "Revisa la connexió i torna-ho a provar."
     }
+  },
+  "tutorial": {
+    "progress": "{{current}} de {{total}}",
+    "next": "Següent",
+    "done": "Entesos!",
+    "settingsTitle": "Ajuda",
+    "again": "Torna a veure el tutorial",
+    "againHint": "T’ensenya com funciona un viatge.",
+    "againReady": "Sortirà quan obris un viatge.",
+    "sample": "Prova amb un viatge d’exemple",
+    "sampleCreating": "Preparant el teu viatge d’exemple…",
+    "sampleError": "No s’ha pogut crear el viatge d’exemple. Torna-ho a provar.",
+    "steps": {
+      "tabs": {
+        "title": "Tot el viatge, en pestanyes",
+        "body": "Resum per al dia a dia, Despeses, Comptes per saber qui paga a qui, Pla i Grup."
+      },
+      "fab": {
+        "title": "Apunta aquí cada despesa",
+        "body": "Toca per afegir una despesa. Mantén premut per escanejar un tiquet."
+      },
+      "balance": {
+        "title": "Els teus comptes, d’un cop d’ull",
+        "body": "Veus si deus o et deuen, i pagues amb un toc."
+      },
+      "invite": {
+        "title": "Convida el teu grup",
+        "body": "Comparteix el codi i cadascú apunta les seves despeses des del seu mòbil."
+      }
+    }
   }
 }

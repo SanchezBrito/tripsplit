@@ -840,5 +840,35 @@
       "saveErrorTitle": "Non enregistré",
       "saveError": "Vérifie ta connexion et réessaie."
     }
+  },
+  "tutorial": {
+    "progress": "{{current}} sur {{total}}",
+    "next": "Suivant",
+    "done": "Compris !",
+    "settingsTitle": "Aide",
+    "again": "Revoir le tutoriel",
+    "againHint": "Te montre comment marche un voyage.",
+    "againReady": "Il s’affichera en ouvrant un voyage.",
+    "sample": "Essayer avec un voyage d’exemple",
+    "sampleCreating": "Préparation de ton voyage d’exemple…",
+    "sampleError": "Le voyage d’exemple n’a pas pu être créé. Réessaie.",
+    "steps": {
+      "tabs": {
+        "title": "Tout le voyage, en onglets",
+        "body": "Résumé pour chaque jour, Dépenses, Comptes pour savoir qui paie qui, Programme et Groupe."
+      },
+      "fab": {
+        "title": "Note chaque dépense ici",
+        "body": "Touche pour ajouter une dépense. Maintiens appuyé pour scanner un ticket."
+      },
+      "balance": {
+        "title": "Tes comptes en un coup d’œil",
+        "body": "Tu vois si tu dois ou si on te doit, et tu paies d’un geste."
+      },
+      "invite": {
+        "title": "Invite ton groupe",
+        "body": "Partage le code et chacun note ses dépenses depuis son téléphone."
+      }
+    }
   }
 }

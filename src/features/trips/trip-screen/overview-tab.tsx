@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
 import { CalendarDays, ChevronRight, ReceiptText, Scale, Wallet } from 'lucide-react-native';
+import type { ComponentRef, Ref } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -33,9 +34,12 @@ const RECENT = 3;
 export function OverviewTab({
   trip,
   onOpenTab,
+  balanceRef,
 }: {
   trip: TripSummary;
   onOpenTab: (tab: TripTab) => void;
+  /** For the guided tour, which points at "your balance". */
+  balanceRef?: Ref<ComponentRef<typeof View>>;
 }) {
   const { data: expenses } = useExpenses(trip.id);
   return (
@@ -44,7 +48,12 @@ export function OverviewTab({
       <BudgetSummary trip={trip} />
       <BudgetAlerts trip={trip} />
       {expenses && expenses.length > 0 ? (
-        <MyBalance trip={trip} expenses={expenses} onOpen={() => onOpenTab('accounts')} />
+        <MyBalance
+          ref={balanceRef}
+          trip={trip}
+          expenses={expenses}
+          onOpen={() => onOpenTab('accounts')}
+        />
       ) : null}
       <TodayPlan trip={trip} onOpen={() => onOpenTab('plan')} />
       {expenses && expenses.length > 0 ? (
@@ -107,10 +116,12 @@ function MyBalance({
   trip,
   expenses,
   onOpen,
+  ref,
 }: {
   trip: TripSummary;
   expenses: Expense[];
   onOpen: () => void;
+  ref?: Ref<ComponentRef<typeof View>>;
 }) {
   const { t, i18n } = useTranslation();
   const { person, label, me } = usePeople(trip);
@@ -119,7 +130,7 @@ function MyBalance({
   const even = iOwe.length === 0 && owedToMe === 0;
 
   return (
-    <View style={styles.panel}>
+    <View ref={ref} collapsable={false} style={styles.panel}>
       <PressableScale
         haptic={false}
         accessibilityRole="button"

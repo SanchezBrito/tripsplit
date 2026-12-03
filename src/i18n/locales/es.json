@@ -840,5 +840,35 @@
       "saveErrorTitle": "No se ha guardado",
       "saveError": "Revisa la conexión y vuelve a intentarlo."
     }
+  },
+  "tutorial": {
+    "progress": "{{current}} de {{total}}",
+    "next": "Siguiente",
+    "done": "¡Entendido!",
+    "settingsTitle": "Ayuda",
+    "again": "Ver el tutorial otra vez",
+    "againHint": "Te enseña cómo funciona un viaje.",
+    "againReady": "Saldrá al abrir un viaje.",
+    "sample": "Probar con un viaje de ejemplo",
+    "sampleCreating": "Preparando tu viaje de ejemplo…",
+    "sampleError": "No se ha podido crear el viaje de ejemplo. Vuelve a intentarlo.",
+    "steps": {
+      "tabs": {
+        "title": "Todo el viaje, en pestañas",
+        "body": "Resumen para el día a día, Gastos, Cuentas para saber quién paga a quién, Plan y Grupo."
+      },
+      "fab": {
+        "title": "Apunta cada gasto aquí",
+        "body": "Toca para añadir un gasto. Mantén pulsado para escanear un ticket."
+      },
+      "balance": {
+        "title": "Tus cuentas, de un vistazo",
+        "body": "Ves si debes o te deben, y pagas con un toque."
+      },
+      "invite": {
+        "title": "Invita a tu grupo",
+        "body": "Comparte el código y cada uno apunta sus gastos desde su móvil."
+      }
+    }
   }
 }
