@@ -60,7 +60,15 @@
     "tapToCopy": "Toca para copiar",
     "copyCodeLabel": "Código {{code}}. Toca para copiarlo.",
     "photoCredit": "Foto: {{credit}} · Wikimedia Commons",
-    "inviteTitle": "Invitar al viaje"
+    "inviteTitle": "Invitar al viaje",
+    "newCode": "Generar un código nuevo",
+    "newCodeTitle": "¿Generar un código nuevo?",
+    "newCodeBody": "El código actual dejará de funcionar. Quien ya está en el viaje no se ve afectado.",
+    "newCodeConfirm": "Generar",
+    "removeMember": "Quitar a {{name}} del viaje",
+    "removeTitle": "¿Quitar a {{name}}?",
+    "removeBody": "Dejará de ver el viaje. Sus gastos se quedan en los saldos.",
+    "removeConfirm": "Quitar"
   },
   "actions": {
     "createTrip": "Crear viaje",

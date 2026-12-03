@@ -60,7 +60,15 @@
     "tapToCopy": "Toca per copiar",
     "copyCodeLabel": "Codi {{code}}. Toca per copiar-lo.",
     "photoCredit": "Foto: {{credit}} · Wikimedia Commons",
-    "inviteTitle": "Convida al viatge"
+    "inviteTitle": "Convida al viatge",
+    "newCode": "Genera un codi nou",
+    "newCodeTitle": "Vols generar un codi nou?",
+    "newCodeBody": "El codi actual deixarà de funcionar. Qui ja és al viatge no es veu afectat.",
+    "newCodeConfirm": "Genera",
+    "removeMember": "Treu {{name}} del viatge",
+    "removeTitle": "Vols treure {{name}}?",
+    "removeBody": "Deixarà de veure el viatge. Les seves despeses es queden als saldos.",
+    "removeConfirm": "Treu"
   },
   "actions": {
     "createTrip": "Crear viatge",

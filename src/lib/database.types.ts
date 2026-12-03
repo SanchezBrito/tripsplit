@@ -469,6 +469,7 @@ export type Database = {
     };
     Functions: {
       join_trip: { Args: { code: string }; Returns: string };
+      regenerate_invite_code: { Args: { p_trip_id: string }; Returns: string };
       save_expense: {
         Args: {
           p_amount_minor: number;

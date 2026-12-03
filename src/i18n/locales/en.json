@@ -60,7 +60,15 @@
     "tapToCopy": "Tap to copy",
     "copyCodeLabel": "Code {{code}}. Tap to copy it.",
     "photoCredit": "Photo: {{credit}} · Wikimedia Commons",
-    "inviteTitle": "Invite to the trip"
+    "inviteTitle": "Invite to the trip",
+    "newCode": "Generate a new code",
+    "newCodeTitle": "Generate a new code?",
+    "newCodeBody": "The current code will stop working. People already in the trip aren't affected.",
+    "newCodeConfirm": "Generate",
+    "removeMember": "Remove {{name}} from the trip",
+    "removeTitle": "Remove {{name}}?",
+    "removeBody": "They will stop seeing the trip. Their expenses stay in the balances.",
+    "removeConfirm": "Remove"
   },
   "actions": {
     "createTrip": "Create trip",

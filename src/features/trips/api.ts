@@ -132,6 +132,14 @@ export async function joinTrip(code: string): Promise<string> {
   return data;
 }
 
+/** The organiser replaces the invite code; the old one stops working. */
+export async function regenerateInviteCode(tripId: string): Promise<string> {
+  const { data, error } = await client().rpc('regenerate_invite_code', { p_trip_id: tripId });
+  if (error) fail(error);
+  return data;
+}
+
+/** Leaving the trip (my own user) or, for the organiser, removing a member. */
 export async function leaveTrip(tripId: string, userId: string): Promise<void> {
   const { error } = await client()
     .from('trip_members')

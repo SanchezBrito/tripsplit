@@ -60,6 +60,17 @@ export function useJoinTrip() {
   return useTripMutation((code: string) => api.joinTrip(code));
 }
 
+export function useRegenerateInviteCode() {
+  return useTripMutation((tripId: string) => api.regenerateInviteCode(tripId));
+}
+
+/** The organiser removes someone from the trip. */
+export function useRemoveMember() {
+  return useTripMutation(({ tripId, userId }: { tripId: string; userId: string }) =>
+    api.leaveTrip(tripId, userId),
+  );
+}
+
 export function useLeaveTrip() {
   const userId = useUserId();
   return useTripMutation((tripId: string) => api.leaveTrip(tripId, userId ?? ''));

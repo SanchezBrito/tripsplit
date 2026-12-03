@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { ChevronLeft, LogOut, Pencil, Plus, Share2 } from 'lucide-react-native';
+import { ChevronLeft, LogOut, Pencil, Plus, Share2, UserMinus } from 'lucide-react-native';
 import { useState } from 'react';
 import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -27,7 +27,7 @@ import { TripError } from '@/features/trips/api';
 import { CATEGORY_ICONS } from '@/features/trips/category-icons';
 import { InviteSheet } from '@/features/trips/invite-sheet';
 import type { BudgetBlock, TripSummary } from '@/features/trips/types';
-import { useLeaveTrip, useTrip } from '@/features/trips/use-trips';
+import { useLeaveTrip, useRemoveMember, useTrip } from '@/features/trips/use-trips';
 import { confirmDestructive } from '@/lib/confirm';
 import { formatDateRange } from '@/lib/date';
 import { formatMoney } from '@/lib/money';
@@ -275,6 +275,17 @@ function PeopleSection({ trip }: { trip: TripSummary }) {
   const { t } = useTranslation();
   const { session } = useAuth();
   const leaveTrip = useLeaveTrip();
+  const remove = useRemoveMember();
+
+  const removeMember = async (member: { id: string; name: string }) => {
+    const confirmed = await confirmDestructive({
+      title: t('trip.removeTitle', { name: member.name }),
+      message: t('trip.removeBody'),
+      confirmLabel: t('trip.removeConfirm'),
+      cancelLabel: t('common.cancel'),
+    });
+    if (confirmed) remove.mutate({ tripId: trip.id, userId: member.id });
+  };
 
   const leave = async () => {
     const confirmed = await confirmDestructive({
@@ -305,6 +316,12 @@ function PeopleSection({ trip }: { trip: TripSummary }) {
                     {t('trip.owner')}
                   </Text>
                 </View>
+              ) : trip.myRole === 'owner' ? (
+                <IconButton
+                  icon={UserMinus}
+                  accessibilityLabel={t('trip.removeMember', { name: member.name })}
+                  onPress={() => void removeMember(member)}
+                />
               ) : null}
             </View>
           );
