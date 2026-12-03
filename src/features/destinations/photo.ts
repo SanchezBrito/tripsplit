@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { distanceKm } from '@/lib/geo';
 
 /**
  * Emblematic photo of a destination, from Wikimedia (free, no API key):
@@ -98,16 +99,6 @@ export function enwikiTitle(json: unknown, itemId: string): string | null {
   const parsed = sitelinksSchema.safeParse(json);
   if (!parsed.success) return null;
   return parsed.data.entities[itemId]?.sitelinks?.enwiki?.title ?? null;
-}
-
-/** Great-circle distance in km. */
-export function distanceKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
-  const rad = (deg: number) => (deg * Math.PI) / 180;
-  const dLat = rad(b.lat - a.lat);
-  const dLng = rad(b.lng - a.lng);
-  const h =
-    Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
-  return 2 * 6371 * Math.asin(Math.sqrt(h));
 }
 
 /** Maps, flags and coats of arms are not the photo of a place. */
@@ -365,3 +356,6 @@ export async function fetchDestinationPhoto(
   );
   return parseImageInfo(info);
 }
+
+// Kept here too: destination code already imports it from this file.
+export { distanceKm };
