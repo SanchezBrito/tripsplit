@@ -23,12 +23,17 @@ export const signInSchema = z.object({
   password: z.string().min(1, { error: 'auth.errors.passwordRequired' }),
 });
 
+export const displayNameSchema = z
+  .string()
+  .trim()
+  .min(1, { error: 'auth.errors.nameRequired' })
+  .max(50, { error: 'auth.errors.nameTooLong' });
+
+/** A new password follows the same rules as at sign-up. */
+export const newPasswordSchema = password;
+
 export const signUpSchema = z.object({
-  displayName: z
-    .string()
-    .trim()
-    .min(1, { error: 'auth.errors.nameRequired' })
-    .max(50, { error: 'auth.errors.nameTooLong' }),
+  displayName: displayNameSchema,
   email,
   password,
 });

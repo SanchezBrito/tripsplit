@@ -357,5 +357,16 @@
       "neon": "Neó",
       "mono": "Blanc i negre"
     }
+  },
+  "account": {
+    "edit": "Edita",
+    "changeName": "Canvia el teu nom",
+    "nameHint": "És el nom que veuen els teus companys de viatge.",
+    "changePassword": "Canvia la contrasenya",
+    "passwordHint": "Mínim 8 caràcters, amb lletres i números.",
+    "newPassword": "Contrasenya nova",
+    "repeatPassword": "Repeteix-la",
+    "passwordsDiffer": "Les dues contrasenyes no coincideixen.",
+    "save": "Desa"
   }
 }

@@ -357,5 +357,16 @@
       "neon": "Neón",
       "mono": "Blanco y negro"
     }
+  },
+  "account": {
+    "edit": "Editar",
+    "changeName": "Cambiar tu nombre",
+    "nameHint": "Es el nombre que ven tus compañeros de viaje.",
+    "changePassword": "Cambiar contraseña",
+    "passwordHint": "Mínimo 8 caracteres, con letras y números.",
+    "newPassword": "Contraseña nueva",
+    "repeatPassword": "Repítela",
+    "passwordsDiffer": "Las dos contraseñas no coinciden.",
+    "save": "Guardar"
   }
 }

@@ -39,6 +39,29 @@ export function useProfile() {
 
 type PreferencesPatch = { preferred_language?: string; preferred_currency?: string };
 
+/** Changes my display name (what my trip mates see). */
+export function useUpdateDisplayName() {
+  const { session } = useAuth();
+  const userId = session?.user.id;
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (displayName: string) => {
+      if (!supabase || !userId) throw new Error('Not signed in');
+      const { error } = await supabase
+        .from('profiles')
+        .update({ display_name: displayName })
+        .eq('id', userId);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: profileKey(userId) });
+      // Trip members show this name.
+      void queryClient.invalidateQueries({ queryKey: ['trips'] });
+    },
+  });
+}
+
 /** Saves language / currency on the profile so they follow the user to other devices. */
 export function useUpdatePreferences() {
   const { session } = useAuth();

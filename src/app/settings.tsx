@@ -1,21 +1,20 @@
 import { router } from 'expo-router';
-import { LogOut, X } from 'lucide-react-native';
+import { X } from 'lucide-react-native';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { IconButton } from '@/components/icon-button';
 import { ListGroup } from '@/components/list-group';
-import { PressableScale } from '@/components/pressable-scale';
 import { Text } from '@/components/text';
-import { signOut } from '@/features/auth/api';
 import { useAuth } from '@/features/auth/auth-provider';
+import { AccountSection } from '@/features/profile/account-section';
 import { AppearanceEditor } from '@/features/settings/appearance-editor';
 import { colors, screenPadding, sizes, spacing } from '@/theme';
 
 /** Appearance and account. Language and currency live on the home header. */
 export default function SettingsScreen() {
   const { t } = useTranslation();
-  const { session, isDemoMode } = useAuth();
+  const { isDemoMode } = useAuth();
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
@@ -39,23 +38,7 @@ export default function SettingsScreen() {
           </View>
         </ListGroup>
       ) : (
-        <ListGroup title={t('settings.account')}>
-          <View style={styles.row}>
-            <Text variant="body" numberOfLines={1}>
-              {session?.user.email}
-            </Text>
-          </View>
-          <PressableScale
-            accessibilityRole="button"
-            onPress={() => void signOut()}
-            style={[styles.row, styles.signOut]}
-          >
-            <LogOut size={sizes.icon.md} color={colors.danger} strokeWidth={sizes.iconStroke} />
-            <Text variant="bodyStrong" color={colors.danger}>
-              {t('settings.signOut')}
-            </Text>
-          </PressableScale>
-        </ListGroup>
+        <AccountSection />
       )}
     </ScrollView>
   );
@@ -79,5 +62,4 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     paddingHorizontal: spacing.lg,
   },
-  signOut: { justifyContent: 'flex-start' },
 });

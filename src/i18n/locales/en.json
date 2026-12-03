@@ -357,5 +357,16 @@
       "neon": "Neon",
       "mono": "Black & white"
     }
+  },
+  "account": {
+    "edit": "Edit",
+    "changeName": "Change your name",
+    "nameHint": "This is the name your trip mates see.",
+    "changePassword": "Change password",
+    "passwordHint": "At least 8 characters, with letters and numbers.",
+    "newPassword": "New password",
+    "repeatPassword": "Repeat it",
+    "passwordsDiffer": "The two passwords don't match.",
+    "save": "Save"
   }
 }

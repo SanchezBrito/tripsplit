@@ -55,6 +55,13 @@ export async function signUp({ displayName, email, password }: SignUpInput): Pro
   return { ok: true, needsEmailConfirmation: data.session === null };
 }
 
+/** Changes the password of the signed-in user (no email needed). */
+export async function changePassword(newPassword: string): Promise<AuthResult> {
+  if (!supabase) return { ok: false, errorKey: 'auth.errors.generic' };
+  const { error } = await supabase.auth.updateUser({ password: newPassword });
+  return error ? { ok: false, errorKey: authErrorKey(error) } : { ok: true };
+}
+
 export async function signOut(): Promise<void> {
   await supabase?.auth.signOut();
 }
