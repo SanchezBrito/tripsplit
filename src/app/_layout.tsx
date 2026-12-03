@@ -114,14 +114,17 @@ function RootNavigator() {
         <Stack.Screen name="trips/[id]/scan" options={{ presentation: 'modal' }} />
         <Stack.Screen name="trips/[id]/chat" />
       </Stack.Protected>
-      {/* Readable signed in or out (linked from sign-up). */}
-      <Stack.Screen name="legal" options={{ presentation: 'modal' }} />
       <Stack.Protected guard={!canUseApp && !seenWelcome}>
         <Stack.Screen name="welcome" options={{ animation: 'fade' }} />
       </Stack.Protected>
       <Stack.Protected guard={!canUseApp && seenWelcome}>
         <Stack.Screen name="sign-in" options={{ animation: 'fade' }} />
       </Stack.Protected>
+      {/*
+        Readable signed in or out (linked from sign-up). It must stay LAST: when a guard
+        closes (e.g. sign out), the router opens the first screen still available.
+      */}
+      <Stack.Screen name="legal" options={{ presentation: 'modal' }} />
     </Stack>
   );
 }
