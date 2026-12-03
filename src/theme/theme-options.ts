@@ -166,6 +166,9 @@ export function readableOn(color: string, background: string): string {
   return result;
 }
 
+/** Classic passport stamp ink. */
+const STAMP_INK = '#D7385E';
+
 /** Every color the app uses, from a template plus the user's changes. */
 export function buildPalette(preference: ThemePreference) {
   const base = { ...TEMPLATES[preference.theme], ...preference.overrides };
@@ -187,6 +190,8 @@ export function buildPalette(preference: ThemePreference) {
     onAccent: textOn(base.accent),
     route: readableOn(base.route, base.background),
     danger: readableOn(base.danger, base.background),
+    /** Passport stamp ink: crimson, a different red from "danger" (not an error). */
+    stamp: readableOn(STAMP_INK, base.background),
     track: `rgba(${glassTint}, 0.10)`,
     hero: base.hero,
     onHero: textOn(base.hero),

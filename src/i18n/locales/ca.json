@@ -667,5 +667,93 @@
         "body": "Aquestes condicions es regeixen per la llei espanyola. Si ets consumidor, conserves els drets que et dona la llei del teu país."
       }
     }
+  },
+  "passport": {
+    "title": "Passaport",
+    "cardTitle": "Passaport",
+    "percent": "{{percent}} %",
+    "ofTheWorld": "del món explorat · {{countries}} de {{total}} països",
+    "percentLabel": "Has explorat el {{percent}} % del món: {{countries}} de {{total}} països",
+    "nextLevel_one": "Et falta {{count}} país per a {{level}}",
+    "nextLevel_other": "Et falten {{count}} països per a {{level}}",
+    "topLevel": "Nivell màxim. Llegenda!",
+    "levelLabel": "Progrés de nivell",
+    "continents": "continents",
+    "places": "llocs",
+    "km": "km",
+    "days": "dies",
+    "mapHint": "Toca un país en vermell per veure-hi els teus viatges.",
+    "stamps_one": "{{count}} segell",
+    "stamps_other": "{{count}} segells",
+    "noStamps": "Finalitza el teu primer viatge per aconseguir el primer segell.",
+    "achievements": "Assoliments · {{unlocked}} de {{total}}",
+    "unlocked": "Aconseguit",
+    "locked": "Pendent",
+    "levels": {
+      "newcomer": "Nouvingut",
+      "tourist": "Turista",
+      "backpacker": "Motxiller",
+      "globetrotter": "Rodamón",
+      "explorer": "Explorador",
+      "legend": "Llegenda"
+    },
+    "badges": {
+      "firstTrip": {
+        "title": "Primer segell",
+        "body": "Finalitza el teu primer viatge"
+      },
+      "countries5": {
+        "title": "5 països",
+        "body": "Visita 5 països"
+      },
+      "countries10": {
+        "title": "10 països",
+        "body": "Visita 10 països"
+      },
+      "countries25": {
+        "title": "25 països",
+        "body": "Visita 25 països"
+      },
+      "countries50": {
+        "title": "50 països",
+        "body": "Visita 50 països"
+      },
+      "continents3": {
+        "title": "Tres continents",
+        "body": "Viatja a 3 continents"
+      },
+      "continents6": {
+        "title": "Els sis continents",
+        "body": "Viatja als 6 continents habitats"
+      },
+      "trips10": {
+        "title": "Deu viatges",
+        "body": "Finalitza 10 viatges"
+      },
+      "southernHemisphere": {
+        "title": "Sota l'equador",
+        "body": "Viatja a l'hemisferi sud"
+      },
+      "farAway": {
+        "title": "A l'altra banda",
+        "body": "Viatja a més de 10.000 km de la teva primera destinació"
+      },
+      "worldTour": {
+        "title": "Volta al món",
+        "body": "Viatja per les 4 parts del món (de llevant a ponent)"
+      },
+      "longTrip": {
+        "title": "Escapada llarga",
+        "body": "Un viatge de 2 setmanes o més"
+      },
+      "bigGroup": {
+        "title": "Viatge en tribu",
+        "body": "Un viatge amb 6 persones o més"
+      },
+      "onBudget": {
+        "title": "Comptes clars",
+        "body": "Acaba un viatge sense passar-vos del pressupost"
+      }
+    }
   }
 }

@@ -48,6 +48,8 @@ export const colors = {
   onAccent: theme.onAccent,
   route: theme.route,
   danger: theme.danger,
+  /** Passport stamps and visited countries. */
+  stamp: theme.stamp,
   track: theme.track,
   /** Top of the home screen (template B paints it sea green). */
   hero: theme.hero,

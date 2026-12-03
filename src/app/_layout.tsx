@@ -105,6 +105,7 @@ function RootNavigator() {
         <Stack.Screen name="index" />
         <Stack.Screen name="settings" options={{ presentation: 'modal' }} />
         <Stack.Screen name="history" options={{ animation: 'fade' }} />
+        <Stack.Screen name="passport" options={{ presentation: 'modal' }} />
         <Stack.Screen name="join" options={{ presentation: 'modal' }} />
         <Stack.Screen name="trips/new" options={{ presentation: 'modal' }} />
         <Stack.Screen name="trips/[id]" />

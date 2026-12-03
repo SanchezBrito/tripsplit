@@ -667,5 +667,93 @@
         "body": "These terms are governed by Spanish law. If you are a consumer, you keep the rights the law of your country gives you."
       }
     }
+  },
+  "passport": {
+    "title": "Passport",
+    "cardTitle": "Passport",
+    "percent": "{{percent}} %",
+    "ofTheWorld": "of the world explored · {{countries}} of {{total}} countries",
+    "percentLabel": "You have explored {{percent}} % of the world: {{countries}} of {{total}} countries",
+    "nextLevel_one": "{{count}} more country to {{level}}",
+    "nextLevel_other": "{{count}} more countries to {{level}}",
+    "topLevel": "Top level. Legend!",
+    "levelLabel": "Level progress",
+    "continents": "continents",
+    "places": "places",
+    "km": "km",
+    "days": "days",
+    "mapHint": "Tap a red country to see your trips there.",
+    "stamps_one": "{{count}} stamp",
+    "stamps_other": "{{count}} stamps",
+    "noStamps": "Complete your first trip to earn your first stamp.",
+    "achievements": "Achievements · {{unlocked}} of {{total}}",
+    "unlocked": "Unlocked",
+    "locked": "Locked",
+    "levels": {
+      "newcomer": "Newcomer",
+      "tourist": "Tourist",
+      "backpacker": "Backpacker",
+      "globetrotter": "Globetrotter",
+      "explorer": "Explorer",
+      "legend": "Legend"
+    },
+    "badges": {
+      "firstTrip": {
+        "title": "First stamp",
+        "body": "Complete your first trip"
+      },
+      "countries5": {
+        "title": "5 countries",
+        "body": "Visit 5 countries"
+      },
+      "countries10": {
+        "title": "10 countries",
+        "body": "Visit 10 countries"
+      },
+      "countries25": {
+        "title": "25 countries",
+        "body": "Visit 25 countries"
+      },
+      "countries50": {
+        "title": "50 countries",
+        "body": "Visit 50 countries"
+      },
+      "continents3": {
+        "title": "Three continents",
+        "body": "Travel to 3 continents"
+      },
+      "continents6": {
+        "title": "All six continents",
+        "body": "Travel to the 6 inhabited continents"
+      },
+      "trips10": {
+        "title": "Ten trips",
+        "body": "Complete 10 trips"
+      },
+      "southernHemisphere": {
+        "title": "Below the equator",
+        "body": "Travel to the southern hemisphere"
+      },
+      "farAway": {
+        "title": "The other side",
+        "body": "Travel more than 10,000 km from your first destination"
+      },
+      "worldTour": {
+        "title": "Round the world",
+        "body": "Travel to all 4 quarters of the world (east to west)"
+      },
+      "longTrip": {
+        "title": "Long getaway",
+        "body": "A trip of 2 weeks or more"
+      },
+      "bigGroup": {
+        "title": "Tribe trip",
+        "body": "A trip with 6 people or more"
+      },
+      "onBudget": {
+        "title": "On budget",
+        "body": "Finish a trip without going over budget"
+      }
+    }
   }
 }

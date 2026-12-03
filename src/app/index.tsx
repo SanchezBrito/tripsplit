@@ -26,6 +26,7 @@ import { TripCarousel } from '@/features/trips/trip-carousel';
 import { activeTrips, newestFirst } from '@/features/history/recap';
 import { PressableScale } from '@/components/pressable-scale';
 import { useDeleteTrip, useLeaveTrip, useTrips } from '@/features/trips/use-trips';
+import { PassportCard } from '@/features/passport/passport-card';
 import { confirmDestructive, showMessage } from '@/lib/confirm';
 import { haptics } from '@/lib/haptics';
 import { colors, motion, radius, screenPadding, sizes, spacing } from '@/theme';
@@ -182,6 +183,8 @@ export default function HomeScreen() {
             </View>
           ) : null}
         </View>
+
+        {!isPending && !isError ? <PassportCard /> : null}
 
         {isPending ? (
           <Skeleton>
