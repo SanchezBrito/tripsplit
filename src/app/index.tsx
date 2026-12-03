@@ -22,7 +22,10 @@ import {
 import { mockMe } from '@/features/trips/mock-trips';
 import type { Person, TripSummary } from '@/features/trips/types';
 import { TripError } from '@/features/trips/api';
+import { FeaturedTrip } from '@/features/trips/featured-trip';
 import { TripCarousel } from '@/features/trips/trip-carousel';
+import { featuredTrip } from '@/features/trips/trip-status';
+import { today } from '@/lib/date';
 import { activeTrips, newestFirst } from '@/features/history/recap';
 import { PressableScale } from '@/components/pressable-scale';
 import { useDeleteTrip, useLeaveTrip, useTrips } from '@/features/trips/use-trips';
@@ -109,6 +112,7 @@ export default function HomeScreen() {
   };
 
   const hasTrips = Boolean(trips && trips.length > 0);
+  const featured = trips ? featuredTrip(trips, today()) : null;
 
   // A trip was just created: its card is highlighted once the refreshed list includes it.
   const highlightId =
@@ -184,6 +188,11 @@ export default function HomeScreen() {
           ) : null}
         </View>
 
+        {featured ? (
+          <Animated.View entering={FadeInDown.duration(motion.duration.slow)}>
+            <FeaturedTrip trip={featured} onOpen={() => openTrip(featured)} />
+          </Animated.View>
+        ) : null}
         {!isPending && !isError ? <PassportCard /> : null}
 
         {isPending ? (

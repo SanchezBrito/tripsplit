@@ -25,7 +25,17 @@
     "retry": "Try again",
     "joinWithCode": "I have a code",
     "carouselLabel_one": "{{count}} trip. Swipe to browse.",
-    "carouselLabel_other": "{{count}} trips. Swipe to browse."
+    "carouselLabel_other": "{{count}} trips. Swipe to browse.",
+    "featured": {
+      "openHint": "Opens the trip",
+      "next": "Next trip",
+      "today": "Spent today",
+      "youOwe": "You owe {{amount}}",
+      "owedToYou": "Owed {{amount}}",
+      "even": "All even",
+      "scan": "Scan",
+      "chat": "Chat"
+    }
   },
   "trip": {
     "open": "Open trip {{name}}",

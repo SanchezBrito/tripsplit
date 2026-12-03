@@ -2,7 +2,14 @@ import { describe, expect, it } from '@jest/globals';
 
 import type { Expense } from '@/features/expenses/types';
 
-import { myPosition, plansOn, spentOnDay, transfersFor, tripPhase } from './trip-status';
+import {
+  featuredTrip,
+  myPosition,
+  plansOn,
+  spentOnDay,
+  transfersFor,
+  tripPhase,
+} from './trip-status';
 
 const trip = { startDate: '2027-03-12', endDate: '2027-03-16' };
 
@@ -85,5 +92,24 @@ describe('plansOn', () => {
         '2027-03-13',
       ).map((plan) => plan.id),
     ).toEqual(['c', 'a', 'b']);
+  });
+});
+
+describe('featuredTrip', () => {
+  const a = { id: 'a', startDate: '2027-03-01', endDate: '2027-03-05' };
+  const b = { id: 'b', startDate: '2027-03-04', endDate: '2027-03-10' };
+  const c = { id: 'c', startDate: '2027-05-01', endDate: '2027-05-03' };
+  const d = { id: 'd', startDate: '2027-04-01', endDate: '2027-04-03' };
+
+  it('prefers the trip happening today, the latest started if several', () => {
+    expect(featuredTrip([a, b, c], '2027-03-04')?.id).toBe('b');
+  });
+
+  it('otherwise the next one to start', () => {
+    expect(featuredTrip([a, c, d], '2027-03-20')?.id).toBe('d');
+  });
+
+  it('none when everything is over', () => {
+    expect(featuredTrip([a, b], '2027-12-01')).toBeNull();
   });
 });

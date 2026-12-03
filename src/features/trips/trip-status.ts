@@ -66,3 +66,21 @@ export function plansOn(items: readonly PlanItem[], day: string): PlanItem[] {
         (a.startsAt ?? '').localeCompare(b.startsAt ?? '') || a.title.localeCompare(b.title),
     );
 }
+
+/**
+ * The trip to feature on the home screen: the one happening today (the latest started
+ * if several), otherwise the next one to start. None if every trip is in the past.
+ */
+export function featuredTrip<T extends { startDate: string; endDate: string }>(
+  trips: readonly T[],
+  today: string,
+): T | null {
+  const ongoing = trips
+    .filter((trip) => trip.startDate <= today && today <= trip.endDate)
+    .sort((a, b) => b.startDate.localeCompare(a.startDate));
+  if (ongoing[0]) return ongoing[0];
+  const upcoming = trips
+    .filter((trip) => trip.startDate > today)
+    .sort((a, b) => a.startDate.localeCompare(b.startDate));
+  return upcoming[0] ?? null;
+}
