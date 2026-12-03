@@ -119,6 +119,7 @@
 - [x] Repaso de accesibilidad: barras de progreso con nombre y valor, títulos de sección como encabezados, pasos de la bienvenida
 - [x] Pasaporte de viajero: % del mundo, mapa con sellos, niveles, logros, ceremonia con ruleta al finalizar un viaje, ranking con compañeros y compartir
 - [x] Tutorial: guía con burbujas en el viaje (y "verlo otra vez" en Ajustes) y viaje de ejemplo para probar
+- [x] Anuncio animado de 30 s (marketing/ad.html), para grabar como vídeo
 - [ ] Notificaciones push con la app cerrada (necesita build propia + cuenta de Apple Developer)
 - [x] Ronda de diseño: viaje con pestañas y foto que se encoge, botón flotante "+ Gasto", cifras y barras animadas, deslizar para editar/borrar, añadir gasto más rápido, viaje en curso destacado en el inicio
 
