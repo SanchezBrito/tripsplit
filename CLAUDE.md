@@ -1,6 +1,7 @@
 # TripSplit — instrucciones para Claude
 
 App Expo (iOS/Android/web) para organizar el presupuesto de viajes en grupo y repartir gastos.
+Para aprender cómo está hecha: `docs/APRENDER.md` (mantenerla al día al añadir piezas nuevas).
 Detalles: `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/DESIGN.md`, `docs/DECISIONS.md`.
 Reglas generales de Expo: @AGENTS.md
 
@@ -34,6 +35,7 @@ Zod · i18next · Reanimated · Gesture Handler · Jest.
 - `src/app/` solo contiene rutas. Componentes en `src/components/`, lógica por funcionalidad en `src/features/<feature>/`.
 - Archivos en kebab-case, un export con nombre por componente, `StyleSheet` al final del archivo.
 - Tests junto al archivo (`x.ts` + `x.test.ts`), importando de `@jest/globals`.
+- Sin comentarios en el código (Alex lo pidió): las explicaciones van en `docs/APRENDER.md` y `docs/DECISIONS.md`.
 - Dinero SIEMPRE en enteros (céntimos). Nunca `number` decimal para importes guardados.
 - Commits pequeños con Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `test:`, `refactor:`).
 
