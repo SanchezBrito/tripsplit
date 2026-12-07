@@ -17,11 +17,6 @@ import { GlobeShell } from './globe-shell';
 
 type WebViewHandle = { injectJavaScript: (script: string) => void };
 
-/**
- * react-native-webview 14's prop types collapse to `never` with React Native 0.88's
- * types (an intersection of iOS/Android/Windows props that no longer agree), so we
- * describe exactly the props we use. Runtime behaviour is unchanged.
- */
 type GlobeWebViewProps = {
   ref?: Ref<WebViewHandle>;
   source: { html: string };
@@ -45,23 +40,16 @@ const GlobeWebView = WebView as unknown as ComponentType<GlobeWebViewProps>;
 
 export type GlobeProps = {
   points: GlobePoint[];
-  /** When it changes, the globe flies to it. */
   focus: { lat: number; lng: number } | null;
   size: number;
-  /** Tapping a marker: receives the point id. */
   onPointPress?: (id: string) => void;
-  /** Stops drawing (e.g. while another screen covers this one). */
   paused?: boolean;
-  /** Starting camera distance in globe radii: smaller shows a bigger Earth. Default 2.3. */
   altitude?: number;
-  /** When set, the globe spins like a roulette and stops on this country (completing a trip). */
   spin?: { lat: number; lng: number; iso: string } | null;
-  /** The spin stopped and the country is lit up. */
   onSpinDone?: () => void;
   accessibilityLabel: string;
 };
 
-/** Native (iOS / Android): the globe page inside a transparent WebView. */
 export function Globe({
   points,
   focus,
@@ -77,7 +65,6 @@ export function Globe({
   const webView = useRef<WebViewHandle>(null);
   const [ready, setReady] = useState(false);
 
-  // Build the page once; later changes are sent as commands so the globe doesn't reload.
   const [initialPoints] = useState(points);
   const [initialAltitude] = useState(altitude);
   const html = useMemo(
@@ -100,20 +87,16 @@ export function Globe({
 
   useEffect(() => {
     if (!ready) return;
-    // No focus: back to the starting view, nothing selected.
     if (!focus) {
       webView.current?.injectJavaScript('window.tripsplit && window.tripsplit.reset(false); true;');
       return;
     }
     if (!isValidCoordinate(focus.lat, focus.lng)) return;
-    // Only validated numbers are interpolated into the injected code.
     webView.current?.injectJavaScript(
       `window.tripsplit && window.tripsplit.flyTo(${focus.lat}, ${focus.lng}); true;`,
     );
   }, [focus, ready]);
 
-  // Later changes to the trips update the markers without reloading the page.
-  // A string, so the effect only runs when the points really change.
   const pointsJson = toScriptJson(cleanPoints(points));
   useEffect(() => {
     if (!ready) return;
@@ -132,7 +115,6 @@ export function Globe({
   useEffect(() => {
     if (!ready || !spin) return;
     if (!isValidCoordinate(spin.lat, spin.lng) || !isCountryCode(spin.iso)) return;
-    // Only validated numbers and a two-letter code are interpolated into the code.
     webView.current?.injectJavaScript(
       `window.tripsplit && window.tripsplit.spinTo(${spin.lat}, ${spin.lng}, '${spin.iso}'); true;`,
     );
@@ -144,7 +126,6 @@ export function Globe({
     else if (data === 'tripsplit-spin-done') onSpinDone?.();
     else if (data.startsWith(POINT_MESSAGE)) {
       const id = data.slice(POINT_MESSAGE.length);
-      // Only ids we sent are accepted.
       if (points.some((point) => point.id === id)) onPointPress?.(id);
     }
   };
@@ -155,7 +136,6 @@ export function Globe({
         ref={webView}
         source={{ html }}
         onMessage={onMessage}
-        // The page never navigates anywhere: block any attempt.
         onShouldStartLoadWithRequest={(request) => /^(about|data):/.test(request.url)}
         style={styles.webView}
         containerStyle={styles.webView}

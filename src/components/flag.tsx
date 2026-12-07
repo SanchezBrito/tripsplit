@@ -7,18 +7,12 @@ import { radius, sizes } from '@/theme';
 import { Text } from './text';
 
 type Props = {
-  /** ISO 3166-1 alpha-2 ("FR"), "EU", or "CAT" for the Catalan senyera. */
   code: string;
   size?: number;
 };
 
-/** Senyera colors: part of the flag itself, not of the app palette. */
 const SENYERA = { yellow: '#FCDD09', red: '#DA121A' } as const;
 
-/**
- * Small decorative flag. Hidden from screen readers: the text next to it
- * already says which language or currency it is.
- */
 export function Flag({ code, size = sizes.flag }: Props) {
   if (code === 'CAT') {
     const width = size;
@@ -43,7 +37,6 @@ export function Flag({ code, size = sizes.flag }: Props) {
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      {/* Emoji glyph sized to the box, not a text style. */}
       <Text style={{ fontSize: size * 0.82, lineHeight: size }} allowFontScaling={false}>
         {emoji ?? ''}
       </Text>

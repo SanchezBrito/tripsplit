@@ -1,7 +1,3 @@
-/**
- * Web: the CSV is downloaded; the summary opens the browser's print window, where
- * "Save as PDF" is one of the printers.
- */
 export async function shareCsv(fileName: string, csv: string, _dialogTitle: string) {
   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   const link = document.createElement('a');
@@ -12,7 +8,6 @@ export async function shareCsv(fileName: string, csv: string, _dialogTitle: stri
 }
 
 export async function sharePdf(_fileName: string, html: string, _dialogTitle: string) {
-  // A hidden frame with the summary (escaped text only), printed and then removed.
   const frame = document.createElement('iframe');
   frame.style.position = 'fixed';
   frame.style.width = '0';

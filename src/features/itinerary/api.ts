@@ -5,12 +5,10 @@ import { supabase } from '@/lib/supabase';
 
 import type { PlanFormValues, PlanItem } from './plan';
 
-/** Data from the network is validated before the UI trusts it. */
 const planRowSchema = z.object({
   id: z.string(),
   trip_id: z.string(),
   day: z.string(),
-  // Postgres sends "10:00:00": the app shows "10:00".
   starts_at: z
     .string()
     .nullable()

@@ -10,11 +10,6 @@ type Props = {
   style?: StyleProp<ViewStyle>;
 };
 
-/**
- * Background art of a trip, drawn in the app's night palette. Drawn at 400x200 and
- * scaled to cover the space ("slice"), so it works on cards and full-width headers.
- * Decorative: hidden from screen readers.
- */
 export function TripCover({ cover, style }: Props) {
   return (
     <View
@@ -31,7 +26,6 @@ export function TripCover({ cover, style }: Props) {
   );
 }
 
-// Fixed positions so the "random" stars never move between renders.
 const STARS: [number, number, number][] = [
   [24, 30, 1.2],
   [70, 64, 0.8],
@@ -64,7 +58,6 @@ function Stars({ opacity }: { opacity: number }) {
 }
 
 const ART: Record<TripCoverKey, ReactNode> = {
-  /** A dashed flight path ending in a city light. */
   route: (
     <G>
       <Stars opacity={0.35} />
@@ -81,7 +74,6 @@ const ART: Record<TripCoverKey, ReactNode> = {
       <Circle cx={330} cy={92} r={4.5} fill={palette.cityLight} />
     </G>
   ),
-  /** A city glowing on the horizon at dusk. */
   dusk: (
     <G>
       <Defs>
@@ -97,7 +89,6 @@ const ART: Record<TripCoverKey, ReactNode> = {
       <Path d="M 0 182 L 400 182 L 400 200 L 0 200 Z" fill={palette.nightDeep} />
     </G>
   ),
-  /** Northern lights over the night. */
   aurora: (
     <G>
       <Stars opacity={0.4} />
@@ -119,7 +110,6 @@ const ART: Record<TripCoverKey, ReactNode> = {
       />
     </G>
   ),
-  /** A warm sun in rings. */
   ember: (
     <G>
       <Circle cx={320} cy={60} r={110} fill={palette.ember} opacity={0.08} />
@@ -128,7 +118,6 @@ const ART: Record<TripCoverKey, ReactNode> = {
       <Stars opacity={0.2} />
     </G>
   ),
-  /** A clear sky full of stars and one bright light. */
   stars: (
     <G>
       <Stars opacity={0.8} />

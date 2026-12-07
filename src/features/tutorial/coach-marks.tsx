@@ -8,12 +8,10 @@ import { PressableScale } from '@/components/pressable-scale';
 import { Text } from '@/components/text';
 import { colors, motion, onPhoto, radius, screenPadding, sizes, spacing } from '@/theme';
 
-/** A ref to any view the tour can point at. */
 export type TargetView = ComponentRef<typeof View>;
 
 export type CoachStep = {
   id: string;
-  /** The element to point at. Steps whose element isn't on screen are skipped. */
   target: RefObject<TargetView | null>;
   title: string;
   body: string;
@@ -21,11 +19,9 @@ export type CoachStep = {
 
 type Hole = { x: number; y: number; width: number; height: number };
 
-/** Room around the highlighted element. */
 const PAD = spacing.sm;
 const BUBBLE_MAX = 340;
 
-/** Where the element is on screen, or null if it isn't there (not mounted, off screen). */
 function measure(target: RefObject<TargetView | null>, screenHeight: number): Promise<Hole | null> {
   return new Promise((resolve) => {
     const node = target.current;
@@ -41,10 +37,6 @@ function measure(target: RefObject<TargetView | null>, screenHeight: number): Pr
   });
 }
 
-/**
- * A guided tour: the screen dims except for one element, with a bubble explaining it.
- * "Next" (or a tap anywhere) goes on; "Skip" ends it. Works the same on web.
- */
 export function CoachMarks({ steps, onDone }: { steps: CoachStep[]; onDone: () => void }) {
   const { t } = useTranslation();
   const window = useWindowDimensions();
@@ -58,7 +50,6 @@ export function CoachMarks({ steps, onDone }: { steps: CoachStep[]; onDone: () =
     let cancelled = false;
     void measure(step.target, window.height).then((found) => {
       if (cancelled) return;
-      // Nothing to point at: go to the next step (or finish).
       if (!found) setIndex((current) => current + 1);
       else setHole(found);
     });
@@ -83,7 +74,6 @@ export function CoachMarks({ steps, onDone }: { steps: CoachStep[]; onDone: () =
     Math.max(screenPadding, hole.x + hole.width / 2 - bubbleWidth / 2),
     window.width - screenPadding - bubbleWidth,
   );
-  // Below the element if it is in the top half of the screen, otherwise above it.
   const below = hole.y + hole.height / 2 < window.height / 2;
   const bubblePosition = below
     ? { top: hole.y + hole.height + spacing.md }
@@ -104,7 +94,6 @@ export function CoachMarks({ steps, onDone }: { steps: CoachStep[]; onDone: () =
         accessible={false}
         importantForAccessibility="no"
       >
-        {/* Four dim panels around the hole. */}
         <View style={[styles.dim, { left: 0, right: 0, top: 0, height: Math.max(0, hole.y) }]} />
         <View style={[styles.dim, { left: 0, right: 0, top: hole.y + hole.height, bottom: 0 }]} />
         <View

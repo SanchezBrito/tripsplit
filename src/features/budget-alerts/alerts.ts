@@ -1,14 +1,11 @@
 import type { TripSummary } from '@/features/trips/types';
 
-/** From this share of a budget on, the app warns that it is running out. */
 export const NEAR_LIMIT = 0.8;
 
 export type AlertLevel = 'near' | 'over';
 
 export type BudgetAlert = {
-  /** 'trip' for the whole budget, or a block id. */
   id: string;
-  /** null = the whole trip budget. */
   blockName: string | null;
   level: AlertLevel;
   spentMinor: number;
@@ -24,7 +21,6 @@ export function alertLevel(spentMinor: number, budgetMinor: number): AlertLevel 
 
 type Spending = Pick<TripSummary, 'budgetMinor' | 'spentMinor' | 'blocks'>;
 
-/** Every budget (whole trip first, then blocks) that is close to or past its limit. */
 export function budgetAlerts(trip: Spending): BudgetAlert[] {
   const alerts: BudgetAlert[] = [];
   const total = alertLevel(trip.spentMinor, trip.budgetMinor);
@@ -49,17 +45,11 @@ export function budgetAlerts(trip: Spending): BudgetAlert[] {
       });
     }
   }
-  // Over the limit first: it matters more.
   return alerts.sort((a, b) => (a.level === b.level ? 0 : a.level === 'over' ? -1 : 1));
 }
 
-/** An expense as it counts towards the budget: its amount and block. */
 export type BudgetChange = { blockId: string | null; amountMinor: number };
 
-/**
- * The trip's spending after saving an expense: `before` is the expense as it was
- * (null if it is new), `after` as it will be.
- */
 export function applyChange(
   trip: Spending,
   before: BudgetChange | null,
@@ -78,10 +68,6 @@ export function applyChange(
   };
 }
 
-/**
- * The alerts this expense causes: budgets that weren't close to or past their limit
- * and now are, or that go from "close" to "past". Already known alerts are not repeated.
- */
 export function newAlerts(
   trip: Spending,
   before: BudgetChange | null,

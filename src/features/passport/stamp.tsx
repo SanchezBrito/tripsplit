@@ -5,7 +5,6 @@ import { Text } from '@/components/text';
 import { countryName } from '@/lib/country-name';
 import { colors, radius, spacing } from '@/theme';
 
-/** A small stable tilt per country, so a page of stamps looks hand-stamped. */
 export function stampTilt(iso: string): number {
   const code = (iso.charCodeAt(0) || 0) * 31 + (iso.charCodeAt(1) || 0);
   return ((code % 13) - 6) * 1.2;
@@ -13,15 +12,12 @@ export function stampTilt(iso: string): number {
 
 type Props = {
   iso: string;
-  /** Day the stamp was earned ("2027-03-16"). */
   day: string;
   locale: string;
   width: number;
-  /** Hand-stamped tilt (default). Off when the tilt is animated from outside. */
   tilted?: boolean;
 };
 
-/** A passport stamp: double ink border, flag, country and date. */
 export function Stamp({ iso, day, locale, width, tilted = true }: Props) {
   const name = countryName(iso, locale);
   const date = new Intl.DateTimeFormat(locale, {

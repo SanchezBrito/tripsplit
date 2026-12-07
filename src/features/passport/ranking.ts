@@ -6,7 +6,6 @@ export type RankingEntry = {
   isMe: boolean;
 };
 
-/** 1-based position: people with the same countries and trips share a place. */
 export function rankPositions(entries: RankingEntry[]): number[] {
   return entries.map((entry, index) => {
     let first = index;

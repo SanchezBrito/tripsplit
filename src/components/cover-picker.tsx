@@ -10,14 +10,12 @@ import { TripCover } from './trip-cover';
 type Props = {
   value: TripCoverKey;
   onChange: (cover: TripCoverKey) => void;
-  /** Spoken name of each cover, already translated. */
   labels: Record<TripCoverKey, string>;
 };
 
 const THUMB_WIDTH = 112;
 const THUMB_HEIGHT = 64;
 
-/** A horizontal strip of cover thumbnails; the selected one gets an amber frame. */
 export function CoverPicker({ value, onChange, labels }: Props) {
   return (
     <ScrollView

@@ -31,10 +31,8 @@ type Props = {
   author: Person;
   mine: boolean;
   me: string | undefined;
-  /** First message of a group: shows the author's name and avatar. */
   showAuthor: boolean;
   time: string;
-  /** The message this one answers, ready to show. */
   quoted: { author: string; body: string } | null;
   colors: ChatColors;
   onReact: (emoji: Reaction) => void;
@@ -42,14 +40,9 @@ type Props = {
   onReply: () => void;
 };
 
-/** How far a swipe must go to reply (like Instagram, swipe right). */
 const REPLY_DISTANCE = 56;
 const MAX_SWIPE = 80;
 
-/**
- * One chat message. Double tap: ❤️. Long press: actions (react, reply, edit, copy,
- * unsend). Swipe right: reply. Reactions sit under the bubble; tap yours to remove it.
- */
 export function MessageBubble({
   message,
   author,
@@ -87,7 +80,6 @@ export function MessageBubble({
     },
   });
   const swipe = usePanGesture({
-    // Only a clear horizontal drag to the right; vertical scrolling keeps working.
     activeOffsetX: [-1000, 12],
     failOffsetY: [-12, 12],
     runOnJS: true,

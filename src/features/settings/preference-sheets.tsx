@@ -16,7 +16,6 @@ import { usePreferences } from './preferences-store';
 
 export type PreferenceSheet = 'language' | 'currency' | null;
 
-/** What the home header shows for the current language and currency. */
 export function useCurrentPreferences() {
   const { t, i18n } = useTranslation();
   const currency = usePreferences((state) => state.currency);
@@ -30,10 +29,6 @@ export function useCurrentPreferences() {
   };
 }
 
-/**
- * Pop-ups to change the language and the preferred currency, opened from the home header.
- * The choice is saved on the phone and, when signed in, on the profile.
- */
 export function PreferenceSheets({
   open,
   onClose,

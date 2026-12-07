@@ -8,7 +8,6 @@ import { Text } from '@/components/text';
 import { isLegalDoc, LEGAL_CONTACT, LEGAL_DOCS, LEGAL_UPDATED } from '@/features/legal/legal';
 import { colors, screenPadding, spacing } from '@/theme';
 
-/** Privacy policy or terms of use. Open before and after signing in. */
 export default function LegalScreen() {
   const { t, i18n } = useTranslation();
   const params = useLocalSearchParams<{ doc?: string }>();

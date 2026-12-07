@@ -8,11 +8,8 @@ import { Text } from './text';
 
 type Props = Omit<TextInputProps, 'style'> & {
   label: string;
-  /** Already-translated error message shown under the input. */
   error?: string;
-  /** Leading icon; lights up while the field is focused. */
   icon?: LucideIcon;
-  /** Content at the end of the field, e.g. a show-password toggle. */
   trailing?: ReactNode;
 };
 

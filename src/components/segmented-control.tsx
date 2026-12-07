@@ -18,7 +18,6 @@ type Props<T extends string> = {
 
 const INSET = spacing.xs;
 
-/** A row of mutually exclusive options; a glass pill slides to the selected one. */
 export function SegmentedControl<T extends string>({
   options,
   value,

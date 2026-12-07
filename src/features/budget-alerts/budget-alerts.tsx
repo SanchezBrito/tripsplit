@@ -11,7 +11,6 @@ import { colors, radius, sizes, spacing } from '@/theme';
 
 import { budgetAlerts, newAlerts, type BudgetAlert, type BudgetChange } from './alerts';
 
-/** One line per alert, e.g. "Hotel: 100 € over its 600 €". */
 export function useAlertText() {
   const { t, i18n } = useTranslation();
   return (alert: BudgetAlert, currency: string) => {
@@ -31,10 +30,6 @@ export function useAlertText() {
   };
 }
 
-/**
- * After saving an expense: if it pushes a budget close to or past its limit, say so
- * once, right then (with a warning vibration).
- */
 export function useBudgetWarning() {
   const { t } = useTranslation();
   const text = useAlertText();
@@ -50,7 +45,6 @@ export function useBudgetWarning() {
   };
 }
 
-/** Trip screen: budgets that are close to or past their limit. Nothing when all is fine. */
 export function BudgetAlerts({ trip }: { trip: TripSummary }) {
   const { t } = useTranslation();
   const text = useAlertText();

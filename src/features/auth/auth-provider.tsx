@@ -5,18 +5,12 @@ import { isDemoMode, supabase } from '@/lib/supabase';
 
 type AuthState = {
   session: Session | null;
-  /** True until we know whether a saved session exists. */
   isLoading: boolean;
-  /** No Supabase keys: the app shows sample data and skips sign-in. */
   isDemoMode: boolean;
 };
 
 const AuthContext = createContext<AuthState | null>(null);
 
-/**
- * Keeps the current session in React state. Supabase notifies every change
- * (sign in, sign out, token refresh) through onAuthStateChange.
- */
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [isLoading, setIsLoading] = useState(!isDemoMode);

@@ -6,10 +6,6 @@ import { fetchRate } from './frankfurter';
 
 const HOUR = 60 * 60 * 1000;
 
-/**
- * Exchange rate between two currencies, for a day (or the latest).
- * Cached for 12 hours: the ECB publishes once a day.
- */
 export function useRate(from: string, to: string, day: string | null = null) {
   const now = today();
   return useQuery({

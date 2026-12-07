@@ -19,10 +19,6 @@ export type SwipeAction = {
   onPress: () => void;
 };
 
-/**
- * A list row that slides left to show quick actions (edit, delete...). The same actions
- * are offered to screen readers, so nothing depends on the gesture.
- */
 export function SwipeRow({ actions, children }: { actions: SwipeAction[]; children: ReactNode }) {
   const swipeable = useRef<SwipeableMethods>(null);
   const run = (action: SwipeAction) => {
@@ -36,7 +32,6 @@ export function SwipeRow({ actions, children }: { actions: SwipeAction[]; childr
       friction={2}
       rightThreshold={sizes.touchTarget}
       overshootRight={false}
-      // One tick when the actions catch open, as the visual settles.
       onSwipeableWillOpen={() => haptics.select()}
       renderRightActions={() => (
         <View style={styles.actions}>
@@ -82,8 +77,6 @@ export function SwipeRow({ actions, children }: { actions: SwipeAction[]; childr
 }
 
 const styles = StyleSheet.create({
-  // The row needs a solid background so the actions don't show through while sliding:
-  // the screen color plus the same glass as the list, so it looks exactly like the others.
   content: { backgroundColor: colors.background },
   glass: { backgroundColor: colors.glass },
   actions: { flexDirection: 'row' },

@@ -93,7 +93,6 @@ describe('globe behaviour', () => {
   it('cannot be dragged and moves by itself', () => {
     const html = buildGlobeHtml({ ...base, points: [] });
     expect(html).toContain('controls.enableRotate = false');
-    // Swipes over the globe scroll the screen.
     expect(html).toContain("touchAction = 'pan-y'");
     expect(html).toContain('startTour(TOUR_FIRST_STOP_MS)');
   });

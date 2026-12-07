@@ -3,7 +3,6 @@ import { describe, expect, it } from '@jest/globals';
 import { computeBalances, settleUp, type Balance, type Transfer } from './settle-up';
 import { splitEqually } from './split';
 
-/** Applies the transfers and checks everybody ends at 0. */
 function settlesEveryone(balances: Balance[], transfers: Transfer[]): boolean {
   const net = new Map(balances.map((b) => [b.userId, b.net]));
   for (const t of transfers) {
@@ -18,7 +17,6 @@ const net = (balances: Balance[], userId: string) =>
 
 describe('computeBalances', () => {
   it('a shared dinner: the payer is owed what the others ate', () => {
-    // Ana pays 90 € for 3 people.
     const balances = computeBalances([
       { paidBy: 'ana', amount: 9000, shares: splitEqually(9000, ['ana', 'bea', 'carl']) },
     ]);
@@ -61,8 +59,6 @@ describe('settleUp', () => {
   });
 
   it('finds the true minimum where the simple greedy method does not', () => {
-    // Two independent groups: {a +5, c -3, d -2} and {b +4, e -4}.
-    // Greedy ("biggest debtor pays biggest creditor") needs 4 transfers; the minimum is 3.
     const balances: Balance[] = [
       { userId: 'a', net: 500 },
       { userId: 'b', net: 400 },

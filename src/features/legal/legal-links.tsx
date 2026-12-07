@@ -8,7 +8,6 @@ import { colors, sizes, spacing } from '@/theme';
 
 import type { LegalDoc } from './legal';
 
-/** "Privacy · Terms" links, for sign-in and Settings. */
 export function LegalLinks() {
   const { t } = useTranslation();
   const open = (doc: LegalDoc) => router.push({ pathname: '/legal', params: { doc } });

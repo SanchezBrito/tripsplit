@@ -10,15 +10,9 @@ const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 type Props = Omit<PressableProps, 'style' | 'children'> & {
   style?: StyleProp<ViewStyle>;
   children: ReactNode;
-  /** Which vibration to play on press-in. */
   haptic?: 'tap' | 'select' | false;
 };
 
-/**
- * Base for everything tappable: shrinks slightly with a spring while pressed
- * and gives haptic feedback. Reanimated runs the animation on the UI thread
- * and respects the system "reduce motion" setting by default.
- */
 export function PressableScale({
   style,
   children,

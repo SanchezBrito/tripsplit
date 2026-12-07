@@ -15,7 +15,6 @@ import { colors, radius, sizes, spacing } from '@/theme';
 import type { TripSummary } from './types';
 import { useRegenerateInviteCode } from './use-trips';
 
-/** How long the "Copied" confirmation stays visible. */
 const COPIED_MS = 2000;
 
 type Props = {
@@ -24,7 +23,6 @@ type Props = {
   onClose: () => void;
 };
 
-/** Small pop-up to invite people: the code (tap to copy), "Copy" and "Share". */
 export function InviteSheet({ trip, visible, onClose }: Props) {
   const { t } = useTranslation();
   const [copied, setCopied] = useState(false);

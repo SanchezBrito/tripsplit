@@ -9,11 +9,9 @@ import { Text } from './text';
 type Props = {
   label: string;
   icon?: LucideIcon;
-  /** Spoken text, e.g. "3 unread messages". */
   accessibilityLabel: string;
 };
 
-/** Small accent pill with a number, e.g. unread messages. Pops in when it appears. */
 export function Badge({ label, icon: Icon, accessibilityLabel }: Props) {
   return (
     <Animated.View

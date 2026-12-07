@@ -11,10 +11,6 @@ import { colors, radius, sizes, spacing } from '@/theme';
 
 const MAX_WIDTH = 520;
 
-/**
- * Small pill at the bottom of every screen while there is no connection, or while
- * expenses saved offline are still being sent. Not tappable: it only informs.
- */
 export function OfflineBanner() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();

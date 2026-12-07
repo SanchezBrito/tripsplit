@@ -26,7 +26,6 @@ describe('formatDateRange', () => {
 
 describe('calendar helpers', () => {
   it('lays out a month in Monday-first weeks', () => {
-    // March 2027 starts on a Monday and has 31 days.
     const weeks = monthGrid({ year: 2027, month: 2 });
     expect(weeks[0]?.[0]).toBe('2027-03-01');
     expect(weeks.every((week) => week.length === 7)).toBe(true);
@@ -34,7 +33,6 @@ describe('calendar helpers', () => {
   });
 
   it('pads the days before the 1st', () => {
-    // February 2027 starts on a Monday too; January 2027 starts on a Friday.
     const weeks = monthGrid({ year: 2027, month: 0 });
     expect(weeks[0]?.slice(0, 4)).toEqual([null, null, null, null]);
     expect(weeks[0]?.[4]).toBe('2027-01-01');

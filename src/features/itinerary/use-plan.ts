@@ -5,7 +5,6 @@ import { tripKeys } from '@/features/trips/use-trips';
 import * as api from './api';
 import type { PlanFormValues } from './plan';
 
-/** Under ['trips'], so realtime changes from trip mates refresh it too. */
 const planKey = (tripId: string) => [...tripKeys.all, 'plan', tripId] as const;
 
 export function usePlan(tripId: string) {

@@ -6,7 +6,6 @@ import { colors, radius, sizes } from '@/theme';
 
 import { Text } from './text';
 
-/** Initials take this share of the circle's diameter. */
 const INITIALS_RATIO = 0.38;
 
 type AvatarProps = { person: Person; size?: keyof typeof sizes.avatar };
@@ -22,7 +21,6 @@ export function Avatar({ person, size = 'sm' }: AvatarProps) {
         variant="captionStrong"
         color={colors.onAccent}
         style={{ fontSize: dimension * INITIALS_RATIO, lineHeight: dimension }}
-        // Initials must fit inside a fixed circle.
         allowFontScaling={false}
       >
         {initials(person.name)}
@@ -33,7 +31,6 @@ export function Avatar({ person, size = 'sm' }: AvatarProps) {
 
 type StackProps = { people: Person[]; max?: number };
 
-/** Overlapping avatars: "AM MR +2". */
 export function AvatarStack({ people, max = 3 }: StackProps) {
   const visible = people.slice(0, max);
   const hidden = people.length - visible.length;

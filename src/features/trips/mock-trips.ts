@@ -1,7 +1,5 @@
 import type { Person, TripMember, TripSummary } from './types';
 
-// Sample data for demo mode (the app running without Supabase keys).
-
 export const mockMe: Person = { id: 'u-alex', name: 'Alex' };
 
 const owner = (person: Person): TripMember => ({ ...person, role: 'owner' });

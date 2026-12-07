@@ -1,17 +1,14 @@
 import type { BudgetCategory, Person, TripSummary } from '@/features/trips/types';
 import { daysBetween } from '@/lib/date';
 
-/** Trips still being planned or travelled (they stay on the home screen). */
 export function activeTrips(trips: TripSummary[]): TripSummary[] {
   return trips.filter((trip) => !trip.completedAt);
 }
 
-/** Newest created first: a trip you have just made is the first card on the home. */
 export function newestFirst(trips: TripSummary[]): TripSummary[] {
   return [...trips].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
-/** Completed trips, most recent first: the history. */
 export function completedTrips(trips: TripSummary[]): TripSummary[] {
   return trips
     .filter((trip) => trip.completedAt)
@@ -20,16 +17,11 @@ export function completedTrips(trips: TripSummary[]): TripSummary[] {
 
 export type TripRecap = {
   trip: TripSummary;
-  /** Calendar days, both ends included. */
   days: number;
-  /** Everybody else in the trip. */
   companions: Person[];
-  /** Spending of the whole group (settlements excluded), trip currency. */
   spentMinor: number;
-  /** Group spending divided by the people in the trip. */
   perPersonMinor: number;
   perDayMinor: number;
-  /** The budget category where most money went, if anything was assigned to blocks. */
   topCategory: { category: BudgetCategory; spentMinor: number } | null;
 };
 
@@ -63,14 +55,10 @@ export function tripRecap(trip: TripSummary, myUserId: string): TripRecap {
 
 export type HistoryStats = {
   trips: number;
-  /** ISO country codes, in the order they were first visited. */
   countries: string[];
   days: number;
-  /** Totals can't be added across currencies: one total per currency, biggest first. */
   spentByCurrency: { currency: string; minor: number }[];
-  /** The person I travelled with most. */
   topCompanion: { person: Person; trips: number } | null;
-  /** Distinct people I travelled with. */
   companions: number;
   longestTrip: { trip: TripSummary; days: number } | null;
   firstYear: number | null;

@@ -13,7 +13,6 @@ import { colors, radius, screenPadding, sizes, spacing } from '@/theme';
 
 type Slide = { key: 'plan' | 'split' | 'settle'; icon: LucideIcon };
 
-/** What TripSplit does, in the order a trip happens: plan, spend, settle. */
 const SLIDES: Slide[] = [
   { key: 'plan', icon: Wallet },
   { key: 'split', icon: ReceiptText },
@@ -22,7 +21,6 @@ const SLIDES: Slide[] = [
 
 const MAX_WIDTH = 440;
 
-/** First launch only: three short screens, then sign in. "Skip" is always there. */
 export default function WelcomeScreen() {
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
@@ -30,7 +28,6 @@ export default function WelcomeScreen() {
   const [index, setIndex] = useState(0);
   const last = index === SLIDES.length - 1;
 
-  // Marking it seen switches the route guard, which opens sign-in.
   const finish = () => {
     haptics.success();
     onboardingSeen.markSeen();

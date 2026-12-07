@@ -1,9 +1,3 @@
-/**
- * Which completed trips this person has already "stamped" (seen the ceremony for), so a
- * trip completed by the organiser shows "New stamp!" to everyone else once.
- * Pure: the storage is passed in, so it is easy to test.
- */
-
 export type StampedStorage = {
   read: (key: string) => string | null;
   write: (key: string, value: string) => void;
@@ -21,10 +15,6 @@ function parse(text: string | null): string[] | null {
   }
 }
 
-/**
- * Completed trips still waiting for their stamp. The very first time (nothing saved),
- * everything already completed counts as stamped: no ceremony for old trips.
- */
 export function unstampedTrips(
   storage: StampedStorage,
   userId: string,
@@ -42,6 +32,5 @@ export function unstampedTrips(
 export function markStamped(storage: StampedStorage, userId: string, tripId: string): void {
   const saved = parse(storage.read(keyFor(userId))) ?? [];
   if (saved.includes(tripId)) return;
-  // The last 500 are plenty: nobody completes that many trips.
   storage.write(keyFor(userId), JSON.stringify([...saved, tripId].slice(-500)));
 }

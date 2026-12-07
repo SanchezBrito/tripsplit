@@ -1,10 +1,5 @@
 import world from '@/features/globe/world.json';
 
-/**
- * The 195 countries the "% of the world" counts: the 193 UN members plus the two UN
- * observer states (Vatican City and Palestine). Territories (Greenland, Puerto Rico...)
- * still get a stamp and are painted on the map, but don't change the percentage.
- */
 export const COUNTRIES_OF_THE_WORLD = new Set(
   (
     'AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA ' +
@@ -19,7 +14,6 @@ export const COUNTRIES_OF_THE_WORLD = new Set(
 
 export const WORLD_COUNTRY_COUNT = COUNTRIES_OF_THE_WORLD.size;
 
-/** The six inhabited continents; Antarctica (AN) is a bonus and never required. */
 export const CONTINENTS = ['EU', 'AS', 'AF', 'NA', 'SA', 'OC'] as const;
 export type Continent = (typeof CONTINENTS)[number] | 'AN';
 

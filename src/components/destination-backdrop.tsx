@@ -10,19 +10,11 @@ import { TripCover } from './trip-cover';
 
 type Props = {
   photo: DestinationPhoto | null | undefined;
-  /** Drawn art shown while the photo loads, or if the destination has none. */
   cover: TripCoverKey;
-  /** 0 = sharp. Cards use a soft blur so the text on top stays the protagonist. */
   blur?: number;
-  /** How dark the bottom gets (0-1): text sits there. */
   shade?: number;
 };
 
-/**
- * Background of a trip: the destination's photo (or the drawn cover) with a night-colored
- * gradient on top, so light text is always readable over it, in light and dark mode.
- * Decorative: hidden from screen readers.
- */
 export function DestinationBackdrop({ photo, cover, blur = 0, shade = 0.9 }: Props) {
   return (
     <View

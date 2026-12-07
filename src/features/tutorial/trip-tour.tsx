@@ -4,14 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { CoachMarks, type CoachStep, type TargetView } from './coach-marks';
 import { tutorialSeen } from './tutorial-seen';
 
-/** Wait for the screen to settle (photo, tabs, expenses) before measuring anything. */
 const START_DELAY_MS = 900;
 
-/**
- * The guided tour of the trip screen, the first time a trip is opened on this phone
- * (or again from the "?" next to the trip name). Returns the refs to attach and
- * the overlay to render.
- */
 export function useTripTour({ tab }: { tab: string }) {
   const { t } = useTranslation();
   const seen = tutorialSeen.useSeen();
@@ -21,7 +15,6 @@ export function useTripTour({ tab }: { tab: string }) {
   const inviteRef = useRef<TargetView>(null);
   const [started, setStarted] = useState(false);
 
-  // Only from the overview tab, where every element of the tour is on screen.
   const wanted = !seen && tab === 'overview';
   useEffect(() => {
     if (!wanted) return;

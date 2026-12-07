@@ -12,7 +12,6 @@ import { useChatState } from './chat-state';
 import { unreadKeys } from './unread';
 import { chatKeys } from './use-chat';
 
-/** A realtime insert is data from the network: validate it like any other response. */
 const newMessageSchema = z.object({
   id: z.string(),
   trip_id: z.string(),
@@ -20,11 +19,6 @@ const newMessageSchema = z.object({
   body: z.string(),
 });
 
-/**
- * Listens to new chat messages in all my trips (Realtime applies RLS, so only my trips).
- * When someone else writes and that chat isn't on screen, it shows a banner and refreshes
- * the unread badges. It renders nothing.
- */
 export function ChatNotifier() {
   const { session } = useAuth();
   const me = session?.user.id;
@@ -53,7 +47,6 @@ export function ChatNotifier() {
             return;
           }
 
-          // Names come from the trips already in the cache: no extra request.
           const trips = queryClient.getQueryData<TripSummary[]>(tripKeys.list(me)) ?? [];
           const trip = trips.find((candidate) => candidate.id === message.trip_id);
           const author = trip?.members.find((member) => member.id === message.user_id);

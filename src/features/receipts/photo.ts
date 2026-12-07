@@ -1,16 +1,11 @@
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 
-/** Long side of the photo sent to the AI: enough to read small print, light to upload. */
 const MAX_SIDE = 1600;
 const JPEG_QUALITY = 0.7;
 
 export class PhotoPermissionError extends Error {}
 
-/**
- * Takes or picks a receipt photo and returns it as a small JPEG in base64,
- * or null if the user cancelled. The photo stays on the phone until it is sent.
- */
 export async function pickReceiptPhoto(source: 'camera' | 'library'): Promise<string | null> {
   if (source === 'camera') {
     const permission = await ImagePicker.requestCameraPermissionsAsync();

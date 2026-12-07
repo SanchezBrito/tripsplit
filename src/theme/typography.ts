@@ -2,10 +2,6 @@ import type { TextStyle } from 'react-native';
 
 import { colors } from './colors';
 
-/**
- * Font family names as registered by `useFonts` in `src/app/_layout.tsx`.
- * Static font files: weight is chosen by family name, never by `fontWeight`.
- */
 export const fonts = {
   displayBold: 'Syne_700Bold',
   displayExtraBold: 'Syne_800ExtraBold',
@@ -15,7 +11,6 @@ export const fonts = {
 } as const;
 
 export const typography = {
-  /** Brand moments only (sign-in): the wordmark. */
   hero: {
     fontFamily: fonts.displayExtraBold,
     fontSize: 52,

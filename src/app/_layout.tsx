@@ -10,7 +10,6 @@ import { useEffect, useState } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { AuthProvider, useAuth } from '@/features/auth/auth-provider';
-// Loads saved preferences (language, currency) as soon as the app starts.
 import '@/features/settings/preferences-store';
 import { PreferencesSync } from '@/features/settings/preferences-sync';
 import { ChatNotifier } from '@/features/chat/chat-notifier';
@@ -29,12 +28,10 @@ import {
 import { setupWebViewport } from '@/lib/web-viewport';
 import { colors, isLight } from '@/theme';
 
-/** Any screen that crashes shows this instead of a blank page. */
 export { ErrorScreen as ErrorBoundary } from '@/components/error-screen';
 
 setupWebViewport(colors.background);
 
-// Keep the splash screen visible until fonts and session are ready, so nothing "jumps".
 void SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
@@ -45,8 +42,6 @@ export default function RootLayout() {
     Manrope_500Medium,
     Manrope_700Bold,
   });
-  // One QueryClient for the whole app: it holds the cache of server data, which is also
-  // saved on the phone so the app works without connection.
   const [queryClient] = useState(() => {
     const client = createQueryClient();
     registerOfflineMutations(client);
@@ -80,11 +75,6 @@ export default function RootLayout() {
   );
 }
 
-/**
- * Route guards: signed-out users only see sign-in (and, the very first time, the welcome
- * screens); signed-in users never see them.
- * In demo mode (no Supabase keys) everything is open and shows sample data.
- */
 function RootNavigator() {
   const { session, isLoading, isDemoMode } = useAuth();
   const seenWelcome = onboardingSeen.useSeen();
@@ -101,11 +91,6 @@ function RootNavigator() {
     <Stack
       screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}
     >
-      {/*
-        Each guard says where to go when it closes. Without it the router picks the first
-        open screen by FILE NAME, and "legal" sorts before "sign-in": signed-out visitors
-        landed on the privacy policy and its X looped back to it.
-      */}
       <Stack.Protected guard={canUseApp} redirectTo={seenWelcome ? '/sign-in' : '/welcome'}>
         <Stack.Screen name="index" />
         <Stack.Screen name="settings" options={{ presentation: 'modal' }} />
@@ -126,7 +111,6 @@ function RootNavigator() {
       <Stack.Protected guard={!canUseApp && seenWelcome} redirectTo={canUseApp ? '/' : '/welcome'}>
         <Stack.Screen name="sign-in" options={{ animation: 'fade' }} />
       </Stack.Protected>
-      {/* Readable signed in or out (linked from sign-up). */}
       <Stack.Screen name="legal" options={{ presentation: 'modal' }} />
     </Stack>
   );

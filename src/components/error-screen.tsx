@@ -8,10 +8,6 @@ import { colors, radius, screenPadding, sizes, spacing } from '@/theme';
 import { Button } from './button';
 import { Text } from './text';
 
-/**
- * Shown instead of a blank screen when a screen crashes (Expo Router error boundary).
- * The technical message is shown small and selectable, so it can be copied into a bug report.
- */
 export function ErrorScreen({ error, retry }: ErrorBoundaryProps) {
   const { t } = useTranslation();
   return (

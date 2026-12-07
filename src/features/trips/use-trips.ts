@@ -5,10 +5,6 @@ import { useAuth } from '@/features/auth/auth-provider';
 import * as api from './api';
 import type { BlockFormValues, TripFormValues } from './schemas';
 
-/**
- * Query keys. Everything about trips lives under ['trips'], so one
- * invalidation (after a change, or a realtime event) refreshes list and detail.
- */
 export const tripKeys = {
   all: ['trips'] as const,
   list: (userId: string | undefined) => ['trips', 'list', userId] as const,
@@ -35,7 +31,6 @@ export function useTrip(id: string) {
   });
 }
 
-/** Shared mutation setup: refresh every trip query when it succeeds. */
 function useTripMutation<TVariables, TResult>(fn: (variables: TVariables) => Promise<TResult>) {
   const queryClient = useQueryClient();
   return useMutation({
@@ -92,7 +87,6 @@ export function useClaimGuest() {
   return useTripMutation((guestId: string) => api.claimGuest(guestId));
 }
 
-/** The organiser removes someone from the trip. */
 export function useRemoveMember() {
   return useTripMutation(({ tripId, userId }: { tripId: string; userId: string }) =>
     api.leaveTrip(tripId, userId),

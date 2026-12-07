@@ -78,13 +78,11 @@ function ExpenseForm({ trip, expense }: { trip: TripSummary; expense?: Expense }
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [split, setSplit] = useState(() => initialSplitState(memberIds, locale, expense));
   const [errors, setErrors] = useState<Errors>({});
-  // Percentages or amounts per person: hidden until asked for (or the expense already uses them).
   const [advancedSplit, setAdvancedSplit] = useState(split.mode !== 'equal');
   const insets = useSafeAreaInsets();
 
   const amountMinor = parseAmountInput(amountText, currency);
   const needsRate = currency !== trip.currency;
-  // An edited expense keeps the rate it was saved with unless the currency changes.
   const keepSavedRate = expense && expense.currency === currency;
   const rateQuery = useRate(currency, trip.currency, spentOn);
   const rate = !needsRate ? 1 : keepSavedRate ? expense.rate : rateQuery.data?.value;
@@ -113,7 +111,6 @@ function ExpenseForm({ trip, expense }: { trip: TripSummary; expense?: Expense }
     if (Object.keys(next).length > 0 || !amountMinor || !tripAmount || !rate) return;
 
     const input = {
-      // Chosen here, so sending it again (offline replay) never creates a second expense.
       id: expense?.id ?? randomUUID(),
       tripId: trip.id,
       blockId: blockId === 'none' ? null : blockId,
@@ -127,7 +124,6 @@ function ExpenseForm({ trip, expense }: { trip: TripSummary; expense?: Expense }
       spentOn,
       shares,
     };
-    // Budgets that this expense pushes close to or past their limit.
     const warn = () =>
       warnBudget(
         trip,
@@ -136,7 +132,6 @@ function ExpenseForm({ trip, expense }: { trip: TripSummary; expense?: Expense }
           : null,
         { blockId: input.blockId, amountMinor: tripAmount },
       );
-    // Without connection the expense is kept on the phone and sent later: close at once.
     if (!onlineManager.isOnline()) {
       saveExpense.mutate(input);
       haptics.success();
@@ -198,7 +193,6 @@ function ExpenseForm({ trip, expense }: { trip: TripSummary; expense?: Expense }
           onDismiss={() => router.back()}
         />
 
-        {/* The amount comes first and big: it is what you type every time. */}
         <View style={styles.amountBlock}>
           <View style={styles.amountRow}>
             <TextInput
@@ -341,7 +335,6 @@ function ExpenseForm({ trip, expense }: { trip: TripSummary; expense?: Expense }
             haptic="select"
             accessibilityRole="button"
             onPress={() => {
-              // Back to the simple view means equal parts between the people chosen.
               if (advancedSplit) setSplit({ ...split, mode: 'equal' });
               setAdvancedSplit((open) => !open);
             }}
@@ -406,7 +399,6 @@ function ExpenseForm({ trip, expense }: { trip: TripSummary; expense?: Expense }
         ) : null}
       </ScrollView>
 
-      {/* Always visible, above the keyboard. */}
       <View style={[styles.footer, { paddingBottom: insets.bottom + spacing.md }]}>
         {errors.form ? (
           <Text variant="caption" color={colors.danger} accessibilityLiveRegion="polite">
@@ -448,7 +440,6 @@ const styles = StyleSheet.create({
     gap: spacing.xxl,
   },
   section: { gap: spacing.sm },
-  // Lined up with the fields below: amount on the left, currency pill on the right edge.
   amountBlock: { gap: spacing.sm },
   amountRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   amountInput: {

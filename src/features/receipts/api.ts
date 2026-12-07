@@ -5,7 +5,6 @@ import { supabase } from '@/lib/supabase';
 
 import { ReceiptError, receiptErrorKey } from './errors';
 
-/** What the Edge Function returns. Validated again here: never trust the network. */
 const receiptSchema = z.object({
   merchant: z.string(),
   currency: z.string(),
@@ -16,7 +15,6 @@ const receiptSchema = z.object({
 
 export type ScannedReceipt = z.infer<typeof receiptSchema>;
 
-/** Sends the photo to the `scan-receipt` Edge Function (which calls the AI). */
 export async function scanReceipt(input: {
   tripId: string;
   image: string;

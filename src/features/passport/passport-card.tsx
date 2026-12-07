@@ -21,7 +21,6 @@ import { useMyPlace } from './ranking-section';
 import { useNewStamps } from './use-new-stamps';
 import { usePassport } from './use-passport';
 
-/** Home, under the globe: how much of the world I have seen. Opens the passport. */
 export function PassportCard() {
   const { t, i18n } = useTranslation();
   const { stats, level, isPending } = usePassport();
@@ -84,7 +83,6 @@ export function PassportCard() {
   );
 }
 
-/** A slow pulsing ink border while there is a new stamp to see. */
 function useGlow(active: boolean) {
   const reduceMotion = useReducedMotion();
   const pulse = useSharedValue(1);

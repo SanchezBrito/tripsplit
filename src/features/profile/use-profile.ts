@@ -4,7 +4,6 @@ import { z } from 'zod';
 import { useAuth } from '@/features/auth/auth-provider';
 import { supabase } from '@/lib/supabase';
 
-/** Data from the server is validated before the UI trusts it. */
 const profileSchema = z.object({
   id: z.string(),
   display_name: z.string(),
@@ -43,7 +42,6 @@ export function useProfile() {
 
 type PreferencesPatch = { preferred_language?: string; preferred_currency?: string };
 
-/** Changes my display name (what my trip mates see). */
 export function useUpdateDisplayName() {
   const { session } = useAuth();
   const userId = session?.user.id;
@@ -60,13 +58,11 @@ export function useUpdateDisplayName() {
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: profileKey(userId) });
-      // Trip members show this name.
       void queryClient.invalidateQueries({ queryKey: ['trips'] });
     },
   });
 }
 
-/** Saves my PayPal.me username (null removes it). Trip mates see it to pay me back. */
 export function useUpdatePaypal() {
   const { session } = useAuth();
   const userId = session?.user.id;
@@ -88,7 +84,6 @@ export function useUpdatePaypal() {
   });
 }
 
-/** Saves language / currency on the profile so they follow the user to other devices. */
 export function useUpdatePreferences() {
   const { session } = useAuth();
   const userId = session?.user.id;

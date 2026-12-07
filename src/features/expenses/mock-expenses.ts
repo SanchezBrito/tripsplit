@@ -1,7 +1,5 @@
 import type { Expense } from './types';
 
-// Sample expenses for demo mode. They add up to the `spentMinor` of the mock trips.
-
 const equal = (ids: string[], total: number) => {
   const base = Math.floor(total / ids.length);
   return ids.map((userId, index) => ({

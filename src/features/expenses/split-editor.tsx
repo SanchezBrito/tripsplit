@@ -19,12 +19,10 @@ type Props = {
   members: TripMember[];
   state: SplitState;
   onChange: (state: SplitState) => void;
-  /** Currency and total of the receipt, to preview the parts. */
   currency: string;
   totalMinor: number | null;
 };
 
-/** Who takes part in an expense and how much each one pays. */
 export function SplitEditor({ members, state, onChange, currency, totalMinor }: Props) {
   const { t, i18n } = useTranslation();
   const money = (minor: number) => formatMoney(minor, currency, i18n.language);
@@ -91,7 +89,6 @@ export function SplitEditor({ members, state, onChange, currency, totalMinor }: 
   );
 }
 
-/** Line under the list: what each one pays, or how much is left to assign. */
 function useSummary(
   state: SplitState,
   members: TripMember[],

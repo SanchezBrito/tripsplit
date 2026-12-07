@@ -1,37 +1,17 @@
 import { z } from 'zod';
 import { distanceKm } from '@/lib/geo';
 
-/**
- * Emblematic photo of a destination, from Wikimedia (free, no API key):
- *  1. Find the city's Wikidata item through its Wikipedia article (in the user's language,
- *     then English). Disambiguation pages are skipped.
- *  2. Check the item's coordinates are near the trip (so "Córdoba" is the right one).
- *  3. Take the item's image (P18): Wikidata keeps a representative photo of each city —
- *     the Sagrada Família for Barcelona, the Eiffel Tower for Paris. If there's none,
- *     use the lead image of the English article.
- *  4. Ask Wikimedia Commons for a resized version and the author and license, which we show.
- * Only the destination name and its coordinates are sent; nothing about the user.
- */
-
 export type DestinationPhoto = {
-  /** Resized JPEG served by Wikimedia (upload. or thumb.wikimedia.org). */
   url: string;
   author: string;
   license: string;
-  /** Commons page of the file, for the credit link. */
   sourceUrl: string;
 };
 
 const HEADERS = { 'Api-User-Agent': 'TripSplit/1.0 (portfolio app)' };
-/** The city item must be this close to the trip's coordinates. */
 const MAX_DISTANCE_KM = 60;
-/** A whole country ("Polonia"): its center can be far from where the search puts it. */
 const MAX_COUNTRY_DISTANCE_KM = 1000;
 const WIDTH = 1200;
-
-// ---------------------------------------------------------------------------
-// Pure helpers (tested)
-// ---------------------------------------------------------------------------
 
 const articleSchema = z.object({
   query: z.object({
@@ -49,7 +29,6 @@ const articleSchema = z.object({
 
 export type ArticleInfo = { itemId: string; leadImage: string | null };
 
-/** Wikidata id and lead image of a Wikipedia article; null for missing or ambiguous pages. */
 export function parseArticle(json: unknown): ArticleInfo | null {
   const parsed = articleSchema.safeParse(json);
   const page = parsed.success ? parsed.data.query.pages[0] : undefined;
@@ -73,11 +52,6 @@ const claimsSchema = z.object({
 
 const RANK_ORDER = { preferred: 0, normal: 1, deprecated: 2 } as const;
 
-/**
- * Values of one property in a wbgetclaims answer, the current one first: Wikidata marks it
- * "preferred" (Japan has had several capitals; Tokyo is the preferred one). Deprecated
- * values are dropped.
- */
 export function claimValues(json: unknown, property: string): unknown[] {
   const parsed = claimsSchema.safeParse(json);
   if (!parsed.success) return [];
@@ -94,20 +68,17 @@ const sitelinksSchema = z.object({
   ),
 });
 
-/** Title of the English Wikipedia article of a Wikidata item. */
 export function enwikiTitle(json: unknown, itemId: string): string | null {
   const parsed = sitelinksSchema.safeParse(json);
   if (!parsed.success) return null;
   return parsed.data.entities[itemId]?.sitelinks?.enwiki?.title ?? null;
 }
 
-/** Maps, flags and coats of arms are not the photo of a place. */
 const NOT_A_PHOTO =
   /(map|topo|relief|location|locator|flag|coat[_ ]of[_ ]arms|escudo|bandera|mapa|satellite|orthographic|globe)/i;
 
 const isPhoto = (file: string) => /\.(jpe?g|webp)$/i.test(file) && !NOT_A_PHOTO.test(file);
 
-/** Prefers the item's own photos (P18), then the article's lead image. Maps, flags, SVGs and PNGs are skipped. */
 export function pickImage(itemImages: unknown[], leadImage: string | null): string | null {
   const files = itemImages.filter((value): value is string => typeof value === 'string');
   return files.find(isPhoto) ?? (leadImage && isPhoto(leadImage) ? leadImage : null);
@@ -136,7 +107,6 @@ const imageInfoSchema = z.object({
   }),
 });
 
-/** Turns "<a href=...>Jane Doe</a>" into "Jane Doe". */
 export function stripHtml(html: string): string {
   return html
     .replace(/<[^>]*>/g, '')
@@ -146,10 +116,8 @@ export function stripHtml(html: string): string {
     .trim();
 }
 
-/** Wikimedia's own image hosts: nothing else is ever loaded. */
 const IMAGE_HOSTS = /^https:\/\/(upload|thumb)\.wikimedia\.org\//;
 
-/** Thumbnail URL and credit from Commons; only https URLs on Wikimedia's image hosts are accepted. */
 export function parseImageInfo(json: unknown): DestinationPhoto | null {
   const parsed = imageInfoSchema.safeParse(json);
   const info = parsed.success ? parsed.data.query.pages[0]?.imageinfo?.[0] : undefined;
@@ -158,7 +126,6 @@ export function parseImageInfo(json: unknown): DestinationPhoto | null {
     url: info.thumburl,
     author: stripHtml(info.extmetadata?.Artist?.value ?? '').slice(0, 80) || 'Wikimedia Commons',
     license: stripHtml(info.extmetadata?.LicenseShortName?.value ?? '').slice(0, 40),
-    // The credit opens this page: only Commons is ever linked, whatever the answer says.
     sourceUrl: COMMONS_PAGE.test(info.descriptionurl)
       ? info.descriptionurl
       : 'https://commons.wikimedia.org/',
@@ -166,10 +133,6 @@ export function parseImageInfo(json: unknown): DestinationPhoto | null {
 }
 
 const COMMONS_PAGE = /^https:\/\/commons\.wikimedia\.org\//;
-
-// ---------------------------------------------------------------------------
-// Network
-// ---------------------------------------------------------------------------
 
 async function getJson(url: string, params: Record<string, string>, signal?: AbortSignal) {
   const query = new URLSearchParams({ format: 'json', origin: '*', ...params });
@@ -195,7 +158,6 @@ async function articleByTitle(lang: string, title: string, signal?: AbortSignal)
   return parseArticle(json);
 }
 
-/** "Córdoba" -> "cordoba": compares names ignoring case and accents. */
 export function normalizeName(text: string): string {
   return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 }
@@ -204,10 +166,6 @@ const geosearchSchema = z.object({
   query: z.object({ geosearch: z.array(z.object({ title: z.string() })) }),
 });
 
-/**
- * For ambiguous names ("Cuenca" is also a city in Ecuador): the closest article to the
- * trip's coordinates whose title starts with the destination name ("Cuenca, Spain").
- */
 export function pickNearbyTitle(json: unknown, name: string): string | null {
   const parsed = geosearchSchema.safeParse(json);
   if (!parsed.success) return null;
@@ -228,7 +186,6 @@ async function findArticle(
     const article = await articleByTitle(lang, destination.name, signal);
     if (article) return article;
   }
-  // Plan B: search around the coordinates.
   for (const lang of languages) {
     const nearby = await getJson(
       `https://${lang}.wikipedia.org/w/api.php`,
@@ -247,8 +204,6 @@ async function findArticle(
       if (article) return article;
     }
   }
-  // Plan C: a full-text search, for names that are not an article title
-  // ("Disneyland Paris Parc"). The distance check afterwards rejects a wrong match.
   for (const lang of languages) {
     const found = await getJson(
       `https://${lang}.wikipedia.org/w/api.php`,
@@ -268,7 +223,6 @@ const textSearchSchema = z.object({
   query: z.object({ search: z.array(z.object({ title: z.string() })) }),
 });
 
-/** Title of the first full-text search hit, or null. */
 export function firstSearchTitle(json: unknown): string | null {
   const parsed = textSearchSchema.safeParse(json);
   return parsed.success ? (parsed.data.query.search[0]?.title ?? null) : null;
@@ -290,12 +244,10 @@ export async function fetchDestinationPhoto(
   const [coords, images, isoCode] = await Promise.all([
     getJson(wikidata, { action: 'wbgetclaims', entity: article.itemId, property: 'P625' }, signal),
     getJson(wikidata, { action: 'wbgetclaims', entity: article.itemId, property: 'P18' }, signal),
-    // Countries have an ISO 3166 code (P297).
     getJson(wikidata, { action: 'wbgetclaims', entity: article.itemId, property: 'P297' }, signal),
   ]);
   const isCountry = claimValues(isoCode, 'P297').length > 0;
 
-  // The article must be about a place near the trip (avoids a namesake on another continent).
   const location = claimValues(coords, 'P625')[0] as
     { latitude?: number; longitude?: number } | undefined;
   if (
@@ -308,8 +260,6 @@ export async function fetchDestinationPhoto(
   }
 
   let file = pickImage(claimValues(images, 'P18'), article.leadImage);
-  // A country often only has maps or satellite pictures: use its capital's photo instead
-  // (Japan -> Tokyo).
   if (!file && isCountry) {
     const capital = claimValues(
       await getJson(
@@ -326,7 +276,6 @@ export async function fetchDestinationPhoto(
         signal,
       );
       file = pickImage(claimValues(capitalImages, 'P18'), null);
-      // Last resort: the lead image of the capital's English article.
       if (!file) {
         const links = await getJson(
           wikidata,
@@ -357,5 +306,4 @@ export async function fetchDestinationPhoto(
   return parseImageInfo(info);
 }
 
-// Kept here too: destination code already imports it from this file.
 export { distanceKm };

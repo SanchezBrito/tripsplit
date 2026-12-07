@@ -16,7 +16,6 @@ import { tripKeys } from './use-trips';
 
 type Props = { trip: TripSummary; visible: boolean; onClose: () => void };
 
-/** Organiser: choose an own cover photo, or go back to the automatic one. */
 export function CoverSheet({ trip, visible, onClose }: Props) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();

@@ -17,7 +17,6 @@ import {
 import { WORLD_COUNTRY_COUNT } from './world-countries';
 import { WorldMap } from './world-map';
 
-/** The map on a night background: stamp ink that reads on dark, land in cabin blue. */
 const MAP_TONES = { ink: palette.ember, land: palette.cabin, background: palette.night };
 
 type Props = {
@@ -29,10 +28,6 @@ type Props = {
   ref?: Ref<CardRef>;
 };
 
-/**
- * The passport as a story image (9:16): % of the world, level, map in stamp ink and the
- * latest achievements. An image, not UI: text ignores the phone's text size so it fits.
- */
 export function PassportShareCard({ stats, level, achievements, places, width, ref }: Props) {
   const { t, i18n } = useTranslation();
   const locale = i18n.language;

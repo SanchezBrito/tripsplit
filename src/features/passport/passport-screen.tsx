@@ -21,7 +21,6 @@ import { WorldMap } from './world-map';
 
 const MAX_WIDTH = 640;
 
-/** The traveller's passport: % of the world, level, map, stamps and achievements. */
 export function PassportScreen({ ranking, actions }: { ranking?: ReactNode; actions?: ReactNode }) {
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
@@ -68,7 +67,6 @@ export function PassportScreen({ ranking, actions }: { ranking?: ReactNode; acti
               total: WORLD_COUNTRY_COUNT,
             })}
           >
-            {/* Tenths of a percent, so the count is a whole number. */}
             <AnimatedNumber
               variant="hero"
               color={colors.stamp}

@@ -12,16 +12,12 @@ export type ChatMessage = {
   tripId: string;
   userId: string;
   body: string;
-  /** ISO timestamp from the database. */
   createdAt: string;
-  /** The message this one answers, if any. */
   replyTo: string | null;
-  /** When it was last edited (set by the database). */
   editedAt: string | null;
   reactions: MessageReaction[];
 };
 
-/** Same limits as the database check. */
 export const messageBodySchema = z.string().trim().min(1).max(500);
 
 const rowSchema = z.object({
@@ -35,7 +31,6 @@ const rowSchema = z.object({
   message_reactions: z.array(z.object({ user_id: z.string(), emoji: z.string() })).catch([]),
 });
 
-/** How many recent messages the chat loads. Enough for "quick" group talk. */
 export const CHAT_PAGE = 100;
 
 function client() {
@@ -43,7 +38,6 @@ function client() {
   return supabase;
 }
 
-/** Newest first, with their reactions. */
 export async function fetchMessages(tripId: string): Promise<ChatMessage[]> {
   if (!supabase) return [];
   const { data, error } = await supabase
@@ -66,7 +60,6 @@ export async function fetchMessages(tripId: string): Promise<ChatMessage[]> {
       createdAt: row.created_at,
       replyTo: row.reply_to,
       editedAt: row.edited_at,
-      // Only emojis we know are shown, whatever arrives.
       reactions: row.message_reactions.flatMap((reaction) =>
         REACTIONS.includes(reaction.emoji as Reaction)
           ? [{ userId: reaction.user_id, emoji: reaction.emoji as Reaction }]
@@ -81,30 +74,23 @@ export async function sendMessage(
   replyTo: string | null,
 ): Promise<void> {
   const body = messageBodySchema.parse(text);
-  // user_id and created_at are filled in by the database.
   const { error } = await client()
     .from('trip_messages')
     .insert({ trip_id: tripId, body, reply_to: replyTo });
   if (error) throw new TripError(tripErrorKey(error));
 }
 
-/** Changes the text of my message; the database stamps edited_at. */
 export async function editMessage(id: string, text: string): Promise<void> {
   const body = messageBodySchema.parse(text);
   const { error } = await client().from('trip_messages').update({ body }).eq('id', id);
   if (error) throw new TripError(tripErrorKey(error));
 }
 
-/** "Unsend": deletes my message for everyone. */
 export async function deleteMessage(id: string): Promise<void> {
   const { error } = await client().from('trip_messages').delete().eq('id', id);
   if (error) throw new TripError(tripErrorKey(error));
 }
 
-/**
- * My reaction to a message: adds it, changes it, or removes it when it is the same one.
- * `current` is my reaction today (from the loaded messages).
- */
 export async function toggleReaction(
   messageId: string,
   emoji: Reaction,
@@ -119,7 +105,6 @@ export async function toggleReaction(
   } else {
     result = await db.from('message_reactions').insert({ message_id: messageId, emoji });
   }
-  // RLS limits update/delete to my own row, so no user filter is needed.
   if (result.error) throw new TripError(tripErrorKey(result.error));
 }
 
@@ -137,7 +122,6 @@ export async function fetchChatTheme(tripId: string): Promise<ChatThemeKey> {
   return CHAT_THEME_KEYS.includes(theme as ChatThemeKey) ? (theme as ChatThemeKey) : 'classic';
 }
 
-/** Any member can change the chat theme; everyone in the trip sees it. */
 export async function setChatTheme(tripId: string, theme: ChatThemeKey): Promise<void> {
   const db = client();
   const { data, error } = await db

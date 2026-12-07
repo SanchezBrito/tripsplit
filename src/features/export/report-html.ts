@@ -1,9 +1,3 @@
-/**
- * The trip's summary as a printable page (turned into a PDF on the phone). Pure: it gets
- * the texts already translated and formatted, and only puts them in place.
- * Everything is escaped: a trip or expense name can never become HTML or script.
- */
-
 export function escapeHtml(text: string): string {
   return text
     .replace(/&/g, '&amp;')
@@ -17,21 +11,18 @@ export type ReportTable = {
   title: string;
   headers: string[];
   rows: string[][];
-  /** Columns aligned to the right (amounts), by index. */
   numeric?: number[];
 };
 
 export type ReportInput = {
   title: string;
   subtitle: string;
-  /** Big figures under the title: [label, value]. */
   figures: [string, string][];
   tables: ReportTable[];
   footer: string;
   lang: string;
 };
 
-/** Ink colors of the printed page (paper, not the app's theme). */
 const INK = { text: '#14202E', soft: '#5B6B7D', line: '#D9E0E8', accent: '#B5651D' } as const;
 
 function table({ title, headers, rows, numeric = [] }: ReportTable): string {

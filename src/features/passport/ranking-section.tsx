@@ -8,7 +8,6 @@ import { colors, radius, sizes, spacing } from '@/theme';
 import { rankPositions } from './ranking';
 import { useRanking } from './ranking-api';
 
-/** "Ranking": me and the people I have travelled with, by countries visited. */
 export function RankingSection() {
   const { t } = useTranslation();
   const { data: entries } = useRanking();
@@ -55,7 +54,6 @@ export function RankingSection() {
   );
 }
 
-/** "2nd of 6": my place, for the home card. null when I am alone. */
 export function useMyPlace(): { place: number; total: number } | null {
   const { data: entries } = useRanking();
   if (!entries || entries.length < 2) return null;

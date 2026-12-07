@@ -7,9 +7,7 @@ import i18n, { isSupportedLanguage, type Language } from '@/i18n';
 import { isSupportedCurrency, pickDefaultCurrency, type Currency } from '@/lib/currencies';
 
 type Preferences = {
-  /** null = follow the phone's language. */
   language: Language | null;
-  /** Currency amounts are converted to for display (phase 4). */
   currency: Currency;
 };
 
@@ -23,12 +21,6 @@ const defaults: Preferences = {
   currency: pickDefaultCurrency(getLocales()[0]?.currencyCode),
 };
 
-/**
- * Local, per-device user preferences, saved with AsyncStorage so they survive
- * closing the app. (Will also be synced to the user's profile once auth exists.)
- *
- * Why Zustand: these values are not server data and several screens read them.
- */
 export const usePreferences = create<PreferencesState>()(
   persist(
     (set) => ({
@@ -44,7 +36,6 @@ export const usePreferences = create<PreferencesState>()(
       version: 1,
       storage: createJSONStorage(() => AsyncStorage),
       partialize: ({ language, currency }) => ({ language, currency }),
-      // Stored data is untrusted input: keep only values we recognise.
       merge: (persisted, current) => {
         const saved = (persisted ?? {}) as Partial<Record<keyof Preferences, unknown>>;
         return {

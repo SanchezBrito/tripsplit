@@ -12,7 +12,6 @@ export class ReceiptError extends Error {
   }
 }
 
-/** Maps the error codes of the scan-receipt function to our messages. */
 export function receiptErrorKey(code: unknown): ReceiptErrorKey {
   switch (code) {
     case 'unreadable':

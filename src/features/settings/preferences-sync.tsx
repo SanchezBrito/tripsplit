@@ -6,10 +6,6 @@ import { isSupportedCurrency } from '@/lib/currencies';
 
 import { usePreferences } from './preferences-store';
 
-/**
- * When the profile loads (after signing in, or on another device), the saved
- * preferences on the server win over the local ones. Renders nothing.
- */
 export function PreferencesSync() {
   const { data: profile } = useProfile();
   const setLanguage = usePreferences((state) => state.setLanguage);

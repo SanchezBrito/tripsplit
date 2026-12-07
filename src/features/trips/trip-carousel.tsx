@@ -24,24 +24,16 @@ import type { TripSummary } from './types';
 
 type Props = {
   trips: TripSummary[];
-  /** Width of the content column the carousel lives in. */
   width: number;
-  /** The card in front changed: the globe turns to it. */
   onActiveChange: (trip: TripSummary) => void;
   onOpen: (trip: TripSummary) => void;
   onLongPress: (trip: TripSummary) => void;
-  /** A trip that was just created: the carousel moves to it and the card blinks. */
   highlightId?: string | null;
 };
 
-/** Share of the width a card takes when there are several: the next one peeks in. */
 const PEEK_RATIO = 0.86;
 const GAP = spacing.md;
 
-/**
- * Trips as a horizontal carousel under the globe: swipe to move between them (the globe
- * follows), tap to open. Cards snap into place; dots show where you are.
- */
 export function TripCarousel({
   trips,
   width,
@@ -58,8 +50,6 @@ export function TripCarousel({
   const cardWidth = single ? width : Math.round(width * PEEK_RATIO);
   const interval = cardWidth + GAP;
 
-  // Slide to the highlighted card and turn the globe to it. (The scroll itself updates
-  // the dots; the globe is told directly in case the card was already in front.)
   useEffect(() => {
     if (!highlightId) return;
     const index = trips.findIndex((trip) => trip.id === highlightId);
@@ -67,7 +57,6 @@ export function TripCarousel({
     if (!trip) return;
     list.current?.scrollToOffset({ offset: index * interval, animated: true });
     onActiveChange(trip);
-    // Only when a new highlight arrives, not on every render of the parent.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [highlightId]);
 
@@ -98,7 +87,6 @@ export function TripCarousel({
         disableIntervalMomentum
         onScroll={onScroll}
         scrollEventThrottle={16}
-        // Bleed to the screen edges so the next card peeks in from the side.
         style={styles.bleed}
         contentContainerStyle={styles.track}
         ItemSeparatorComponent={() => <View style={{ width: GAP }} />}
@@ -129,11 +117,9 @@ export function TripCarousel({
   );
 }
 
-/** How many times a new card blinks, and how dim it gets. */
 const BLINKS = 3;
 const BLINK_OPACITY = 0.35;
 
-/** Fades the card in and out a few times when `active` turns on: "here is your new trip". */
 function Blink({
   active,
   style,

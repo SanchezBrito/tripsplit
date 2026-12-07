@@ -16,7 +16,6 @@ type Props = {
   onClose: () => void;
 };
 
-/** Pick the color of my bubbles in this trip's chat: everyone in the trip sees it. */
 export function ChatThemeSheet({ visible, current, onPick, onClose }: Props) {
   const { t } = useTranslation();
 

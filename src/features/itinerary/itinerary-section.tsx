@@ -21,11 +21,9 @@ import { colors, radius, sizes, spacing } from '@/theme';
 import { groupByDay, planFormSchema, tripDays, type PlanItem } from './plan';
 import { useDeletePlan, usePlan, useSavePlan } from './use-plan';
 
-/** Trip screen: the plan, day by day. Any member adds and edits it. */
 export function ItinerarySection({ trip }: { trip: TripSummary }) {
   const { t, i18n } = useTranslation();
   const { data: items, isPending } = usePlan(trip.id);
-  // undefined = closed, null = new plan, PlanItem = editing that one.
   const [editing, setEditing] = useState<PlanItem | null | undefined>(undefined);
   const dayFormat = new Intl.DateTimeFormat(i18n.language, {
     timeZone: 'UTC',
@@ -128,7 +126,6 @@ function PlanSheet({
   const save = useSavePlan(trip.id);
   const remove = useDeletePlan(trip.id);
   const days = tripDays(trip.startDate, trip.endDate);
-  // A new plan starts on today if the trip is going on, otherwise on its first day.
   const now = today();
   const [day, setDay] = useState(
     item?.day ?? (days.includes(now) ? now : (days[0] ?? trip.startDate)),
@@ -138,7 +135,6 @@ function PlanSheet({
   const [note, setNote] = useState(item?.note ?? '');
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  // A plan left on a day that is no longer in the trip can still be edited and moved.
   const dayOptions = [...(days.includes(day) ? [] : [day]), ...days].map((value) => ({
     value,
     label: dayLabel(value),

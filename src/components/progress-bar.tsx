@@ -12,17 +12,12 @@ import Animated, {
 import { colors, motion, radius, shadows, sizes } from '@/theme';
 
 type Props = {
-  /** 0..1. Values over 1 mean "over budget" and are drawn in the danger color. */
   progress: number;
   accessibilityLabel?: string;
 };
 
 const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1);
 
-/**
- * Fills up when it appears and whenever the value changes, and turns from amber to red
- * when it goes over. The fill has no children, so animating its width is cheap.
- */
 export function ProgressBar({ progress, accessibilityLabel }: Props) {
   const reduceMotion = useReducedMotion();
   const over = progress > 1;
@@ -47,7 +42,6 @@ export function ProgressBar({ progress, accessibilityLabel }: Props) {
       style={styles.track}
       accessibilityRole="progressbar"
       accessibilityLabel={accessibilityLabel}
-      // Over budget reads as e.g. "120 %": the maximum grows so the value stays valid.
       accessibilityValue={{
         min: 0,
         max: Math.max(100, percent),

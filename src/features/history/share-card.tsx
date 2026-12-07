@@ -10,16 +10,11 @@ import { onPhoto, palette, radius, spacing } from '@/theme';
 
 import type { HistoryStats } from './recap';
 
-/** The card's native view, which the screenshot is taken of. */
 export type CardRef = ComponentRef<typeof View>;
 
-/** Story format (9:16), the shape WhatsApp and Instagram stories expect. */
 export const CARD_RATIO = 16 / 9;
-/** Size the card is designed at; smaller screens get a slightly narrower card. */
 export const CARD_WIDTH = 360;
-/** The exported image, in pixels. */
 export const CARD_EXPORT = { width: 1080, height: 1920 } as const;
-/** More flags than this become "+N", so the row never overflows the card. */
 const MAX_FLAGS = 12;
 const FLAG_SIZE = 26;
 
@@ -29,10 +24,6 @@ type Props = {
   ref?: Ref<CardRef>;
 };
 
-/**
- * The "wrapped" summary as a picture to share. It is an image, not UI: text does not
- * follow the phone's text size (allowFontScaling off) so the layout always fits.
- */
 export function ShareCard({ stats, width, ref }: Props) {
   const { t, i18n } = useTranslation();
   const height = width * CARD_RATIO;
@@ -47,13 +38,7 @@ export function ShareCard({ stats, width, ref }: Props) {
   const moreFlags = stats.countries.length - flags.length;
 
   return (
-    <View
-      ref={ref}
-      // Android only captures views that are not flattened away.
-      collapsable={false}
-      style={[styles.card, { width, height }]}
-    >
-      {/* Two soft lights in the corners: the night sky of the app's covers. */}
+    <View ref={ref} collapsable={false} style={[styles.card, { width, height }]}>
       <View style={[styles.glow, styles.glowTop, { width: width * 0.9, height: width * 0.9 }]} />
       <View style={[styles.glow, styles.glowBottom, { width: width * 0.8, height: width * 0.8 }]} />
 

@@ -47,15 +47,11 @@ import { isTripTab, TripTabs, type TripTab } from './trip-tabs';
 
 const HERO_HEIGHT = 300;
 const MAX_WIDTH = 520;
-/** Height of the tab row (one touch target plus breathing room). */
 const TABS_HEIGHT = sizes.touchTarget + spacing.md;
-/** Scroll distance that counts as a direction change for the floating button. */
 const SCROLL_SLOP = 6;
 
-/** The trip: a photo header that shrinks as you scroll, sticky tabs and "+ Expense". */
 export function TripScreen() {
   const { t } = useTranslation();
-  // "joined" is set by the join screen: if the trip has guests, ask "are you one of them?".
   const params = useLocalSearchParams<{ id: string; joined?: string; tab?: string }>();
   const { data: trip, error, refetch, isPending } = useTrip(params.id);
   const insets = useSafeAreaInsets();
@@ -132,7 +128,6 @@ function LoadedTrip({
   const tour = useTripTour({ tab });
   const { tabsRef, fabRef, balanceRef, inviteRef } = tour.refs;
 
-  // Height of the compact bar the header shrinks into (back button + trip name).
   const barHeight = insets.top + sizes.touchTarget + spacing.sm * 2;
   const heroHeight = HERO_HEIGHT + insets.top;
 
@@ -143,7 +138,6 @@ function LoadedTrip({
   const onScroll = useAnimatedScrollHandler((event) => {
     const current = event.contentOffset.y;
     y.set(current);
-    // Scrolling down folds the floating button to its icon; scrolling up opens it again.
     const delta = current - lastY.get();
     if (Math.abs(delta) > SCROLL_SLOP) {
       const target = delta > 0 && current > SCROLL_SLOP * 10 ? 1 : 0;
@@ -154,7 +148,6 @@ function LoadedTrip({
     }
   });
 
-  // Photo: slower than the page (parallax); pulling down past the top zooms it in (iOS).
   const heroStyle = useAnimatedStyle(() => {
     const offset = y.get();
     return {
@@ -174,13 +167,11 @@ function LoadedTrip({
   }));
 
   const openTab = (next: TripTab) => {
-    // Keep the tabs where they are: if they were stuck at the top, the new tab starts there.
     const pinned = headerHeight.get() - barHeight;
     if (y.get() > pinned) scroll.current?.scrollTo({ y: pinned, animated: false });
     router.setParams({ tab: next === 'overview' ? undefined : next });
   };
 
-  /** "?" next to the trip name: back to the top of Overview and the tour starts again. */
   const replayTour = () => {
     scroll.current?.scrollTo({ y: 0, animated: false });
     router.setParams({ tab: undefined });
@@ -199,7 +190,6 @@ function LoadedTrip({
         bounces={Platform.OS === 'ios'}
         overScrollMode="never"
         contentContainerStyle={{ paddingBottom: insets.bottom + sizes.touchTarget * 3 }}
-        // The tab row is a native sticky header: it moves with the scroll itself, never a frame late.
         stickyHeaderIndices={[1]}
       >
         <View onLayout={(event) => headerHeight.set(event.nativeEvent.layout.height)}>
@@ -246,11 +236,6 @@ function LoadedTrip({
           </View>
         </View>
 
-        {/*
-          Sticky tab row. The see-through top padding is the compact bar's height, pulled
-          back with a negative margin: the tabs sit where they always were, and once stuck
-          they rest just under the compact bar instead of behind it.
-        */}
         <View
           pointerEvents="box-none"
           style={{ marginTop: -barHeight, paddingTop: barHeight, marginBottom: spacing.lg }}
@@ -299,7 +284,6 @@ function LoadedTrip({
   );
 }
 
-/** Photos from Wikimedia Commons are free to use with credit to their author and license. */
 function PhotoCredit({ photo }: { photo: DestinationPhoto }) {
   const { t } = useTranslation();
   const credit = [photo.author, photo.license].filter(Boolean).join(' · ');
@@ -362,7 +346,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: colors.background,
   },
-  // Leaves room for the back button and the owner's two buttons.
   compactTitle: {
     textAlign: 'center',
     paddingHorizontal: screenPadding + sizes.touchTarget * 2 + spacing.sm,
@@ -373,7 +356,6 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: colors.glassBorder,
   },
-  // The tabs line up with the content below on wide screens (web, tablets).
   tabsInner: { width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center' },
   body: {
     width: '100%',

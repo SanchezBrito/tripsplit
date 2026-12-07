@@ -16,10 +16,6 @@ import { emailSchema, newPasswordSchema, recoveryCodeSchema } from './schemas';
 
 type Props = { visible: boolean; initialEmail: string; onClose: () => void };
 
-/**
- * "Forgot password" in two steps, without leaving the app: ask for a code by email,
- * then type the code and the new password. Once saved you are signed in.
- */
 export function ForgotPasswordSheet({ visible, initialEmail, onClose }: Props) {
   const { t } = useTranslation();
   const [step, setStep] = useState<'email' | 'code'>('email');
@@ -63,7 +59,6 @@ export function ForgotPasswordSheet({ visible, initialEmail, onClose }: Props) {
       setError(result.errorKey);
       return;
     }
-    // Signed in: the router leaves the sign-in screen by itself.
     haptics.success();
     onClose();
   };

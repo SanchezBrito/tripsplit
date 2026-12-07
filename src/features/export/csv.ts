@@ -1,10 +1,5 @@
 import { currencyDecimals, fromMinorUnits } from '@/lib/money';
 
-/**
- * The trip's expenses as a spreadsheet (CSV) that opens in Excel, Numbers or Google
- * Sheets. Pure functions: everything visible comes in as `labels`, already translated.
- */
-
 export type CsvLabels = {
   date: string;
   description: string;
@@ -15,7 +10,6 @@ export type CsvLabels = {
   paidBy: string;
   amount: string;
   currency: string;
-  /** "Importe en EUR": the amount in the trip currency. */
   tripAmount: string;
   rate: string;
 };
@@ -30,25 +24,14 @@ export type CsvExpense = {
   currency: string;
   tripAmountMinor: number;
   rate: number;
-  /** Part of each person (by id), in minor units of the trip currency. */
   shares: Map<string, number>;
 };
 
-/**
- * Languages that write decimals with a comma ("12,50") use ";" between columns, which
- * is what Excel expects there. English uses "," and "12.50".
- */
 export function csvFormat(locale: string): { separator: string; decimal: string } {
   const decimal = new Intl.NumberFormat(locale).format(1.5).includes(',') ? ',' : '.';
   return { separator: decimal === ',' ? ';' : ',', decimal };
 }
 
-/**
- * One cell, safe to open in a spreadsheet:
- *  - text that starts like a formula (=, +, -, @) gets a leading apostrophe, so a
- *    description such as "=HYPERLINK(...)" is shown as text and never runs (CSV injection);
- *  - cells with the separator, quotes or line breaks are quoted.
- */
 export function csvCell(value: string, separator: string): string {
   let text = value;
   if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
@@ -56,7 +39,6 @@ export function csvCell(value: string, separator: string): string {
   return text;
 }
 
-/** A number for a spreadsheet: plain digits, the locale's decimal mark, no symbol. */
 export function csvNumber(minor: number, currency: string, decimal: string): string {
   return fromMinorUnits(minor, currency).toFixed(currencyDecimals(currency)).replace('.', decimal);
 }
@@ -102,11 +84,9 @@ export function buildExpensesCsv(input: {
       }),
     ]),
   );
-  // The BOM makes Excel read the accents (UTF-8) correctly.
   return `﻿${[header, ...lines].join('\r\n')}\r\n`;
 }
 
-/** "Lisboa con amigos" -> "lisboa-con-amigos": a safe file name. */
 export function fileSlug(name: string): string {
   const slug = name
     .normalize('NFD')

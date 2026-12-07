@@ -6,7 +6,6 @@ import en from './locales/en.json';
 import es from './locales/es.json';
 import fr from './locales/fr.json';
 
-/** Flattens nested keys: { a: { b: 'x' } } -> ['a.b'] */
 function keysOf(obj: object, prefix = ''): string[] {
   return Object.entries(obj).flatMap(([key, value]) => {
     const path = prefix ? `${prefix}.${key}` : key;

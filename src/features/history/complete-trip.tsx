@@ -13,10 +13,6 @@ import { confirmAction, showMessage } from '@/lib/confirm';
 import { haptics } from '@/lib/haptics';
 import { colors, radius, sizes, spacing } from '@/theme';
 
-/**
- * Bottom of an active trip: the organiser closes it and it moves from the home
- * screen to the history.
- */
 export function CompleteTripButton({ trip }: { trip: TripSummary }) {
   const { t } = useTranslation();
   const setCompleted = useSetTripCompleted();
@@ -35,7 +31,6 @@ export function CompleteTripButton({ trip }: { trip: TripSummary }) {
       {
         onSuccess: () => {
           haptics.success();
-          // The stamp ceremony: the globe spins to the country and stamps the passport.
           router.replace({ pathname: '/passport', params: { stamp: trip.id } });
         },
         onError: (error) =>
@@ -63,7 +58,6 @@ export function CompleteTripButton({ trip }: { trip: TripSummary }) {
   );
 }
 
-/** Top of a completed trip: it lives in the history; the organiser can reopen it. */
 export function CompletedBanner({ trip }: { trip: TripSummary }) {
   const { t } = useTranslation();
   const setCompleted = useSetTripCompleted();

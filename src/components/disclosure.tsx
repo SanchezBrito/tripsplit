@@ -16,7 +16,6 @@ import { Text } from './text';
 
 type Props = {
   title: string;
-  /** Current value shown on the right while closed, e.g. "Français". */
   value?: string;
   leading?: ReactNode;
   open: boolean;
@@ -24,10 +23,6 @@ type Props = {
   children: ReactNode;
 };
 
-/**
- * A row that expands to reveal its content (an accordion item).
- * Meant to live inside a `ListGroup`; the group animates the height change.
- */
 export function Disclosure({ title, value, leading, open, onToggle, children }: Props) {
   const rotation = useSharedValue(open ? 180 : 0);
 

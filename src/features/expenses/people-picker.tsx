@@ -7,10 +7,6 @@ import { Text } from '@/components/text';
 import type { Person } from '@/features/trips/types';
 import { colors, radius, sizes, spacing } from '@/theme';
 
-/**
- * Trip members as avatars in a row: one tap picks (or toggles) a person.
- * Used for "who paid" (one) and "for whom" (several).
- */
 export function PeoplePicker({
   people,
   selected,
@@ -22,7 +18,6 @@ export function PeoplePicker({
   people: Person[];
   selected: readonly string[];
   onPress: (id: string) => void;
-  /** "You" for me, the name for the rest. */
   labelFor: (person: Person) => string;
   multiple?: boolean;
   accessibilityLabel: string;

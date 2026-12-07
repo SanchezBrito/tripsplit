@@ -18,12 +18,10 @@ import { TripError } from './api';
 import type { TripMember, TripSummary } from './types';
 import { useAddGuest, useClaimGuest, useRemoveMember, useRenameGuest } from './use-trips';
 
-/** i18n key of what went wrong: a bad name, or the server's answer. */
 function errorKey(caught: unknown): string {
   return caught instanceof TripError ? caught.key : 'trips.errors.generic';
 }
 
-/** Name field shared by "add" and "rename": validated with the same rules as account names. */
 function useGuestName(initial: string) {
   const [name, setName] = useState(initial);
   const [error, setError] = useState<string | null>(null);
@@ -36,7 +34,6 @@ function useGuestName(initial: string) {
   return { name, setName, error, setError, validate };
 }
 
-/** Any member adds someone who has no account (or doesn't want one) by name. */
 export function AddGuestSheet({
   trip,
   visible,
@@ -90,7 +87,6 @@ export function AddGuestSheet({
   );
 }
 
-/** A guest's options: fix the name, "that's me", or (organiser) remove. */
 export function GuestSheet({
   trip,
   guest,
@@ -194,10 +190,6 @@ export function GuestSheet({
   );
 }
 
-/**
- * Shown right after joining a trip that has guests: "Are you one of them?". Picking one
- * moves that guest's expenses to the new account.
- */
 export function ClaimGuestSheet({
   guests,
   visible,

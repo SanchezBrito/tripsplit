@@ -1,21 +1,15 @@
 import type { Share } from './split';
 
-/** A paid expense and how it was divided. An individual expense has one share: the payer. */
 export type ExpenseForBalance = {
   paidBy: string;
   amount: number;
   shares: readonly Share[];
 };
 
-/** Positive: others owe this person. Negative: this person owes others. */
 export type Balance = { userId: string; net: number };
 
 export type Transfer = { from: string; to: string; amount: number };
 
-/**
- * Net balance of each person: what they paid minus what they consumed.
- * Balances always add up to 0 (every cent paid was consumed by someone).
- */
 export function computeBalances(expenses: readonly ExpenseForBalance[]): Balance[] {
   const net = new Map<string, number>();
   const add = (userId: string, delta: number) => net.set(userId, (net.get(userId) ?? 0) + delta);
@@ -27,10 +21,6 @@ export function computeBalances(expenses: readonly ExpenseForBalance[]): Balance
   return [...net].map(([userId, value]) => ({ userId, net: value }));
 }
 
-/**
- * Settles a group whose balances add up to 0 with at most (size - 1) transfers:
- * repeatedly the biggest debtor pays the biggest creditor.
- */
 function settleGreedy(group: readonly Balance[]): Transfer[] {
   const creditors = group.filter((b) => b.net > 0).map((b) => ({ ...b }));
   const debtors = group.filter((b) => b.net < 0).map((b) => ({ ...b, net: -b.net }));
@@ -52,14 +42,6 @@ function settleGreedy(group: readonly Balance[]): Transfer[] {
   return transfers;
 }
 
-/**
- * Splits people into the largest possible number of groups whose balances add up to 0.
- * Each group of size k needs k - 1 transfers, so more groups = fewer transfers:
- * total = people - groups. This is the true minimum.
- *
- * Finding it is exponential (it is NP-hard in general), but with bitmask dynamic
- * programming it takes 2^n steps: instant for the group sizes of a trip.
- */
 function zeroSumGroups(balances: readonly Balance[]): Balance[][] {
   const n = balances.length;
   const size = 1 << n;
@@ -76,8 +58,6 @@ function zeroSumGroups(balances: readonly Balance[]): Balance[][] {
     best[mask] = max + (sum[mask] === 0 ? 1 : 0);
   }
 
-  // Walk back to recover an order in which people were added; every time the running
-  // sum hits 0, a group is complete.
   const removed: number[] = [];
   let mask = size - 1;
   while (mask) {
@@ -107,13 +87,8 @@ function zeroSumGroups(balances: readonly Balance[]): Balance[][] {
   return groups;
 }
 
-/** Above this many people with a non-zero balance we fall back to the greedy method. */
 const EXACT_LIMIT = 16;
 
-/**
- * "Who owes whom" with the minimum number of transfers.
- * Exact for groups up to 16 people with something pending; greedy (at most n - 1) above that.
- */
 export function settleUp(balances: readonly Balance[]): Transfer[] {
   const pending = balances
     .filter((b) => b.net !== 0)

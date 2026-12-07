@@ -12,11 +12,6 @@ import { today } from '@/lib/date';
 
 import { SAMPLE_GUESTS, sampleTrip, type SamplePerson } from './sample-trip';
 
-/**
- * Creates the sample trip with the same calls the app uses for a real one (same
- * validation, same database rules): the trip, three guests without an account, the
- * budget blocks, four expenses and two plans. Returns the new trip's id.
- */
 export function useCreateSampleTrip() {
   const { t } = useTranslation();
   const { session } = useAuth();
@@ -53,7 +48,6 @@ export function useCreateSampleTrip() {
         );
       }
 
-      // The blocks' ids, to file each expense under its block.
       const trip = await fetchTrip(tripId, me);
       const blockOf = new Map(trip.blocks.map((block) => [block.category, block.id]));
       const who = (person: SamplePerson) => (person === 'me' ? me : (guests[person] ?? me));

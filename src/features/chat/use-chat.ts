@@ -21,15 +21,8 @@ export const chatKeys = {
   theme: (tripId: string) => ['chat-theme', tripId] as const,
 };
 
-/**
- * Messages of a trip, kept live: Realtime subscriptions refresh them when someone writes,
- * edits, deletes or reacts, and refresh the chat theme when someone changes it.
- * Realtime applies RLS, so only members hear about it.
- */
 export function useMessages(tripId: string) {
   const queryClient = useQueryClient();
-  // Each screen that shows the chat gets its own channel name (the preview and the chat
-  // screen can be mounted at the same time).
   const instance = useId();
   const query = useQuery({
     queryKey: chatKeys.messages(tripId),
@@ -48,7 +41,6 @@ export function useMessages(tripId: string) {
         { event: '*', schema: 'public', table: 'trip_messages', filter: `trip_id=eq.${tripId}` },
         refresh,
       )
-      // Reactions have no trip column: RLS already limits them to my trips.
       .on('postgres_changes', { event: '*', schema: 'public', table: 'message_reactions' }, refresh)
       .on(
         'postgres_changes',
@@ -69,7 +61,6 @@ export function useMessages(tripId: string) {
   return query;
 }
 
-/** Sends a message (optionally answering another) and shows it right away. */
 export function useSendMessage(tripId: string) {
   const queryClient = useQueryClient();
   const userId = useAuth().session?.user.id ?? '';
@@ -99,7 +90,6 @@ export function useSendMessage(tripId: string) {
   });
 }
 
-/** Changes one of my messages, updating it on screen at once. */
 export function useEditMessage(tripId: string) {
   const queryClient = useQueryClient();
   const key = chatKeys.messages(tripId);
@@ -130,7 +120,6 @@ export function useDeleteMessage(tripId: string) {
   });
 }
 
-/** Adds, changes or removes my reaction, showing it at once. */
 export function useReact(tripId: string) {
   const queryClient = useQueryClient();
   const me = useAuth().session?.user.id ?? '';

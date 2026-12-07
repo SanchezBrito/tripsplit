@@ -54,7 +54,6 @@ describe('isTownOrRegion', () => {
     expect(isTownOrRegion('PPLC')).toBe(true);
     expect(isTownOrRegion('ADM2')).toBe(true);
     expect(isTownOrRegion(undefined)).toBe(true);
-    // "PRK" (park) also starts with P: it must not count as a town.
     expect(isTownOrRegion('PRK')).toBe(false);
     expect(isTownOrRegion('PK')).toBe(false);
   });

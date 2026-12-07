@@ -11,14 +11,12 @@ type Props = {
   icon: LucideIcon;
   title: string;
   body: string;
-  /** Usually one primary Button: an empty screen is an invitation to act. */
   action?: ReactNode;
 };
 
 export function EmptyState({ icon: Icon, title, body, action }: Props) {
   return (
     <Animated.View entering={FadeIn.duration(motion.duration.slow)} style={styles.wrapper}>
-      {/* A small "city light" orbiting a planet: the app's visual language. */}
       <View style={styles.planet} importantForAccessibility="no-hide-descendants">
         <Icon size={sizes.icon.lg} color={colors.accentText} strokeWidth={sizes.iconStroke} />
         <View style={styles.light} />

@@ -23,7 +23,6 @@ import { colors, motion, screenPadding, sizes, spacing } from '@/theme';
 type Mode = 'signIn' | 'signUp';
 type Errors = Partial<Record<'displayName' | 'email' | 'password' | 'form', string>>;
 
-/** Destinations that glow on the welcome globe. The first one faces the camera. */
 const SHOWCASE: GlobePoint[] = [
   { id: 'lisbon', lat: 38.72, lng: -9.14 },
   { id: 'marrakech', lat: 31.63, lng: -8.0 },
@@ -34,7 +33,6 @@ const SHOWCASE: GlobePoint[] = [
 ];
 
 const MAX_WIDTH = 440;
-/** Close camera: the Earth fills the top of the screen and its bottom melts away. */
 const GLOBE_ALTITUDE = 1.35;
 
 const ENTER = FadeInDown.duration(motion.duration.base);
@@ -60,7 +58,6 @@ export default function SignInScreen() {
   const globeSize = Math.min(width, MAX_WIDTH) * 1.1;
   const heroHeight = insets.top + globeSize * 0.78;
 
-  // Error values are i18n keys produced by the Zod schemas and the auth API.
   const translate = (key: string | undefined) => (key ? t(key as AuthErrorKey) : undefined);
 
   const submit = async () => {
@@ -84,7 +81,6 @@ export default function SignInScreen() {
       return;
     }
     haptics.success();
-    // On success the auth listener updates the session and the router leaves this screen.
     if (result.needsEmailConfirmation) {
       setNotice(t('auth.checkEmail', { email: parsed.data.email }));
       setMode('signIn');
@@ -284,7 +280,6 @@ const styles = StyleSheet.create({
   },
   hero: { alignItems: 'center', overflow: 'hidden' },
   body: {
-    // Pull the wordmark up onto the faded horizon of the globe.
     marginTop: -spacing.huge,
     paddingHorizontal: screenPadding,
     gap: spacing.xxl,

@@ -1,17 +1,6 @@
-/**
- * Appearance: three templates (A "Día", B "Costa", C "Noche") that each user can tweak.
- * Pure data and color math, no React Native imports, so it is easy to test.
- *
- * A template sets every color. The user may change a few "editable" ones (background,
- * cards, accent, header, globe); the colors that must stay readable on top of them
- * (text, glass, text on the accent) are always DERIVED from what was chosen, so a custom
- * palette can't end up with unreadable text.
- */
-
 export const THEMES = ['dia', 'costa', 'noche'] as const;
 export type ThemeKey = (typeof THEMES)[number];
 
-/** Colors a user can change in Settings > Appearance. */
 export const EDITABLE_COLORS = [
   'background',
   'surface',
@@ -23,13 +12,11 @@ export const EDITABLE_COLORS = [
 export type EditableColor = (typeof EDITABLE_COLORS)[number];
 
 type TemplateColors = Record<EditableColor, string> & {
-  /** Positive / route color (balances "gets back", routes on the globe). */
   route: string;
   danger: string;
 };
 
 export const TEMPLATES: Record<ThemeKey, TemplateColors> = {
-  // A · Día de vuelo: light and airy, coral accent, dotted-blue globe.
   dia: {
     background: '#F4F7FB',
     surface: '#FFFFFF',
@@ -40,7 +27,6 @@ export const TEMPLATES: Record<ThemeKey, TemplateColors> = {
     route: '#2E9E86',
     danger: '#D64545',
   },
-  // B · Costa: sea-green header, sand land, sunflower accent.
   costa: {
     background: '#FFFFFF',
     surface: '#F3FAF9',
@@ -51,7 +37,6 @@ export const TEMPLATES: Record<ThemeKey, TemplateColors> = {
     route: '#0E7C76',
     danger: '#D64545',
   },
-  // C · Noche suave: slate instead of navy, mint and coral.
   noche: {
     background: '#1A2232',
     surface: '#232D41',
@@ -66,7 +51,6 @@ export const TEMPLATES: Record<ThemeKey, TemplateColors> = {
 
 export type ThemePreference = {
   theme: ThemeKey;
-  /** Only the colors the user changed. Empty = the template as designed. */
   overrides: Partial<Record<EditableColor, string>>;
 };
 
@@ -78,7 +62,6 @@ export function isHexColor(value: unknown): value is string {
   return typeof value === 'string' && HEX.test(value);
 }
 
-/** Stored text is untrusted: keep only values we know. Old {mode, accent} preferences migrate. */
 export function parseThemePreference(stored: string | null): ThemePreference {
   if (!stored) return DEFAULT_THEME;
   try {
@@ -86,7 +69,6 @@ export function parseThemePreference(stored: string | null): ThemePreference {
     let theme: ThemeKey = THEMES.includes(value.theme as ThemeKey)
       ? (value.theme as ThemeKey)
       : DEFAULT_THEME.theme;
-    // Before the templates there was a light/dark mode.
     if (value.theme === undefined && value.mode === 'light') theme = 'dia';
     if (value.theme === undefined && value.mode === 'dark') theme = 'noche';
     const overrides: ThemePreference['overrides'] = {};
@@ -102,10 +84,6 @@ export function parseThemePreference(stored: string | null): ThemePreference {
     return DEFAULT_THEME;
   }
 }
-
-// ---------------------------------------------------------------------------
-// Color math (WCAG relative luminance and contrast)
-// ---------------------------------------------------------------------------
 
 function channels(hex: string): [number, number, number] {
   const value = Number.parseInt(hex.slice(1), 16);
@@ -129,14 +107,12 @@ export function contrast(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-/** Mixes a color towards black (amount < 0) or white (amount > 0). */
 export function shade(hex: string, amount: number): string {
   const target = amount < 0 ? 0 : 255;
   const t = Math.abs(amount);
   return toHex(channels(hex).map((c) => c + (target - c) * t) as [number, number, number]);
 }
 
-/** "#FFB547" + 0.45 -> "rgba(255, 181, 71, 0.45)" (for glows). */
 export function withAlpha(hex: string, alpha: number): string {
   const [r, g, b] = channels(hex);
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
@@ -151,12 +127,10 @@ const INK_SOFT = '#4E5D73';
 const MOON = '#EEF2F8';
 const MOON_SOFT = '#A9B5C8';
 
-/** Dark ink or white, whichever reads better on `background`. */
 export function textOn(background: string): string {
   return contrast(INK, background) >= contrast('#FFFFFF', background) ? INK : '#FFFFFF';
 }
 
-/** The accent as text/icon color on `background`: darkened or lightened until it reads (4.5:1). */
 export function readableOn(color: string, background: string): string {
   let result = color;
   const direction = isLightColor(background) ? -1 : 1;
@@ -166,10 +140,8 @@ export function readableOn(color: string, background: string): string {
   return result;
 }
 
-/** Classic passport stamp ink. */
 const STAMP_INK = '#D7385E';
 
-/** Every color the app uses, from a template plus the user's changes. */
 export function buildPalette(preference: ThemePreference) {
   const base = { ...TEMPLATES[preference.theme], ...preference.overrides };
   const light = isLightColor(base.background);
@@ -190,7 +162,6 @@ export function buildPalette(preference: ThemePreference) {
     onAccent: textOn(base.accent),
     route: readableOn(base.route, base.background),
     danger: readableOn(base.danger, base.background),
-    /** Passport stamp ink: crimson, a different red from "danger" (not an error). */
     stamp: readableOn(STAMP_INK, base.background),
     track: `rgba(${glassTint}, 0.10)`,
     hero: base.hero,

@@ -23,14 +23,9 @@ type Props = {
   onChange: (range: DayRange) => void;
   locale: string;
   labels: { previousMonth: string; nextMonth: string };
-  /** 'single' picks one day (start = end), e.g. the date of an expense. */
   mode?: 'range' | 'single';
 };
 
-/**
- * Month calendar to pick a trip's dates: the first tap sets the start, the second the
- * end. Tapping again starts a new range. Days are "YYYY-MM-DD" strings (no time zones).
- */
 export function DateRangePicker({ value, onChange, locale, labels, mode = 'range' }: Props) {
   const [visible, setVisible] = useState<CalendarMonth>(() => monthOf(value.start ?? today()));
   const weekdays = weekdayNames(locale);
@@ -155,7 +150,6 @@ const styles = StyleSheet.create({
   week: { flexDirection: 'row' },
   weekday: { flex: 1, textAlign: 'center' },
   cell: { flex: 1, height: DAY, alignItems: 'center', justifyContent: 'center' },
-  // The band behind the days between start and end.
   inRange: { backgroundColor: colors.glassPressed },
   rangeStart: {
     backgroundColor: colors.glassPressed,

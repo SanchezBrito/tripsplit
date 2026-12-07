@@ -9,37 +9,23 @@ import {
   WORLD_COUNTRY_COUNT,
 } from './world-countries';
 
-/**
- * The traveller's passport: what they have seen of the world, their level and their
- * achievements. Everything is worked out from the trips marked as completed, in the
- * order they ended (that is when a stamp is earned).
- */
-
 export type Stamp = {
-  /** ISO country code. */
   iso: string;
-  /** The day of the first trip there ended ("2027-03-16"). */
   day: string;
-  /** Trips to that country, oldest first. */
   tripIds: string[];
 };
 
 export type PassportStats = {
   stamps: Stamp[];
-  /** Countries of the 195 visited (territories don't count). */
   countries: number;
-  /** 0..100 */
   percent: number;
   continents: string[];
-  /** Different destinations (cities, parks, islands...). */
   places: number;
   trips: number;
   days: number;
-  /** Distance between consecutive destinations, in km. */
   km: number;
 };
 
-/** Completed trips in the order they ended. */
 export function passportTrips(trips: TripSummary[]): TripSummary[] {
   return trips
     .filter((trip) => trip.completedAt)
@@ -80,16 +66,11 @@ export function passportStats(all: TripSummary[]): PassportStats {
   };
 }
 
-/** "0.5 %" for small numbers (so the first trip shows progress), "12 %" from 10 on. */
 export function formatPercent(percent: number, locale: string): string {
   return new Intl.NumberFormat(locale, {
     maximumFractionDigits: percent > 0 && percent < 10 ? 1 : 0,
   }).format(percent);
 }
-
-// ---------------------------------------------------------------------------------
-// Levels
-// ---------------------------------------------------------------------------------
 
 export const LEVELS = [
   { id: 'newcomer', from: 0 },
@@ -104,11 +85,8 @@ export type LevelId = (typeof LEVELS)[number]['id'];
 
 export type Level = {
   id: LevelId;
-  /** Next level, or null at the top. */
   next: LevelId | null;
-  /** Countries still needed for the next level. */
   remaining: number;
-  /** 0..1 progress from this level to the next one. */
   progress: number;
 };
 
@@ -128,11 +106,6 @@ export function levelFor(countries: number): Level {
   };
 }
 
-// ---------------------------------------------------------------------------------
-// Achievements
-// ---------------------------------------------------------------------------------
-
-/** Goal of an achievement, measured on the trips so far: current value and target. */
 type Goal = (trips: TripSummary[], stats: PassportStats) => { current: number; target: number };
 
 const any = (trips: TripSummary[], test: (trip: TripSummary) => boolean) => ({
@@ -142,7 +115,6 @@ const any = (trips: TripSummary[], test: (trip: TripSummary) => boolean) => ({
 
 const FAR_AWAY_KM = 10_000;
 
-/** Quarter of the world by longitude: 0..3. */
 const quarter = (lng: number) => Math.min(3, Math.max(0, Math.floor((lng + 180) / 90)));
 
 const GOALS = {
@@ -179,16 +151,13 @@ export const ACHIEVEMENT_IDS = Object.keys(GOALS) as AchievementId[];
 export type Achievement = {
   id: AchievementId;
   unlocked: boolean;
-  /** Day the trip that unlocked it ended, or null. */
   day: string | null;
   current: number;
   target: number;
 };
 
-/** Every achievement, unlocked or not, with its progress. */
 export function achievements(all: TripSummary[]): Achievement[] {
   const trips = passportTrips(all);
-  // When was each one unlocked? Replay the trips one by one.
   const unlockedOn = new Map<AchievementId, string>();
   for (let count = 1; count <= trips.length; count++) {
     const sofar = trips.slice(0, count);
@@ -207,7 +176,6 @@ export function achievements(all: TripSummary[]): Achievement[] {
   });
 }
 
-/** Achievements unlocked by going from `before` to `after` (e.g. completing a trip). */
 export function newAchievements(before: TripSummary[], after: TripSummary[]): AchievementId[] {
   const had = new Set(
     achievements(before)
@@ -219,7 +187,6 @@ export function newAchievements(before: TripSummary[], after: TripSummary[]): Ac
     .map((a) => a.id);
 }
 
-/** Latest unlocked achievements (for the share image), most recent first; achievements without a day (none expected) go last. */
 export function latestAchievements(all: Achievement[], max = 3): Achievement[] {
   return all
     .filter((achievement) => achievement.unlocked)

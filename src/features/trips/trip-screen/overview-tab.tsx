@@ -30,7 +30,6 @@ import type { TripTab } from './trip-tabs';
 
 const RECENT = 3;
 
-/** "Overview" tab: the few things you check every time you open a trip. */
 export function OverviewTab({
   trip,
   onOpenTab,
@@ -38,7 +37,6 @@ export function OverviewTab({
 }: {
   trip: TripSummary;
   onOpenTab: (tab: TripTab) => void;
-  /** For the guided tour, which points at "your balance". */
   balanceRef?: Ref<ComponentRef<typeof View>>;
 }) {
   const { data: expenses } = useExpenses(trip.id);
@@ -111,7 +109,6 @@ export function BudgetSummary({ trip }: { trip: TripSummary }) {
   );
 }
 
-/** "You owe Ana €23 [PayPal]" / "Others owe you €15" / "You're even". */
 function MyBalance({
   trip,
   expenses,
@@ -191,7 +188,6 @@ function MyBalance({
   );
 }
 
-/** While the trip is on: today's plans. */
 function TodayPlan({ trip, onOpen }: { trip: TripSummary; onOpen: () => void }) {
   const { t } = useTranslation();
   const day = today();

@@ -26,7 +26,6 @@ type Props = {
   onClose: () => void;
 };
 
-/** "Export": the expenses as a spreadsheet, or a printable summary (PDF). */
 export function ExportSheet({ trip, expenses, visible, onClose }: Props) {
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
@@ -35,7 +34,6 @@ export function ExportSheet({ trip, expenses, visible, onClose }: Props) {
   const money = (minor: number) => formatMoney(minor, trip.currency, locale);
   const fileName = fileSlug(trip.name);
 
-  // Everyone who appears: current members and people who left (their expenses stay).
   const names = new Map(trip.members.map((member) => [member.id, member.name]));
   for (const expense of expenses) {
     for (const id of [expense.paidBy, ...expense.shares.map((share) => share.userId)]) {
@@ -45,7 +43,6 @@ export function ExportSheet({ trip, expenses, visible, onClose }: Props) {
   const people = [...names].map(([id, name]) => ({ id, name }));
   const nameOf = (id: string) => names.get(id) ?? t('expenses.formerMember');
   const blockName = (id: string | null) => trip.blocks.find((block) => block.id === id)?.name ?? '';
-  // Oldest first: the order things happened.
   const ordered = [...expenses].sort((a, b) => a.spentOn.localeCompare(b.spentOn));
 
   const run = async (kind: 'csv' | 'pdf', task: () => Promise<void>) => {

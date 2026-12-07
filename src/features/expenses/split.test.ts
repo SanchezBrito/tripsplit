@@ -83,7 +83,6 @@ describe('splitByAmounts', () => {
 
 describe('splitProportionally', () => {
   it('keeps the proportions and adds up exactly to the new total', () => {
-    // 1000 JPY split 700 / 300 becomes 6,20 € split 70 % / 30 %.
     const shares = splitProportionally(620, [
       { userId: 'a', amount: 700 },
       { userId: 'b', amount: 300 },

@@ -14,14 +14,8 @@ const TABLES = [
   'expense_shares',
   'itinerary_items',
 ] as const;
-/** Several rows often change together (e.g. deleting a trip): refresh once. */
 const DEBOUNCE_MS = 250;
 
-/**
- * Listens to database changes and refreshes the trip queries, so when a friend edits
- * the budget you see it without pulling to refresh. Realtime applies the same RLS
- * policies as the API: each user only hears about their own trips.
- */
 export function RealtimeSync() {
   const { session } = useAuth();
   const queryClient = useQueryClient();

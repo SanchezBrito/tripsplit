@@ -15,26 +15,19 @@ import { CARD_RATIO, CARD_WIDTH, ShareCard, type CardRef } from './share-card';
 
 import { shareCardImage, type ShareResult } from './share-image';
 
-/** Any 9:16 card to share: it gets the width to draw at and the ref to capture. */
 export type ShareableCard = ComponentType<{ width: number; ref?: Ref<CardRef> }>;
 
-/** Room kept below the card for the share button and its message. */
 const ACTIONS_HEIGHT = 140;
 
 type Props = {
-  /** The history "wrapped" card… */
   stats?: HistoryStats;
-  /** …or any other 9:16 card (e.g. the passport). */
   Card?: ShareableCard;
-  /** Title of the phone's share menu. Default: the history one. */
   dialogTitle?: string;
   visible: boolean;
   onClose: () => void;
-  /** The text version, for where an image can't be shared (web). */
   fallbackText: string;
 };
 
-/** Shows the card as it will be shared, with one button to share it. */
 export function SharePreview({ stats, Card, dialogTitle, visible, onClose, fallbackText }: Props) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
@@ -43,7 +36,6 @@ export function SharePreview({ stats, Card, dialogTitle, visible, onClose, fallb
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<ShareResult | 'error' | null>(null);
 
-  // The biggest card that fits the screen, keeping the 9:16 shape.
   const maxHeight = window.height - insets.top - insets.bottom - ACTIONS_HEIGHT;
   const width = Math.min(CARD_WIDTH, window.width - spacing.lg * 2, maxHeight / CARD_RATIO);
 
@@ -59,7 +51,6 @@ export function SharePreview({ stats, Card, dialogTitle, visible, onClose, fallb
       );
       haptics.success();
     } catch (caught) {
-      // Closing the browser's share menu without picking an app is not an error.
       if (!(caught instanceof Error && caught.name === 'AbortError')) setResult('error');
     } finally {
       setBusy(false);

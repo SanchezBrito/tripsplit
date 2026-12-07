@@ -12,14 +12,12 @@ import { colors, motion, radius, sizes, spacing, typography } from '@/theme';
 
 type BoxProps = { width?: DimensionValue; height: number; round?: boolean };
 
-/** One placeholder shape. Use several to sketch the content that is loading. */
 export function SkeletonBox({ width = '100%', height, round = false }: BoxProps) {
   return (
     <View style={[styles.box, { width, height, borderRadius: round ? radius.full : radius.sm }]} />
   );
 }
 
-/** Breathing wrapper: everything inside fades softly while data loads. */
 export function Skeleton({ children }: { children: ReactNode }) {
   const opacity = useSharedValue(1);
   useEffect(() => {
@@ -37,7 +35,6 @@ export function Skeleton({ children }: { children: ReactNode }) {
   );
 }
 
-/** Placeholder with the shape of a TripCard. */
 export function TripCardSkeleton() {
   return (
     <View style={styles.card}>

@@ -15,7 +15,6 @@ type Props<T extends string> = {
   accessibilityLabel: string;
 };
 
-/** Wrapping row of pill-shaped options; one can be selected. */
 export function ChoiceChips<T extends string>({
   options,
   value,

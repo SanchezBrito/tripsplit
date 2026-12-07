@@ -9,15 +9,12 @@ import { Text } from './text';
 
 type Props = {
   title: string;
-  /** "close" for modals (X), "back" for pushed screens (chevron). */
   dismiss: 'close' | 'back';
   dismissLabel: string;
   onDismiss: () => void;
-  /** Extra buttons on the right. */
   actions?: ReactNode;
 };
 
-/** Big title + dismiss button: the top of every modal and secondary screen. */
 export function ScreenHeader({ title, dismiss, dismissLabel, onDismiss, actions }: Props) {
   const dismissButton = (
     <IconButton

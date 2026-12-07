@@ -142,12 +142,10 @@ describe('toTripSummary', () => {
     const trip = toTripSummary(tripRowSchema.parse(row), 'u-ben');
     expect(trip.budgetMinor).toBe(90000);
     expect(trip.blocks.map((block) => block.id)).toEqual(['b1', 'b2']);
-    // Owner, then people with an account, then guests.
     expect(trip.members.map((member) => member.name)).toEqual(['Ana', 'Ben', 'Laura']);
     expect(trip.members.map((member) => member.isGuest)).toEqual([false, false, true]);
     expect(trip.myRole).toBe('member');
     expect(trip.spentMinor).toBe(30000);
-    // A PayPal name that isn't letters and digits never reaches a link.
     expect(trip.members.map((member) => member.paypal)).toEqual(['AnaViaja', null, null]);
     expect(trip.blocks[0]?.spentMinor).toBe(25000);
     expect(trip.blocks[1]?.spentMinor).toBe(0);

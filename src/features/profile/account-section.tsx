@@ -31,7 +31,6 @@ import { useSetPassportPublic } from '@/features/passport/ranking-api';
 
 import { useProfile, useUpdateDisplayName, useUpdatePaypal } from './use-profile';
 
-/** Settings > Account: my name, my password, and signing out. */
 export function AccountSection() {
   const { t } = useTranslation();
   const { session } = useAuth();
@@ -40,7 +39,6 @@ export function AccountSection() {
   const [passwordOpen, setPasswordOpen] = useState(false);
   const [paypalOpen, setPaypalOpen] = useState(false);
   const setPassportPublic = useSetPassportPublic();
-  // While saving, show the new value; if it fails, the saved one comes back.
   const passportPublic = setPassportPublic.isPending
     ? setPassportPublic.variables
     : (profile?.passport_public ?? true);
@@ -179,7 +177,6 @@ export function AccountSection() {
   );
 }
 
-/** My PayPal.me username: trip mates who owe me money get a "Pay with PayPal" button. */
 function PaypalSheet({
   visible,
   current,

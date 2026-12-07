@@ -32,13 +32,10 @@ import { confirmDestructive, showMessage } from '@/lib/confirm';
 import { haptics } from '@/lib/haptics';
 import { colors, motion, radius, screenPadding, sizes, spacing } from '@/theme';
 
-/** Wait for the push animation to finish before resetting the (now hidden) globe. */
 const RESET_AFTER_OPEN_MS = 600;
 
-/** How long a new trip's card stays highlighted (its blinks fit in this time). */
 const HIGHLIGHT_MS = 2000;
 
-/** Content column width; the globe never grows past it. */
 const MAX_CONTENT_WIDTH = 520;
 
 export default function HomeScreen() {
@@ -46,20 +43,16 @@ export default function HomeScreen() {
   const { isDemoMode, session } = useAuth();
   const { data: profile } = useProfile();
   const { data: allTrips, isPending, isError, refetch } = useTrips();
-  // Completed trips live in the history, not here.
   const trips = allTrips ? activeTrips(allTrips) : undefined;
   const pastTrips = allTrips ? allTrips.length - (trips?.length ?? 0) : 0;
-  // The globe joins the trips in date order; the carousel shows the newest first.
   const carouselTrips = trips ? newestFirst(trips) : undefined;
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const [carouselY, setCarouselY] = useState<number | null>(null);
-  // Set by the "new trip" screen when it closes: the id of the trip just created.
   const { created } = useLocalSearchParams<{ created?: string }>();
   const { width } = useWindowDimensions();
   const [focus, setFocus] = useState<{ lat: number; lng: number } | null>(null);
   const preferences = useCurrentPreferences();
   const [sheet, setSheet] = useState<PreferenceSheet>(null);
-  // The globe stops drawing while another screen covers the home.
   const [visible, setVisible] = useState(true);
   useFocusEffect(
     useCallback(() => {
@@ -80,7 +73,6 @@ export default function HomeScreen() {
   const deleteTrip = useDeleteTrip();
   const leaveTrip = useLeaveTrip();
 
-  /** Long press on a card: the organiser can delete the trip, anyone else can leave it. */
   const removeTrip = async (trip: TripSummary) => {
     haptics.press();
     const isOwner = trip.myRole === 'owner';
@@ -100,10 +92,6 @@ export default function HomeScreen() {
     }
   };
 
-  /**
-   * Opens the trip. Once the trip screen covers the home, the selection is cleared and the
-   * globe goes back to its starting view, so coming back starts from zero.
-   */
   const openTrip = (trip: TripSummary) => {
     router.push({ pathname: '/trips/[id]', params: { id: trip.id } });
     setTimeout(() => setFocus(null), RESET_AFTER_OPEN_MS);
@@ -111,12 +99,9 @@ export default function HomeScreen() {
 
   const hasTrips = Boolean(trips && trips.length > 0);
 
-  // A trip was just created: its card is highlighted once the refreshed list includes it.
   const highlightId =
     created && carouselTrips?.some((trip) => trip.id === created) ? created : null;
 
-  // Scroll down to the carousel (which then moves to the card and blinks it). The
-  // highlight ends by clearing the parameter, so coming back later doesn't repeat it.
   useEffect(() => {
     if (!highlightId || carouselY === null) return;
     scroll.current?.scrollTo({ y: Math.max(0, carouselY - spacing.lg), animated: true });
@@ -131,11 +116,9 @@ export default function HomeScreen() {
         ref={scroll}
         style={styles.scroll}
         contentContainerStyle={styles.content}
-        // No rubber-band past the top or bottom: the screen ends where the content ends.
         bounces={false}
         overScrollMode="never"
       >
-        {/* Header band: plain in templates A and C, sea green in B. */}
         <View style={styles.hero}>
           <HomeHeader
             me={me}
@@ -264,7 +247,6 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  // The status bar area takes the header color; the rest of the screen the background.
   safe: { flex: 1, backgroundColor: colors.hero },
   scroll: { backgroundColor: colors.background },
   hero: {
@@ -279,7 +261,6 @@ const styles = StyleSheet.create({
     borderBottomRightRadius: radius.lg,
   },
   content: {
-    // Keeps the layout phone-sized when opened in a wide browser window.
     width: '100%',
     maxWidth: MAX_CONTENT_WIDTH,
     alignSelf: 'center',

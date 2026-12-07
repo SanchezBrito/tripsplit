@@ -7,11 +7,6 @@ import { CARD_EXPORT, type CardRef } from './share-card';
 
 export type ShareResult = 'shared' | 'copied';
 
-/**
- * Takes a picture of the card and opens the phone's share menu with it
- * (WhatsApp, Instagram, Messages...). If the phone can't share files, it shares
- * the text version instead.
- */
 export async function shareCardImage(
   card: RefObject<CardRef | null>,
   options: { dialogTitle: string; fallbackText: string },
@@ -28,8 +23,6 @@ export async function shareCardImage(
   });
   await Sharing.shareAsync(uri, {
     dialogTitle: options.dialogTitle,
-    // iOS reads the type from the file's .png extension; giving it again would add a
-    // second extension to the file name. Android needs it explicitly.
     ...(Platform.OS === 'android' ? { mimeType: 'image/png' } : {}),
   });
   return 'shared';

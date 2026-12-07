@@ -33,11 +33,9 @@ import { fieldErrors, tripFormSchema, type TripFormInput, type TripFormValues } 
 import { TRIP_COVERS, type Destination, type TripCover } from './types';
 
 type Props = {
-  /** Values to start from (editing). Empty for a new trip. */
   initial?: TripFormInput;
   submitLabel: string;
   onSubmit: (values: TripFormValues) => Promise<void>;
-  /** Extra content below the submit button, e.g. "Delete trip". */
   footer?: ReactNode;
   header: ReactNode;
 };
@@ -54,7 +52,6 @@ export function TripForm({ initial, submitLabel, onSubmit, footer, header }: Pro
   const [destination, setDestination] = useState<Destination | null>(initial?.destination ?? null);
   const [query, setQuery] = useState('');
   const [name, setName] = useState(initial?.name ?? '');
-  // Until the user types a name, it follows the destination ("Viaje a Lisboa").
   const [nameTouched, setNameTouched] = useState(Boolean(initial));
   const [dates, setDates] = useState({
     start: initial?.startDate ?? null,
@@ -125,7 +122,6 @@ export function TripForm({ initial, submitLabel, onSubmit, footer, header }: Pro
     >
       {header}
 
-      {/* Destination: search, then a fixed row with a "Change" button. */}
       <Animated.View layout={LAYOUT} style={styles.section}>
         {destination ? (
           <Animated.View entering={FadeIn.duration(motion.duration.base)} style={styles.section}>
@@ -341,7 +337,6 @@ function SearchResults({
   );
 }
 
-/** Towns get a pin; parks, monuments and other famous places a landmark. */
 function PlaceIcon({ kind }: { kind: 'place' | 'landmark' }) {
   const Icon = kind === 'landmark' ? Landmark : MapPin;
   return <Icon size={sizes.icon.sm} color={colors.textSecondary} strokeWidth={sizes.iconStroke} />;

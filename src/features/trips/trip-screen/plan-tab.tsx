@@ -13,7 +13,6 @@ import type { BudgetBlock, TripSummary } from '@/features/trips/types';
 import { formatMoney } from '@/lib/money';
 import { colors, radius, sizes, spacing } from '@/theme';
 
-/** "Plan" tab: the day-by-day plan and the budget blocks. */
 export function PlanTab({ trip }: { trip: TripSummary }) {
   return (
     <>

@@ -10,17 +10,12 @@ export const unreadKeys = {
   trip: (tripId: string, since: string | undefined) => ['chat-unread', tripId, since] as const,
 };
 
-/** Biggest number shown on a badge; above it the badge says "9+". */
 export const BADGE_MAX = 9;
 
 export function badgeLabel(count: number): string {
   return count > BADGE_MAX ? `${BADGE_MAX}+` : String(count);
 }
 
-/**
- * Messages from other people in a trip's chat since I last opened it. Only a count is
- * asked (`head: true`), not the messages. RLS limits it to my trips.
- */
 export function useUnreadCount(tripId: string) {
   const { session } = useAuth();
   const me = session?.user.id;

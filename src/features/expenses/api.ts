@@ -12,7 +12,6 @@ const EXPENSE_SELECT = `
   expense_shares ( user_id, share_minor, weight )
 `;
 
-/** Data from the network is validated before the UI trusts it. */
 const expenseRowSchema = z.object({
   id: z.string(),
   trip_id: z.string(),
@@ -22,7 +21,6 @@ const expenseRowSchema = z.object({
   amount_minor: z.number(),
   currency: z.string(),
   trip_amount_minor: z.number(),
-  // Postgres `numeric` can arrive as a string: coerce it.
   rate: z.coerce.number(),
   split_mode: z.enum(SPLIT_MODES),
   kind: z.enum(['expense', 'settlement']).catch('expense'),
@@ -83,11 +81,9 @@ export type SaveExpenseInput = {
   shares: ExpenseShare[];
 };
 
-/** Creates or replaces an expense and its shares in one transaction (RPC save_expense). */
 export async function saveExpense(input: SaveExpenseInput): Promise<string> {
   if (!supabase) throw new TripError('trips.errors.demo');
   const { data, error } = await supabase.rpc('save_expense', {
-    // The generated types don't know these two can be null.
     p_id: (input.id ?? null) as string,
     p_block_id: input.blockId as string,
     p_trip_id: input.tripId,
@@ -109,7 +105,6 @@ export async function saveExpense(input: SaveExpenseInput): Promise<string> {
   return data;
 }
 
-/** Records that `from` paid `to` an amount (trip currency): a settlement. */
 export async function settleDebt(
   tripId: string,
   from: string,

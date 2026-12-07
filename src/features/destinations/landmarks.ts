@@ -3,27 +3,12 @@ import { z } from 'zod';
 import { claimValues } from './photo';
 import type { DestinationResult } from './search';
 
-/**
- * Famous places you can travel to that are not towns: theme parks (Disneyland Paris,
- * PortAventura), national parks (Yellowstone), monuments (Machu Picchu, the Alhambra),
- * islands, mountains, lakes... They come from Wikipedia in the user's language, so they
- * have a proper name and, later, an emblematic photo.
- *  1. Search Wikipedia; keep articles with coordinates whose type is a place to visit.
- *  2. Ask Wikidata which country each one is in (P17), then that country's ISO code (P297).
- * Only the typed text is sent; nothing about the user.
- */
-
 const HEADERS = { 'Api-User-Agent': 'TripSplit/1.0 (portfolio app)' };
 const WIKIDATA = 'https://www.wikidata.org/w/api.php';
-/** Wikipedia results looked at, and landmarks shown at most. */
 const SEARCH_LIMIT = 8;
 const MAX_LANDMARKS = 4;
 const MAX_DETAIL = 90;
 
-/**
- * Wikipedia's coordinate types that are places to visit. Cities, regions and countries
- * come from the city search; stations, airports, schools or events are not destinations.
- */
 const VISITABLE_TYPES = new Set(['landmark', 'mountain', 'isle', 'waterbody', 'forest', 'glacier']);
 
 const searchSchema = z.object({
@@ -61,7 +46,6 @@ export type LandmarkCandidate = {
   lng: number;
 };
 
-/** Visitable places in a Wikipedia search answer, in search order. */
 export function parseLandmarkSearch(json: unknown): LandmarkCandidate[] {
   const parsed = searchSchema.safeParse(json);
   if (!parsed.success || !parsed.data.query) return [];
@@ -92,13 +76,11 @@ export function parseLandmarkSearch(json: unknown): LandmarkCandidate[] {
     .slice(0, MAX_LANDMARKS);
 }
 
-/** The item a claim points to ({ id: "Q142" }), if it is a valid Wikidata id. */
 export function firstItemId(json: unknown, property: string): string | null {
   const value = claimValues(json, property)[0] as { id?: unknown } | undefined;
   return typeof value?.id === 'string' && /^Q\d+$/.test(value.id) ? value.id : null;
 }
 
-/** ISO 3166-1 alpha-2 code of a country item ("FR"), or null. */
 export function isoCode(json: unknown): string | null {
   const value = claimValues(json, 'P297')[0];
   return typeof value === 'string' && /^[A-Z]{2}$/.test(value) ? value : null;
@@ -138,7 +120,6 @@ export async function searchLandmarks(
   );
   if (candidates.length === 0) return [];
 
-  // Country of each place, then each country's code (usually one or two countries).
   const countries = await Promise.all(
     candidates.map(async (place) => firstItemId(await claim(place.itemId, 'P17', signal), 'P17')),
   );

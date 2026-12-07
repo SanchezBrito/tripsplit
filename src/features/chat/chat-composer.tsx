@@ -11,17 +11,14 @@ import { colors, fonts, motion, radius, sizes, spacing, typography } from '@/the
 
 type Props = {
   onSend: (text: string) => void;
-  /** Answering a message: shown above the field, with a cancel button. */
   replyingTo?: { author: string; body: string } | null;
   onCancelReply?: () => void;
-  /** Editing one of my messages: the field starts with its text. */
   editing?: { body: string } | null;
   onCancelEdit?: () => void;
 };
 
 const MAX_LENGTH = 500;
 
-/** Text field + send button, with reply / edit banners. */
 export function ChatComposer({
   onSend,
   replyingTo = null,
@@ -30,7 +27,6 @@ export function ChatComposer({
   onCancelEdit,
 }: Props) {
   const { t } = useTranslation();
-  // Editing starts with the message text (the screen remounts this with a new key).
   const [text, setText] = useState(editing?.body ?? '');
   const canSend = text.trim().length > 0;
 

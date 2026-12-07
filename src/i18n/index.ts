@@ -11,10 +11,6 @@ export const SUPPORTED_LANGUAGES = ['es', 'en', 'ca', 'fr'] as const;
 export type Language = (typeof SUPPORTED_LANGUAGES)[number];
 export const DEFAULT_LANGUAGE: Language = 'es';
 
-/**
- * Flag shown next to each language. Catalan has no country flag emoji,
- * so `Flag` draws the senyera itself for the 'CAT' code.
- */
 export const LANGUAGE_FLAGS: Record<Language, string> = {
   es: 'ES',
   en: 'GB',
@@ -33,7 +29,6 @@ export function isSupportedLanguage(code: string | null | undefined): code is La
   return SUPPORTED_LANGUAGES.includes(code as Language);
 }
 
-/** Picks the first device language we support, or falls back to Spanish. */
 export function detectDeviceLanguage(): Language {
   const match = getLocales()
     .map((locale) => locale.languageCode)
@@ -47,7 +42,7 @@ i18n.use(initReactI18next).init({
   lng: detectDeviceLanguage(),
   fallbackLng: DEFAULT_LANGUAGE,
   supportedLngs: SUPPORTED_LANGUAGES,
-  interpolation: { escapeValue: false }, // React already escapes output
+  interpolation: { escapeValue: false },
   returnNull: false,
 });
 

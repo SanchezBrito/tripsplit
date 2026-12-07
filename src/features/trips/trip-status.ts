@@ -1,7 +1,3 @@
-/**
- * Where a trip stands right now, for the trip overview and the home screen.
- * Pure: "today" is passed in, so it is easy to test.
- */
 import { computeBalances, settleUp, type Transfer } from '@/features/expenses/settle-up';
 import type { Expense } from '@/features/expenses/types';
 import type { PlanItem } from '@/features/itinerary/plan';
@@ -23,14 +19,12 @@ export function tripPhase(trip: { startDate: string; endDate: string }, today: s
   };
 }
 
-/** What the group spent on one day, in the trip currency. Payments between people don't count. */
 export function spentOnDay(expenses: readonly Expense[], day: string): number {
   return expenses
     .filter((expense) => expense.kind !== 'settlement' && expense.spentOn === day)
     .reduce((sum, expense) => sum + expense.tripAmountMinor, 0);
 }
 
-/** Who pays whom to be even, from the expenses (the same as the "Accounts" tab). */
 export function transfersFor(expenses: readonly Expense[]): Transfer[] {
   return settleUp(
     computeBalances(
@@ -43,7 +37,6 @@ export function transfersFor(expenses: readonly Expense[]): Transfer[] {
   );
 }
 
-/** My part of it: what I have to pay, and to whom; what others owe me. */
 export function myPosition(
   transfers: readonly Transfer[],
   me: string | undefined,
@@ -57,7 +50,6 @@ export function myPosition(
   };
 }
 
-/** Today's plans, untimed ones first, then by time. */
 export function plansOn(items: readonly PlanItem[], day: string): PlanItem[] {
   return items
     .filter((item) => item.day === day)

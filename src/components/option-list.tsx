@@ -10,7 +10,6 @@ import { Text } from './text';
 export type Option<T extends string> = {
   value: T;
   label: string;
-  /** Secondary text, e.g. the currency code. */
   detail?: string;
   leading?: ReactNode;
 };
@@ -22,7 +21,6 @@ type Props<T extends string> = {
   accessibilityLabel: string;
 };
 
-/** Single-choice list (languages, currencies...). Used inside a `Disclosure`. */
 export function OptionList<T extends string>({
   options,
   selected,

@@ -11,13 +11,11 @@ import { formatPercent } from './passport';
 import { PassportShareCard } from './passport-share-card';
 import { usePassport } from './use-passport';
 
-/** The "Share" button at the end of the passport. */
 export function PassportShareButton({ onPress }: { onPress: () => void }) {
   const { t } = useTranslation();
   return <Button label={t('passport.share.button')} icon={Share2} onPress={onPress} />;
 }
 
-/** Story image of my passport, with the text version for where images can't go (web). */
 export function PassportSharePreview({
   visible,
   onClose,
@@ -43,7 +41,6 @@ export function PassportSharePreview({
   );
 }
 
-/** My passport as the card to capture. */
 function PassportImage({ width, ref }: { width: number; ref?: Ref<CardRef> }) {
   const { stats, level, achievements, completed } = usePassport();
   const places = completed.map((trip) => ({ lat: trip.lat, lng: trip.lng }));

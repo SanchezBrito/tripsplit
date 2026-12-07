@@ -16,7 +16,6 @@ import { useMessages } from './use-chat';
 
 const PREVIEW_COUNT = 2;
 
-/** Last messages of the trip chat on the trip screen; tapping opens the full chat. */
 export function ChatPreview({ trip }: { trip: TripSummary }) {
   const { t, i18n } = useTranslation();
   const { session } = useAuth();

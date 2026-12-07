@@ -47,7 +47,6 @@ describe('pickImage', () => {
     );
     expect(pickImage(['Lisboa837.png'], 'Lisbon_(cropped).jpg')).toBe('Lisbon_(cropped).jpg');
     expect(pickImage(['Flag.svg'], 'Map.svg')).toBeNull();
-    // Poland: a topographic map comes first, then a real photo.
     expect(pickImage(['Poland topo.jpg', 'Warsaw Old Town Market Square 10.JPG'], null)).toBe(
       'Warsaw Old Town Market Square 10.JPG',
     );

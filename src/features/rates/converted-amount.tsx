@@ -10,17 +10,11 @@ import { useRate } from './use-rate';
 type Props = {
   minor: number;
   currency: string;
-  /** Text size of the line. */
   variant?: 'caption' | 'body';
   compact?: boolean;
-  /** Text color; defaults to the secondary text color. */
   color?: string;
 };
 
-/**
- * "≈ 13,33 €": an amount converted to the user's preferred currency with today's rate.
- * Renders nothing when it is already in that currency or the rate isn't available.
- */
 export function ConvertedAmount({
   minor,
   currency,

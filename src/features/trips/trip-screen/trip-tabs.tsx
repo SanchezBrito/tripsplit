@@ -16,10 +16,6 @@ export function isTripTab(value: unknown): value is TripTab {
 
 type Slot = { x: number; y: number; width: number; height: number };
 
-/**
- * The trip's sections as tabs. Labels keep their natural width and the row scrolls
- * sideways when they don't fit (long languages, big text); a pill marks the active one.
- */
 export function TripTabs({
   value,
   onChange,
@@ -27,13 +23,11 @@ export function TripTabs({
 }: {
   value: TripTab;
   onChange: (tab: TripTab) => void;
-  /** Small counters next to a label (e.g. expenses waiting to upload). */
   badges?: Partial<Record<TripTab, number>>;
 }) {
   const { t } = useTranslation();
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const [slots, setSlots] = useState<Partial<Record<TripTab, Slot>>>({});
-  // What part of the row is visible, to scroll it only when the active tab is cut off.
   const viewport = useRef({ x: 0, width: 0 });
   const x = useSharedValue(0);
   const width = useSharedValue(0);
@@ -41,7 +35,6 @@ export function TripTabs({
 
   useEffect(() => {
     if (!active) return;
-    // First measure: jump there; afterwards, slide.
     if (width.get() === 0) {
       x.set(active.x);
       width.set(active.width);
@@ -49,14 +42,12 @@ export function TripTabs({
       x.set(withSpring(active.x, motion.spring.press));
       width.set(withSpring(active.width, motion.spring.press));
     }
-    // Scroll the row only if the active tab is (partly) hidden; otherwise it stays still.
     const { x: left, width: visible } = viewport.current;
     if (visible > 0 && (active.x < left || active.x + active.width > left + visible)) {
       scroll.current?.scrollTo({ x: Math.max(0, active.x - spacing.xl), animated: true });
     }
   }, [active, x, width]);
 
-  // The pill is absolutely positioned and has no children: animating its width is cheap.
   const pill = useAnimatedStyle(() => ({
     width: width.get(),
     transform: [{ translateX: x.get() }],
@@ -78,7 +69,6 @@ export function TripTabs({
       }}
       scrollEventThrottle={100}
     >
-      {/* Same top and height as the tabs, so it never sits off-centre. */}
       <Animated.View
         style={[styles.pill, active ? { top: active.y, height: active.height } : null, pill]}
       />
@@ -128,7 +118,6 @@ export function TripTabs({
 }
 
 const styles = StyleSheet.create({
-  // The first label lines up with the content's left edge (the pill hangs a little outside).
   row: { paddingHorizontal: screenPadding - spacing.md, alignItems: 'center' },
   tab: {
     flexDirection: 'row',

@@ -11,10 +11,6 @@ type Props = {
   children: ReactNode;
 };
 
-/**
- * Shared frame for the native and web globes: a dark sphere with the atmosphere glow
- * is shown while the 3D globe loads (or if it fails offline), then the globe fades in.
- */
 export function GlobeShell({ size, ready, accessibilityLabel, children }: Props) {
   return (
     <View

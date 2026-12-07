@@ -50,7 +50,6 @@ import { SpendingCharts } from './spending-charts';
 import type { Expense } from './types';
 import { useDeleteExpense, useExpenses, useSettleDebt } from './use-expenses';
 
-/** "Expenses" tab: search, the list and export. Adding is the floating button. */
 export function ExpensesTab({ trip }: { trip: TripSummary }) {
   const { t } = useTranslation();
   const { data: expenses, isPending } = useExpenses(trip.id);
@@ -84,7 +83,6 @@ export function ExpensesTab({ trip }: { trip: TripSummary }) {
   );
 }
 
-/** "Accounts" tab: everyone's balance, who pays whom, and where the money went. */
 export function AccountsTab({ trip }: { trip: TripSummary }) {
   const { data: expenses, isPending } = useExpenses(trip.id);
   if (isPending) {
@@ -131,7 +129,6 @@ function NoExpenses({ trip }: { trip: TripSummary }) {
   );
 }
 
-/** Name of anyone who appears in an expense, including people who left the trip. */
 export function usePeople(trip: TripSummary) {
   const { t } = useTranslation();
   const { session, isDemoMode } = useAuth();
@@ -146,7 +143,6 @@ function Balances({ trip, expenses }: { trip: TripSummary; expenses: Expense[] }
   const { t, i18n } = useTranslation();
   const { person, label, me } = usePeople(trip);
   const money = (minor: number) => formatMoney(minor, trip.currency, i18n.language);
-  // "Pay with PayPal" only on what I owe, to people who added their PayPal.
   const payLink = (transfer: { from: string; to: string; amount: number }) => {
     if (transfer.from !== me) return null;
     const paypal = trip.members.find((member) => member.id === transfer.to)?.paypal;
@@ -161,7 +157,6 @@ function Balances({ trip, expenses }: { trip: TripSummary; expenses: Expense[] }
     })),
   );
   const net = new Map(computed.map((balance) => [balance.userId, balance.net]));
-  // Every current member appears, even with nothing pending.
   for (const member of trip.members) if (!net.has(member.id)) net.set(member.id, 0);
   const transfers = settleUp(computed);
   const settle = useSettleDebt(trip.id);
@@ -280,14 +275,12 @@ function Balances({ trip, expenses }: { trip: TripSummary; expenses: Expense[] }
   );
 }
 
-/** New rows fade in, removed ones fade out, the rest slide into place. */
 const rowMotion = {
   entering: FadeIn.duration(motion.duration.base),
   exiting: FadeOut.duration(motion.duration.fast),
   layout: LinearTransition.duration(motion.duration.base),
 };
 
-/** From this many expenses on, the list gets a search box and a "who paid" filter. */
 const FILTER_FROM = 4;
 
 function ExpenseList({ trip, expenses: all }: { trip: TripSummary; expenses: Expense[] }) {
@@ -356,7 +349,6 @@ function ExpenseList({ trip, expenses: all }: { trip: TripSummary; expenses: Exp
           ) : null}
         </View>
       ) : null}
-      {/* Rows already there don't fade in when the tab opens; new and filtered ones do. */}
       <LayoutAnimationConfig skipEntering>
         <ListGroup title={t('expenses.title', { count: expenses.length })}>
           {expenses.length === 0 ? (

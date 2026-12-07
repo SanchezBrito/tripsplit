@@ -29,7 +29,6 @@ import {
   type ThemePreference,
 } from '@/theme';
 
-/** Quick picks for the color editor; any other color can be typed as #RRGGBB. */
 const SWATCHES = [
   '#FFFFFF',
   '#F4F7FB',
@@ -60,11 +59,6 @@ const SWATCHES = [
 const sameColors = (a: ThemePreference['overrides'], b: ThemePreference['overrides']) =>
   EDITABLE_COLORS.every((key) => a[key] === b[key]);
 
-/**
- * Settings > Appearance: pick one of the three templates and change any of its main
- * colors, with a live preview. "Apply" saves and restarts the app (the theme is built
- * at startup); "Reset colors" goes back to the template as designed.
- */
 export function AppearanceEditor() {
   const { t } = useTranslation();
   const [draft, setDraft] = useState<ThemePreference>(themePreference);
@@ -171,7 +165,6 @@ export function AppearanceEditor() {
   );
 }
 
-/** A tiny home screen painted with a palette: header band, globe, a card and a button. */
 function MiniPreview({
   palette,
   compact = false,
@@ -250,7 +243,6 @@ function MiniPreview({
   );
 }
 
-/** Swatches plus a #RRGGBB field. */
 function ColorPicker({ value, onChange }: { value: string; onChange: (color: string) => void }) {
   const { t } = useTranslation();
   const [text, setText] = useState(value);

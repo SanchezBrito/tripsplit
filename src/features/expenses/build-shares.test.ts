@@ -29,7 +29,6 @@ describe('buildShares', () => {
   });
 
   it('carries amounts typed in another currency to the trip currency', () => {
-    // A 10.000 JPY dinner (7.000 + 3.000) in a trip in euros: 62,00 €.
     const shares = buildShares(10000, 6200, {
       mode: 'amount',
       parts: [

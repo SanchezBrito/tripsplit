@@ -8,10 +8,6 @@ type Props = {
   style?: StyleProp<ViewStyle>;
 };
 
-/**
- * Melts the bottom edge of an image (like the globe) into the night background,
- * so it reads as a horizon instead of a hard cut. Touches pass through.
- */
 export function EdgeFade({ height, style }: Props) {
   return (
     <View pointerEvents="none" style={[styles.fade, { height }, style]}>

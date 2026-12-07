@@ -37,7 +37,6 @@ type Scanned = {
   merchant: string;
   currency: string;
   date: string;
-  /** Total printed on the receipt, to compare with the sum of the lines. */
   printedTotal: number | null;
   lines: ReceiptLine[];
 };
@@ -151,7 +150,6 @@ function AssignLines({ trip, scanned }: { trip: TripSummary; scanned: Scanned })
   const saveExpense = useSaveExpense();
   const memberIds = trip.members.map((member) => member.id);
   const [paidBy, setPaidBy] = useState(session?.user.id ?? memberIds[0] ?? '');
-  // Every line starts shared by everyone; tap an avatar to take someone out.
   const [assignees, setAssignees] = useState<Record<string, string[]>>(() =>
     Object.fromEntries(scanned.lines.map((line) => [line.id, memberIds])),
   );
@@ -199,7 +197,6 @@ function AssignLines({ trip, scanned }: { trip: TripSummary; scanned: Scanned })
         shares,
       };
       if (onlineManager.isOnline()) await saveExpense.mutateAsync(input);
-      // Without connection it is kept on the phone and sent later.
       else saveExpense.mutate(input);
       haptics.success();
       router.back();

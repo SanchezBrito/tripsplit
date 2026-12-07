@@ -11,16 +11,10 @@ import { TripError, tripErrorKey } from './api';
 import type { TripSummary } from './types';
 
 export const COVER_BUCKET = 'trip-covers';
-/** Long side of an uploaded cover: sharp on any phone, ~200 KB. */
 const MAX_SIDE = 1600;
 const JPEG_QUALITY = 0.72;
-/** Signed URLs are short-lived; they are renewed well before they expire. */
 const SIGNED_URL_SECONDS = 60 * 60;
 
-/**
- * The photo behind a trip: the organiser's own cover if there is one, otherwise the
- * destination's emblematic photo from Wikimedia. `isCustom` hides the Wikimedia credit.
- */
 export function useTripPhoto(trip: TripSummary | undefined) {
   const custom = useQuery({
     queryKey: ['trip-cover', trip?.coverPhotoPath],
@@ -50,7 +44,6 @@ export function useTripPhoto(trip: TripSummary | undefined) {
   return { photo: automatic.data ?? null, isCustom: false };
 }
 
-/** Picks a photo from the library and makes it a small JPEG. Null if cancelled. */
 export async function pickCoverPhoto(): Promise<string | null> {
   const result = await ImagePicker.launchImageLibraryAsync({
     mediaTypes: ['images'],
@@ -70,7 +63,6 @@ export async function pickCoverPhoto(): Promise<string | null> {
   return saved.uri;
 }
 
-/** Uploads the JPEG as the trip's cover and removes the previous one. Organiser only. */
 export async function uploadCoverPhoto(trip: TripSummary, localUri: string): Promise<void> {
   if (!supabase) throw new TripError('trips.errors.demo');
   const path = `${trip.id}/${randomUUID()}.jpg`;
@@ -92,7 +84,6 @@ export async function uploadCoverPhoto(trip: TripSummary, localUri: string): Pro
   if (trip.coverPhotoPath) await supabase.storage.from(COVER_BUCKET).remove([trip.coverPhotoPath]);
 }
 
-/** Back to the automatic destination photo. */
 export async function removeCoverPhoto(trip: TripSummary): Promise<void> {
   if (!supabase) throw new TripError('trips.errors.demo');
   const { error } = await supabase

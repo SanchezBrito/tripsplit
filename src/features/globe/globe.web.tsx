@@ -8,11 +8,6 @@ import { buildGlobeHtml, cleanPoints, isCountryCode, isValidCoordinate } from '.
 import { GlobeShell } from './globe-shell';
 import type { GlobeProps } from './globe';
 
-/**
- * Web: react-native-webview doesn't run in the browser, so the same page goes in a
- * sandboxed iframe. `allow-scripts` without `allow-same-origin` keeps it isolated
- * from the app (it can't read our storage or session).
- */
 export function Globe({
   points,
   focus,
@@ -48,14 +43,12 @@ export function Globe({
     [initialPoints, initialAltitude, reduceMotion],
   );
 
-  // Latest values for the message listener, which is registered only once.
   const pointIds = useRef<string[]>([]);
   const pressRef = useRef(onPointPress);
   const spinDoneRef = useRef(onSpinDone);
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
-      // Only trust messages coming from our own iframe.
       if (event.source !== frame.current?.contentWindow) return;
       if (event.data === 'tripsplit-globe-ready') setReady(true);
       else if (event.data === 'tripsplit-spin-done') spinDoneRef.current?.();
@@ -80,7 +73,6 @@ export function Globe({
 
   useEffect(() => {
     if (!ready) return;
-    // No focus: back to the starting view, nothing selected.
     if (!focus) {
       frame.current?.contentWindow?.postMessage({ type: 'reset', animate: false }, '*');
       return;

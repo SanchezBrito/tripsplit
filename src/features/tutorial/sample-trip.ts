@@ -1,12 +1,7 @@
-/**
- * The sample trip ("Lisbon") a new user can create to try the app without fear.
- * Pure data: who paid what, split between whom. The API calls live in `sample-trip-api.ts`.
- */
 import type { TripFormValues } from '@/features/trips/schemas';
 import type { BudgetCategory } from '@/features/trips/types';
 import { addDays } from '@/lib/date';
 
-/** "me" or the index of one of the sample guests. */
 export type SamplePerson = 'me' | 0 | 1 | 2;
 
 export const SAMPLE_GUESTS = ['Ana', 'Ben', 'Carla'] as const;
@@ -49,7 +44,6 @@ export function sampleTrip(texts: SampleTexts, today: string): SampleTrip {
       currency: 'EUR',
       cover: 'dusk',
     },
-    // 600 € in total.
     blocks: [
       { name: texts.lodging, category: 'lodging', amountMinor: 35000 },
       { name: texts.food, category: 'food', amountMinor: 18000 },

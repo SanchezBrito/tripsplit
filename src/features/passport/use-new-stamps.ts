@@ -8,7 +8,6 @@ import { usePassport } from './use-passport';
 
 const storage = { read: readSync, write: writeSync };
 
-// Bumped when a stamp is marked, so every screen showing "New stamp!" updates.
 let version = 0;
 const listeners = new Set<() => void>();
 const subscribe = (onChange: () => void) => {
@@ -16,7 +15,6 @@ const subscribe = (onChange: () => void) => {
   return () => listeners.delete(onChange);
 };
 
-/** Completed trips I haven't seen the stamp ceremony for, and how to mark one as seen. */
 export function useNewStamps() {
   const { session, isDemoMode } = useAuth();
   const userId = isDemoMode ? 'demo' : (session?.user.id ?? null);
@@ -29,11 +27,7 @@ export function useNewStamps() {
 
   const ids = completed.map((trip) => trip.id).join(',');
   const newIds = useMemo(
-    () =>
-      // Also with no completed trips yet: that first run is what records 'nothing stamped',
-      // so the very first completed trip still gets its ceremony.
-      userId && !isPending ? unstampedTrips(storage, userId, ids ? ids.split(',') : []) : [],
-    // `current` re-runs it after a stamp is marked.
+    () => (userId && !isPending ? unstampedTrips(storage, userId, ids ? ids.split(',') : []) : []),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [userId, isPending, ids, current],
   );

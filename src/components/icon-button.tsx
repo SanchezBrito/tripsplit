@@ -7,11 +7,9 @@ import { PressableScale } from './pressable-scale';
 
 type Props = {
   icon: LucideIcon;
-  /** Required: icon-only buttons need a spoken label for screen readers. */
   accessibilityLabel: string;
   onPress?: () => void;
   variant?: 'glass' | 'accent';
-  /** On the colored header of the home (template B): icon and glass follow its text color. */
   onHero?: boolean;
 };
 

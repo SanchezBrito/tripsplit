@@ -16,13 +16,8 @@ import { Text } from '@/components/text';
 import { haptics } from '@/lib/haptics';
 import { colors, motion, radius, screenPadding, shadows, sizes, spacing } from '@/theme';
 
-/** Room for the label when the button is open; it fades and folds when scrolling down. */
 const LABEL_WIDTH = 120;
 
-/**
- * "+ Expense", always at hand on the trip screen. Holding it offers "Scan receipt".
- * `collapsed` (0 = open, 1 = icon only) is driven by the screen's scroll on the UI thread.
- */
 export function AddExpenseFab({
   tripId,
   collapsed,
@@ -30,7 +25,6 @@ export function AddExpenseFab({
 }: {
   tripId: string;
   collapsed: SharedValue<number>;
-  /** For the guided tour. */
   ref?: Ref<ComponentRef<typeof View>>;
 }) {
   const { t } = useTranslation();
@@ -46,7 +40,6 @@ export function AddExpenseFab({
     router.push({ pathname: '/trips/[id]/scan', params: { id: tripId } });
   };
 
-  // The button is absolutely positioned, so animating the label's width only lays out itself.
   const label = useAnimatedStyle(() => ({
     maxWidth: LABEL_WIDTH * (1 - collapsed.get()),
     opacity: 1 - collapsed.get(),

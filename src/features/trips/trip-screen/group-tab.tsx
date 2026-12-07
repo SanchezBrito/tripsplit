@@ -19,7 +19,6 @@ import { confirmAction, confirmDestructive } from '@/lib/confirm';
 import { haptics } from '@/lib/haptics';
 import { colors, radius, sizes, spacing } from '@/theme';
 
-/** "Group" tab: who is in the trip, inviting, guests, and closing the trip. */
 export function GroupTab({ trip, onInvite }: { trip: TripSummary; onInvite: () => void }) {
   const { t } = useTranslation();
   return (

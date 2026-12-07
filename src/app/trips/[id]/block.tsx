@@ -30,7 +30,6 @@ export default function BlockScreen() {
   const { data: trip } = useTrip(id);
   if (!trip) return <View style={styles.screen} />;
   const block = trip.blocks.find((candidate) => candidate.id === blockId);
-  // `key` resets the form if the block changes underneath (realtime).
   return <BlockForm key={block?.id ?? 'new'} trip={trip} block={block} />;
 }
 

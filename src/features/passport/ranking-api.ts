@@ -7,7 +7,6 @@ import { supabase } from '@/lib/supabase';
 
 import type { RankingEntry } from './ranking';
 
-/** Data from the network is validated before the UI trusts it. */
 const rowSchema = z.object({
   user_id: z.string(),
   display_name: z.string(),
@@ -16,7 +15,6 @@ const rowSchema = z.object({
   is_me: z.boolean(),
 });
 
-/** Under ['trips']: completing a trip (or a realtime change) refreshes the ranking too. */
 const rankingKey = [...tripKeys.all, 'passport-ranking'] as const;
 
 export function useRanking() {
@@ -42,7 +40,6 @@ export function useRanking() {
   });
 }
 
-/** Settings switch: whether my trip mates see my passport totals. */
 export function useSetPassportPublic() {
   const { session } = useAuth();
   const userId = session?.user.id;

@@ -54,7 +54,6 @@ describe('active and completed trips', () => {
       trip({ id: 'february', createdAt: '2027-02-10T10:00:00Z' }),
     ];
     expect(newestFirst(trips).map((t) => t.id)).toEqual(['march', 'february', 'january']);
-    // The original list keeps its order (the globe joins the trips by date).
     expect(trips[0]?.id).toBe('january');
   });
 });

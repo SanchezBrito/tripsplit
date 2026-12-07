@@ -23,7 +23,6 @@ describe('toMinorUnits', () => {
   });
 
   it('avoids floating point drift', () => {
-    // 0.1 + 0.2 === 0.30000000000000004 in JS
     expect(toMinorUnits(0.1 + 0.2, 'EUR')).toBe(30);
   });
 

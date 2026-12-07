@@ -48,7 +48,6 @@ describe('spentOnDay', () => {
 
 describe('my position', () => {
   it('says what I owe and to whom, and what others owe me', () => {
-    // Ana paid 90 for the three of them: Ben and me owe her 30 each.
     const transfers = transfersFor([
       expense({
         paidBy: 'ana',

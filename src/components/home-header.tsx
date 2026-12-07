@@ -13,10 +13,8 @@ import { Text } from './text';
 
 type Props = {
   me: Person;
-  /** Flag code of the current language ("ES", "GB", "CAT", "FR"). */
   languageFlag: string;
   languageName: string;
-  /** "€", "$"… and its code, for the screen reader. */
   currencySymbol: string;
   currencyCode: string;
   onAccountPress?: () => void;
@@ -26,7 +24,6 @@ type Props = {
   onCreateTripPress?: () => void;
 };
 
-/** Top of the home: my avatar (settings), then language, currency, join and create. */
 export function HomeHeader({
   me,
   languageFlag,
@@ -99,7 +96,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   spacer: { flex: 1 },
-  // Same size and glass as the icon buttons on the header.
   chip: {
     width: sizes.touchTarget,
     height: sizes.touchTarget,

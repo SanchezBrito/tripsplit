@@ -15,12 +15,10 @@ import { PressableScale } from './pressable-scale';
 import { Text } from './text';
 
 const variants = {
-  /** The one main action of a screen. Glows with city light. */
   primary: {
     container: { backgroundColor: colors.accent, boxShadow: shadows.glow },
     content: colors.onAccent,
   },
-  /** Secondary actions: translucent glass. */
   glass: {
     container: {
       backgroundColor: colors.glass,
@@ -43,7 +41,6 @@ type Props = {
   size?: keyof typeof buttonSizes;
   icon?: LucideIcon;
   disabled?: boolean;
-  /** Waiting for the result of the press: the label breathes instead of a spinner. */
   loading?: boolean;
   style?: StyleProp<ViewStyle>;
 };

@@ -19,23 +19,16 @@ import { AnimatedNumber } from './animated-number';
 import { ProgressBar } from './progress-bar';
 import { Text } from './text';
 
-/** Long enough not to fire while scrolling, short enough to feel responsive. */
 const LONG_PRESS_MS = 450;
-/** Soft blur: the photo sets the mood, the text stays the protagonist. */
 const CARD_BLUR = 3;
 const CARD_HEIGHT = 196;
 
 type Props = {
   trip: TripSummary;
   onPress?: () => void;
-  /** Long press: delete (organiser) or leave (member). */
   onLongPress?: () => void;
 };
 
-/**
- * A trip as a postcard: the destination's emblematic photo, softly blurred, with the
- * trip's name, dates, people and budget on top.
- */
 export function TripCard({ trip, onPress, onLongPress }: Props) {
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
@@ -68,7 +61,6 @@ export function TripCard({ trip, onPress, onLongPress }: Props) {
       <DestinationBackdrop photo={photo} cover={trip.cover} blur={CARD_BLUR} />
 
       <View style={styles.top}>
-        {/* Flags are content (the destination), not interface icons. */}
         <View style={styles.place}>
           <Flag code={trip.countryCode} size={sizes.flag} />
           <Text variant="captionStrong" color={onPhoto.text} numberOfLines={1}>

@@ -11,11 +11,6 @@ import {
   type TripSummary,
 } from './types';
 
-// -----------------------------------------------------------------------------
-// Forms. Error messages are i18n keys; the screen translates them.
-// Limits mirror the database checks so both layers agree.
-// -----------------------------------------------------------------------------
-
 const isoDay = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
 const destinationSchema = z.object({
@@ -54,7 +49,6 @@ export const tripFormSchema = z
   })
   .transform((value) => ({
     ...value,
-    // Safe: superRefine rejected the nulls above.
     destination: value.destination!,
     startDate: value.startDate!,
     endDate: value.endDate!,
@@ -63,7 +57,6 @@ export const tripFormSchema = z
 export type TripFormInput = z.input<typeof tripFormSchema>;
 export type TripFormValues = z.output<typeof tripFormSchema>;
 
-/** The amount is typed as text and turned into minor units of the trip currency. */
 export function blockFormSchema(currency: string) {
   return z.object({
     name: z
@@ -85,10 +78,6 @@ export function blockFormSchema(currency: string) {
 
 export type BlockFormValues = z.output<ReturnType<typeof blockFormSchema>>;
 
-/**
- * Invite codes are 10 hex characters. We accept lowercase and spaces while typing,
- * and also the whole invitation message pasted from WhatsApp: the code is taken from it.
- */
 export function extractInviteCode(text: string): string {
   const inMessage = text.match(/\b[0-9A-Fa-f]{10}\b/g);
   const code = inMessage?.at(-1) ?? text.replace(/\s/g, '');
@@ -100,7 +89,6 @@ export const inviteCodeSchema = z
   .transform(extractInviteCode)
   .pipe(z.string().regex(/^[0-9A-F]{10}$/, { error: 'join.errors.invalidFormat' }));
 
-/** First error of each field, keyed by field name. */
 export function fieldErrors(error: z.ZodError): Record<string, string> {
   const result: Record<string, string> = {};
   for (const issue of error.issues) {
@@ -109,10 +97,6 @@ export function fieldErrors(error: z.ZodError): Record<string, string> {
   }
   return result;
 }
-
-// -----------------------------------------------------------------------------
-// Server rows. Data from the network is validated before the UI trusts it.
-// -----------------------------------------------------------------------------
 
 export const tripRowSchema = z.object({
   id: z.string(),
@@ -137,7 +121,6 @@ export const tripRowSchema = z.object({
         .object({
           display_name: z.string(),
           guest_trip_id: z.string().nullable().optional().catch(null),
-          // Only letters and digits reach the UI: it becomes part of a link.
           paypal_username: z
             .string()
             .regex(/^[A-Za-z0-9]{1,20}$/)
@@ -168,7 +151,6 @@ export const tripRowSchema = z.object({
 
 export type TripRow = z.infer<typeof tripRowSchema>;
 
-/** Columns asked to the API, including members (with their names) and budget blocks. */
 export const TRIP_SELECT = `
   id, name, destination_name, country_code, lat, lng, start_date, end_date,
   currency, cover, invite_code, completed_at, cover_photo_path, created_at,
@@ -199,7 +181,6 @@ export function toTripSummary(row: TripRow, myUserId: string): TripSummary {
     }))
     .sort((a, b) => a.position - b.position || a.name.localeCompare(b.name));
 
-  // Owner first, then members with an account, then guests; each group by name.
   const rank = (member: { role: MemberRole; isGuest: boolean }) =>
     member.role === 'owner' ? 0 : member.isGuest ? 2 : 1;
   const members = row.trip_members
@@ -224,7 +205,6 @@ export function toTripSummary(row: TripRow, myUserId: string): TripSummary {
     currency: row.currency,
     cover: row.cover,
     budgetMinor: blocks.reduce((sum, block) => sum + block.amountMinor, 0),
-    // Payments between people (settlements) are not spending.
     spentMinor: row.expenses
       .filter((expense) => expense.kind === 'expense')
       .reduce((sum, expense) => sum + expense.trip_amount_minor, 0),

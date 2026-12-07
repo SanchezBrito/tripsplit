@@ -31,10 +31,8 @@ type Phase = 'spinning' | 'stamped';
 
 const MAX_GLOBE = 360;
 const STAMP_WIDTH = 140;
-/** When the stamp touches the page, after it starts falling. */
 const IMPACT_MS = 160;
 
-/** What completing this trip earned: computed against my trips without it. */
 function useRewards(trip: TripSummary, trips: TripSummary[]) {
   return useMemo(() => {
     const before = trips.map((other) =>
@@ -57,11 +55,6 @@ function useRewards(trip: TripSummary, trips: TripSummary[]) {
   }, [trip, trips]);
 }
 
-/**
- * Completing a trip: the globe spins like a roulette and stops on the country, a stamp
- * lands on it, then what was earned (new country, level, achievements). Full screen,
- * on top of the passport, which is where "See my passport" leaves you.
- */
 export function StampCeremony({
   trip,
   trips,
@@ -84,7 +77,6 @@ export function StampCeremony({
   const [spin] = useState(() => ({ lat: trip.lat, lng: trip.lng, iso }));
   const [points] = useState(() => [{ id: trip.id, lat: trip.lat, lng: trip.lng }]);
 
-  // If the globe can't load (no connection to its library), the stamp comes anyway.
   useEffect(() => {
     const timer = setTimeout(() => setPhase('stamped'), motion.duration.ceremony);
     return () => clearTimeout(timer);
@@ -161,7 +153,6 @@ export function StampCeremony({
   );
 }
 
-/** The stamp falls from above, hits the page with a thud and leaves an ink ring. */
 function StampDrop({
   iso,
   day,
@@ -205,7 +196,6 @@ function StampDrop({
     <View style={styles.stampLayer} pointerEvents="none">
       {reduceMotion ? null : <Animated.View style={[styles.ring, ringStyle]} />}
       <Animated.View style={stampStyle}>
-        {/* The tilt is animated here, so the stamp itself is drawn straight. */}
         <Stamp iso={iso} day={day} locale={locale} width={STAMP_WIDTH} tilted={false} />
       </Animated.View>
     </View>

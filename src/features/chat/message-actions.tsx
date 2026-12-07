@@ -14,7 +14,6 @@ import { REACTIONS, type Reaction } from './chat-themes';
 type Props = {
   message: ChatMessage | null;
   mine: boolean;
-  /** My current reaction to this message, highlighted. */
   myReaction: Reaction | null;
   onClose: () => void;
   onReact: (emoji: Reaction) => void;
@@ -24,7 +23,6 @@ type Props = {
   onUnsend: () => void;
 };
 
-/** Long-press menu of a message: a row of reactions, then the actions. */
 export function MessageActions({
   message,
   mine,

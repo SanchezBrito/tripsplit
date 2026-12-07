@@ -10,7 +10,6 @@ import { colors } from '@/theme';
 import { useCreateSampleTrip } from './sample-trip-api';
 import { tutorialSeen } from './tutorial-seen';
 
-/** "Try a sample trip": creates Lisbon with a group and expenses, opens it and starts the tour. */
 export function SampleTripButton() {
   const { t } = useTranslation();
   const create = useCreateSampleTrip();
@@ -25,7 +24,6 @@ export function SampleTripButton() {
           create.mutate(undefined, {
             onSuccess: (tripId) => {
               haptics.success();
-              // The tour shows on the sample trip even if it was seen before.
               tutorialSeen.reset();
               router.push({ pathname: '/trips/[id]', params: { id: tripId } });
             },

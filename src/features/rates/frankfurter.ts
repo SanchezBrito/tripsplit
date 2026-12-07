@@ -1,9 +1,5 @@
 import { z } from 'zod';
 
-/**
- * Exchange rates from Frankfurter: free, no API key, published daily by the European
- * Central Bank. Only currency codes and a date are sent.
- */
 const ENDPOINT = 'https://api.frankfurter.dev/v1';
 
 const responseSchema = z.object({
@@ -12,13 +8,10 @@ const responseSchema = z.object({
 });
 
 export type Rate = {
-  /** 1 `from` = `value` `to`. */
   value: number;
-  /** Day the ECB published it (weekends use Friday's rate). */
   date: string;
 };
 
-/** Validates the response and picks the requested rate. */
 export function parseRateResponse(json: unknown, to: string): Rate | null {
   const parsed = responseSchema.safeParse(json);
   if (!parsed.success) return null;
@@ -26,10 +19,6 @@ export function parseRateResponse(json: unknown, to: string): Rate | null {
   return value ? { value, date: parsed.data.date } : null;
 }
 
-/**
- * Rate for a day ("YYYY-MM-DD"), or the latest one when the day is today or in the
- * future (the ECB has nothing for tomorrow yet).
- */
 export async function fetchRate(
   from: string,
   to: string,

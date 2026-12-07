@@ -1,11 +1,3 @@
-// Edge Function: reads a receipt photo with Claude and returns its lines as JSON.
-//
-// Security:
-// - Only signed-in users (`auth: 'user'`); the Supabase client is scoped to them, so RLS
-//   decides whether they belong to the trip.
-// - The AI key lives only in this function's secrets (ANTHROPIC_API_KEY). The app never sees it.
-// - Each user can scan at most DAILY_LIMIT receipts per 24 h (table receipt_scans).
-// - The photo is not stored anywhere. Input and AI output are validated with Zod.
 import '@supabase/functions-js/edge-runtime.d.ts';
 import Anthropic from '@anthropic-ai/sdk';
 import { withSupabase } from '@supabase/server';
@@ -13,7 +5,6 @@ import { z } from 'zod';
 
 const MODEL = 'claude-opus-5-5';
 const DAILY_LIMIT = 30;
-/** ~4 MB of JPEG once decoded. The app resizes photos well below this. */
 const MAX_BASE64_LENGTH = 5_500_000;
 
 const requestSchema = z.object({
@@ -23,11 +14,9 @@ const requestSchema = z.object({
     .min(100)
     .max(MAX_BASE64_LENGTH)
     .regex(/^[A-Za-z0-9+/]+=*$/),
-  /** Language for item names that need translating (es, en, ca, fr). */
   language: z.enum(['es', 'en', 'ca', 'fr']).default('es'),
 });
 
-/** What we ask Claude to return. Amounts are text ("12.50") so no float rounding sneaks in. */
 const receiptSchema = z.object({
   readable: z.boolean(),
   merchant: z.string().max(120),
@@ -45,7 +34,6 @@ const receiptSchema = z.object({
     .max(80),
 });
 
-// JSON schema for structured outputs: the API guarantees the reply matches it.
 const RECEIPT_JSON_SCHEMA = {
   type: 'object',
   additionalProperties: false,
@@ -96,7 +84,6 @@ export default {
     const { tripId, image, language } = parsed.data;
     const supabase = ctx.supabase;
 
-    // RLS: the trip is only visible to its members.
     const { data: trip } = await supabase.from('trips').select('id').eq('id', tripId).maybeSingle();
     if (!trip) return error(404, 'trip_not_found');
 
@@ -114,10 +101,8 @@ export default {
       const response = await anthropic.beta.messages.create({
         model: MODEL,
         max_tokens: 16000,
-        // If a safety check declines, the API retries on a suitable fallback model.
         betas: ['server-side-fallback-2026-07-01'],
         fallbacks: 'default',
-        // Reading a receipt is a simple task: low effort is faster and cheaper.
         output_config: {
           effort: 'low',
           format: { type: 'json_schema', schema: RECEIPT_JSON_SCHEMA },

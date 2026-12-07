@@ -8,17 +8,13 @@ import { COUNTRY_PATHS, MAP_HEIGHT, MAP_VIEWBOX, MAP_WIDTH, project } from './wo
 
 type Props = {
   width: number;
-  /** Countries with a stamp (ISO codes). */
   visited: ReadonlySet<string>;
-  /** Every place visited: a dot, so tiny countries (Andorra, Malta...) show too. */
   places: { lat: number; lng: number }[];
   selected?: string | null;
   onSelect?: (iso: string) => void;
-  /** Colors for a fixed dark background (the share image); default: the theme's. */
   tones?: { ink: string; land: string; background: string };
 };
 
-/** Flat world map with the visited countries in stamp ink. Decorative for screen readers. */
 export const WorldMap = memo(function WorldMap({
   width,
   visited,

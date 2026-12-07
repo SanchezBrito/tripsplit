@@ -34,11 +34,6 @@ import { colors, onPhoto, palette, radius, screenPadding, sizes, spacing } from 
 import { completedTrips, historyStats, tripRecap, type HistoryStats } from './recap';
 import { SharePreview } from './share-preview';
 
-/**
- * The travel history as a "wrapped": one full-screen slide per completed trip
- * (where, when, with whom, how much), between an intro and a final summary.
- * Scrolling snaps slide by slide; each slide's content glides in as it arrives.
- */
 export function HistoryScreen() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
@@ -51,7 +46,6 @@ export function HistoryScreen() {
     scrollY.set(event.contentOffset.y);
   });
 
-  // Oldest first: the story is told in the order it happened.
   const history = completedTrips(trips).reverse();
   const stats = historyStats(history, myId);
 
@@ -132,7 +126,6 @@ export function HistoryScreen() {
   );
 }
 
-/** Content that fades and rises into place as its slide scrolls in. */
 function Reveal({
   index,
   height,
@@ -266,7 +259,6 @@ function TripSlide({
           {t('history.tripOf', { index, total })}
         </Text>
 
-        {/* Where */}
         <View style={styles.where}>
           <Flag code={trip.countryCode} size={sizes.flagLarge} />
           <Text variant="hero" color={onPhoto.text} numberOfLines={2} adjustsFontSizeToFit>
@@ -277,14 +269,12 @@ function TripSlide({
           </Text>
         </View>
 
-        {/* When */}
         <Fact
           label={t('history.when')}
           value={formatDateRange(trip.startDate, trip.endDate, locale)}
           detail={t('history.daysCount', { count: recap.days })}
         />
 
-        {/* With whom */}
         <View style={styles.fact}>
           <Text variant="captionStrong" color={palette.aurora}>
             {t('history.withWhom')}
@@ -305,7 +295,6 @@ function TripSlide({
           )}
         </View>
 
-        {/* How much */}
         <View style={styles.fact}>
           <Text variant="captionStrong" color={palette.cityLight}>
             {t('history.howMuch')}
@@ -379,7 +368,6 @@ function SummarySlide({ stats }: { stats: HistoryStats }) {
 
   const [previewOpen, setPreviewOpen] = useState(false);
 
-  // Text version for WhatsApp (*bold*), used where an image can't be shared (web).
   const shareText = [
     `✈️ *${t('history.shareTitle')}*`,
     t('history.shareCounts', {

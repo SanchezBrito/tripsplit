@@ -14,13 +14,8 @@ import { colors, radius, sizes, spacing } from '@/theme';
 import { spendingByCategory, spendingByDay } from './spending';
 import type { Expense } from './types';
 
-/** Height of the tallest day bar. */
 const DAY_CHART_HEIGHT = 96;
 
-/**
- * Where the money went (per category) and when (per day). One series each, so a
- * single accent hue; amounts are written in text colors next to the bars.
- */
 export function SpendingCharts({ trip, expenses }: { trip: TripSummary; expenses: Expense[] }) {
   const byCategory = spendingByCategory(expenses, trip.blocks);
   if (byCategory.length === 0) return null;
@@ -113,7 +108,6 @@ function DayChart({ trip, expenses }: { trip: TripSummary; expenses: Expense[] }
   return (
     <ListGroup title={t('charts.byDay')} footer={t('charts.byDayHint')}>
       <View style={styles.dayChart}>
-        {/* Readout of the selected bar (the busiest day until you tap another). */}
         <View style={styles.readout} accessibilityLiveRegion="polite">
           <Text variant="title">{money(current.minor)}</Text>
           <Text variant="caption">
@@ -172,12 +166,10 @@ const styles = StyleSheet.create({
     height: DAY_CHART_HEIGHT,
     flexDirection: 'row',
     alignItems: 'flex-end',
-    // 2px of surface between bars.
     gap: 2,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: colors.glassBorder,
   },
-  // The touch area is the whole column, taller than the bar itself.
   barSlot: { flex: 1, height: DAY_CHART_HEIGHT, justifyContent: 'flex-end' },
   dayBar: {
     width: '100%',

@@ -13,11 +13,9 @@ import { colors, radius, shadows, sizes, spacing } from '@/theme';
 
 import { useChatState } from './chat-state';
 
-/** How long a banner stays before sliding away on its own. */
 const TOAST_MS = 4500;
 const MAX_WIDTH = 520;
 
-/** Banner at the top of the screen for a new chat message. Tap it to open that chat. */
 export function ChatToast() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();

@@ -14,16 +14,11 @@ type Props = {
   title?: string;
   subtitle?: string;
   children: ReactNode;
-  /** Long content (e.g. a list of currencies) scrolls inside the card. */
   scroll?: boolean;
 };
 
 const MAX_WIDTH = 400;
 
-/**
- * The app's pop-up: a card in the middle of the screen that simply fades in and out.
- * No sliding or bouncing. Tapping outside or the X closes it.
- */
 export function CenteredSheet({
   visible,
   onClose,

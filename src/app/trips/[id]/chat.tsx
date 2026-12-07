@@ -58,7 +58,6 @@ export default function ChatScreen() {
 
   const palette = chatColors(themeKey, colors);
 
-  // While this chat is on screen, new messages here don't need a banner.
   useFocusEffect(
     useCallback(() => {
       setActiveTrip(id);
@@ -69,7 +68,6 @@ export default function ChatScreen() {
       };
     }, [id, markRead, setActiveTrip]),
   );
-  // Messages that arrive while it is open count as read.
   const newestId = messages?.[0]?.id;
   useEffect(() => {
     if (newestId) markRead(id);
@@ -82,7 +80,6 @@ export default function ChatScreen() {
   const byId = new Map((messages ?? []).map((message) => [message.id, message]));
   const quoteOf = (message: ChatMessage | null) =>
     message ? { author: nameOf(message.userId), body: message.body } : null;
-  // The list is drawn upside down (newest at the bottom); grouping needs oldest-first.
   const oldestFirst = [...(messages ?? [])].reverse();
 
   const fail = (error: unknown) =>
@@ -123,7 +120,6 @@ export default function ChatScreen() {
         style={styles.flex}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
-        {/* Slim bar: back, who is in the group, and the chat theme. */}
         <View style={styles.bar}>
           <IconButton
             icon={ChevronLeft}

@@ -7,7 +7,6 @@ import { CATEGORY_ICONS } from '@/features/trips/category-icons';
 import type { BudgetBlock } from '@/features/trips/types';
 import { colors, radius, sizes, spacing } from '@/theme';
 
-/** The trip's budget blocks as round icons; the chosen one fills with amber. */
 export function CategoryPicker({
   blocks,
   value,
@@ -16,7 +15,6 @@ export function CategoryPicker({
   accessibilityLabel,
 }: {
   blocks: BudgetBlock[];
-  /** A block id, or "none". */
   value: string;
   onChange: (value: string) => void;
   noneLabel: string;

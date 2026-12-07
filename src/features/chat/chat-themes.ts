@@ -1,17 +1,10 @@
 import { textOn } from '@/theme/theme-options';
 
-/** Reactions a message can get. Must match the check in the database. */
 export const REACTIONS = ['❤️', '😂', '😮', '😢', '😡', '👍', '🔥', '🙏'] as const;
 export type Reaction = (typeof REACTIONS)[number];
 
-/** The "double tap" reaction. */
 export const QUICK_REACTION: Reaction = '❤️';
 
-/**
- * Chat themes, shared by everyone in the trip (like Instagram). A theme only colors MY
- * bubbles: the background and the others' bubbles follow the app theme, so the chat
- * always matches the rest of the app. Keys must match the check in the database.
- */
 const THEMES = {
   classic: null,
   sunset: '#FF7A59',
@@ -32,11 +25,9 @@ export type ChatColors = {
   onMine: string;
   theirs: string;
   onTheirs: string;
-  /** Captions (time, names) on the background. */
   meta: string;
 };
 
-/** Colors of a chat theme. "classic" uses the app's main color for my bubbles. */
 export function chatColors(
   key: ChatThemeKey,
   app: { background: string; accent: string; surface: string; textSecondary: string },
@@ -54,7 +45,6 @@ export function chatColors(
 
 export type ReactionSummary = { emoji: Reaction; count: number; mine: boolean };
 
-/** "❤️ 3 · 😂 1": reactions grouped by emoji, most used first. */
 export function groupReactions(
   reactions: readonly { userId: string; emoji: Reaction }[],
   me: string | undefined,
