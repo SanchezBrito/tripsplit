@@ -206,7 +206,9 @@ function Balances({ trip, expenses }: { trip: TripSummary; expenses: Expense[] }
               </Text>
               {value !== 0 ? (
                 <Text variant="caption">
-                  {t(value > 0 ? 'balances.getsBack' : 'balances.owes')}
+                  {userId === me
+                    ? t(value > 0 ? 'balances.youGetBack' : 'balances.youOwe')
+                    : t(value > 0 ? 'balances.getsBack' : 'balances.owes')}
                 </Text>
               ) : null}
             </View>
@@ -231,7 +233,14 @@ function Balances({ trip, expenses }: { trip: TripSummary; expenses: Expense[] }
                   <ArrowRight size={sizes.icon.sm} color={colors.accentText} strokeWidth={2} />
                   <Avatar person={person(transfer.to)} size="sm" />
                   <Text variant="body" style={styles.flex} numberOfLines={2}>
-                    {t('balances.transfer', { from: label(transfer.from), to: label(transfer.to) })}
+                    {transfer.to === me
+                      ? t('balances.transferToYou', { from: label(transfer.from) })
+                      : transfer.from === me
+                        ? t('balances.transferFromYou', { to: label(transfer.to) })
+                        : t('balances.transfer', {
+                            from: label(transfer.from),
+                            to: label(transfer.to),
+                          })}
                   </Text>
                   <View style={styles.right}>
                     <Text variant="bodyStrong">{money(transfer.amount)}</Text>
@@ -285,7 +294,7 @@ const FILTER_FROM = 4;
 
 function ExpenseList({ trip, expenses: all }: { trip: TripSummary; expenses: Expense[] }) {
   const { t, i18n } = useTranslation();
-  const { label } = usePeople(trip);
+  const { label, me } = usePeople(trip);
   const [query, setQuery] = useState('');
   const [paidBy, setPaidBy] = useState('all');
   const expenses = filterExpenses(all, { query, paidBy: paidBy === 'all' ? null : paidBy });
@@ -445,7 +454,9 @@ function ExpenseList({ trip, expenses: all }: { trip: TripSummary; expenses: Exp
                       <Text variant="caption" numberOfLines={1}>
                         {expense.pending
                           ? t('offline.pendingExpense')
-                          : t('expenses.paidByLine', { name: label(expense.paidBy), day })}
+                          : expense.paidBy === me
+                            ? t('expenses.paidByYouLine', { day })
+                            : t('expenses.paidByLine', { name: label(expense.paidBy), day })}
                       </Text>
                     </View>
                     <View style={styles.right}>
