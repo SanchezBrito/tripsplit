@@ -123,7 +123,9 @@
 - [ ] Notificaciones push con la app cerrada (necesita build propia + cuenta de Apple Developer)
 - [x] Ronda de diseño: viaje con pestañas y foto que se encoge, botón flotante "+ Gasto", cifras y barras animadas, deslizar para editar/borrar, añadir gasto más rápido, viaje en curso destacado en el inicio
 - [x] Arreglo: los botones de cerrar (X) funcionan después de recargar la web o de cambiar el tema
-- [ ] Fase de depuración, ajustes con menú por apartados y rediseño (pendiente de plan)
+- [x] Depuración 1 (web): pestañas fijas en la web, formulario de gasto que se salía, recuadro negro en los campos, viaje inexistente cargando sin fin, "Diciembre De", frases con "tú" ("Lucía te paga", "Pagaste tú", "te deben"), rutas del globo que se salían
+- [ ] Depuración 2: pruebas en el iPhone (`docs/PRUEBAS-IPHONE.md`)
+- [ ] Ajustes con menú y perfil, claridad de uso, rediseño
 
 ## Ideas para después
 
