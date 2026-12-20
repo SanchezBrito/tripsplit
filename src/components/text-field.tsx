@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
-import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
+import { Platform, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
 import { colors, fonts, radius, sizes, spacing, typography } from '@/theme';
 
@@ -81,6 +81,8 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     alignSelf: 'stretch',
+    minWidth: 0,
+    ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null),
     color: colors.textPrimary,
     fontFamily: fonts.bodyMedium,
     fontSize: typography.body.fontSize,

@@ -446,6 +446,7 @@ const styles = StyleSheet.create({
   amountInput: {
     ...typography.hero,
     flex: 1,
+    minWidth: 0,
     textAlign: 'left',
     paddingVertical: 0,
   },

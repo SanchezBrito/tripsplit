@@ -2,7 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { goBack } from '@/lib/navigation';
 import { Camera, ChevronLeft, CircleHelp, Pencil, Share2 } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
-import { Linking, Platform, StyleSheet, View } from 'react-native';
+import { Linking, Platform, StyleSheet, View, type ViewStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, {
   Extrapolation,
@@ -187,7 +187,7 @@ function LoadedTrip({
         bounces={Platform.OS === 'ios'}
         overScrollMode="never"
         contentContainerStyle={{ paddingBottom: insets.bottom + sizes.touchTarget * 3 }}
-        stickyHeaderIndices={[1]}
+        stickyHeaderIndices={Platform.OS === 'web' ? undefined : [1]}
       >
         <View onLayout={(event) => headerHeight.set(event.nativeEvent.layout.height)}>
           <View style={[styles.hero, { height: heroHeight }]}>
@@ -235,7 +235,7 @@ function LoadedTrip({
 
         <View
           pointerEvents="box-none"
-          style={{ marginTop: -barHeight, paddingTop: barHeight, marginBottom: spacing.lg }}
+          style={[stickyTabs(barHeight), { marginBottom: spacing.lg }]}
         >
           <View ref={tabsRef} collapsable={false} style={[styles.tabs, { height: TABS_HEIGHT }]}>
             <View style={styles.tabsInner}>
@@ -279,6 +279,13 @@ function LoadedTrip({
       {tour.element}
     </View>
   );
+}
+
+function stickyTabs(barHeight: number): ViewStyle {
+  if (Platform.OS === 'web') {
+    return { position: 'sticky', top: barHeight, zIndex: 1 } as unknown as ViewStyle;
+  }
+  return { marginTop: -barHeight, paddingTop: barHeight };
 }
 
 function PhotoCredit({ photo }: { photo: DestinationPhoto }) {
