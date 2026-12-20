@@ -122,6 +122,8 @@
 - [x] Anuncio animado de 30 s (marketing/ad.html), para grabar como vídeo
 - [ ] Notificaciones push con la app cerrada (necesita build propia + cuenta de Apple Developer)
 - [x] Ronda de diseño: viaje con pestañas y foto que se encoge, botón flotante "+ Gasto", cifras y barras animadas, deslizar para editar/borrar, añadir gasto más rápido, viaje en curso destacado en el inicio
+- [x] Arreglo: los botones de cerrar (X) funcionan después de recargar la web o de cambiar el tema
+- [ ] Fase de depuración, ajustes con menú por apartados y rediseño (pendiente de plan)
 
 ## Ideas para después
 
