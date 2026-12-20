@@ -141,7 +141,7 @@ export function buildGlobeHtml(config: GlobeHtmlConfig): string {
     .arcsData(arcsFor(config.points))
     .arcColor(function () { return config.route; })
     .arcStroke(0.35)
-    .arcAltitudeAutoScale(0.35)
+    .arcAltitudeAutoScale(0.15)
     .arcDashLength(0.4)
     .arcDashGap(0.2)
     .arcDashAnimateTime(config.reduceMotion ? 0 : 4000)
