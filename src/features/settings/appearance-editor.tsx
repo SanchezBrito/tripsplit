@@ -86,10 +86,6 @@ export function AppearanceEditor() {
 
   return (
     <View style={styles.wrapper}>
-      <Text variant="captionStrong" color={colors.textSecondary} style={styles.inset}>
-        {t('settings.appearance')}
-      </Text>
-
       <View style={styles.templates} accessibilityRole="radiogroup">
         {THEMES.map((theme) => {
           const palette = buildPalette({ theme, overrides: {} });
@@ -100,13 +96,13 @@ export function AppearanceEditor() {
               haptic="select"
               accessibilityRole="radio"
               accessibilityState={{ selected }}
-              accessibilityLabel={t(`settings.templates.${theme}`)}
+              accessibilityLabel={t(`settings.themeNames.${theme}`)}
               onPress={() => pickTemplate(theme)}
               style={[styles.template, selected && styles.templateOn]}
             >
               <MiniPreview palette={palette} compact />
               <Text variant="captionStrong" numberOfLines={1}>
-                {t(`settings.templates.${theme}`)}
+                {t(`settings.themeNames.${theme}`)}
               </Text>
             </PressableScale>
           );

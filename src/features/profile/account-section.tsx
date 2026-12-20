@@ -1,13 +1,4 @@
-import {
-  AtSign,
-  Check,
-  KeyRound,
-  LogOut,
-  Stamp,
-  Trash2,
-  UserRound,
-  Wallet,
-} from 'lucide-react-native';
+import { AtSign, Check, KeyRound, Stamp, Trash2, UserRound, Wallet } from 'lucide-react-native';
 import { useState } from 'react';
 import { StyleSheet, Switch, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -18,7 +9,7 @@ import { ListGroup } from '@/components/list-group';
 import { PressableScale } from '@/components/pressable-scale';
 import { Text } from '@/components/text';
 import { TextField } from '@/components/text-field';
-import { changePassword, deleteAccount, signOut } from '@/features/auth/api';
+import { changePassword, deleteAccount } from '@/features/auth/api';
 import { confirmDestructive, showMessage } from '@/lib/confirm';
 import { useAuth } from '@/features/auth/auth-provider';
 import { displayNameSchema, newPasswordSchema } from '@/features/auth/schemas';
@@ -57,7 +48,7 @@ export function AccountSection() {
 
   return (
     <>
-      <ListGroup title={t('settings.account')}>
+      <ListGroup>
         <PressableScale
           accessibilityRole="button"
           accessibilityLabel={t('account.changeName')}
@@ -131,16 +122,6 @@ export function AccountSection() {
           />
           <Text variant="body" style={styles.flex}>
             {t('account.changePassword')}
-          </Text>
-        </PressableScale>
-        <PressableScale
-          accessibilityRole="button"
-          onPress={() => void signOut()}
-          style={styles.row}
-        >
-          <LogOut size={sizes.icon.md} color={colors.danger} strokeWidth={sizes.iconStroke} />
-          <Text variant="bodyStrong" color={colors.danger}>
-            {t('settings.signOut')}
           </Text>
         </PressableScale>
       </ListGroup>

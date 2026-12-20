@@ -5,11 +5,9 @@
     "close": "Tanca"
   },
   "header": {
-    "account": "El teu compte",
     "createTrip": "Crear viatge",
     "joinTrip": "Uneix-me a un viatge",
-    "language": "Idioma: {{language}}. Toca per canviar-lo",
-    "currency": "Moneda: {{currency}}. Toca per canviar-la"
+    "menu": "Obrir el menú i el teu compte"
   },
   "home": {
     "title": "Els teus viatges",
@@ -128,11 +126,6 @@
     "demoModeHint": "Estàs veient dades d'exemple. Connecta Supabase per crear el teu compte.",
     "appearance": "Aparença",
     "appearanceHint": "Els textos s'ajusten sols perquè sempre es llegeixin. En aplicar, l'app es reinicia.",
-    "templates": {
-      "dia": "A · Dia",
-      "costa": "B · Costa",
-      "noche": "C · Nit"
-    },
     "customize": "Personalitza els colors",
     "colors": {
       "background": "Fons",
@@ -146,7 +139,18 @@
     "previewTrip": "Lisboa amb la colla",
     "hex": "Codi",
     "apply": "Aplica",
-    "resetColors": "Restableix els colors"
+    "resetColors": "Restableix els colors",
+    "preferences": "Preferències",
+    "info": "Informació",
+    "profileHint": "Veure i editar el teu compte",
+    "version": "TripSplit · versió {{version}}",
+    "back": "Tornar a ajustos",
+    "themeNames": {
+      "dia": "Dia",
+      "costa": "Costa",
+      "noche": "Nit"
+    },
+    "customTheme": "personalitzat"
   },
   "auth": {
     "tagline": "Pressupostos de viatge en grup, sense embolics.",

@@ -5,11 +5,9 @@
     "close": "Fermer"
   },
   "header": {
-    "account": "Ton compte",
     "createTrip": "Créer un voyage",
     "joinTrip": "Rejoindre un voyage",
-    "language": "Langue : {{language}}. Touchez pour la changer",
-    "currency": "Devise : {{currency}}. Touchez pour la changer"
+    "menu": "Ouvrir le menu et votre compte"
   },
   "home": {
     "title": "Tes voyages",
@@ -128,11 +126,6 @@
     "demoModeHint": "Tu vois des données d’exemple. Connecte Supabase pour créer ton compte.",
     "appearance": "Apparence",
     "appearanceHint": "Les textes s'ajustent pour rester lisibles. Appliquer redémarre l'app.",
-    "templates": {
-      "dia": "A · Jour",
-      "costa": "B · Côte",
-      "noche": "C · Nuit"
-    },
     "customize": "Personnaliser les couleurs",
     "colors": {
       "background": "Fond",
@@ -146,7 +139,18 @@
     "previewTrip": "Lisbonne entre amis",
     "hex": "Code",
     "apply": "Appliquer",
-    "resetColors": "Réinitialiser les couleurs"
+    "resetColors": "Réinitialiser les couleurs",
+    "preferences": "Préférences",
+    "info": "Informations",
+    "profileHint": "Voir et modifier votre compte",
+    "version": "TripSplit · version {{version}}",
+    "back": "Retour aux réglages",
+    "themeNames": {
+      "dia": "Jour",
+      "costa": "Côte",
+      "noche": "Nuit"
+    },
+    "customTheme": "personnalisé"
   },
   "auth": {
     "tagline": "Les budgets de voyage en groupe, sans prise de tête.",

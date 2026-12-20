@@ -5,11 +5,9 @@
     "close": "Cerrar"
   },
   "header": {
-    "account": "Tu cuenta",
     "createTrip": "Crear viaje",
     "joinTrip": "Unirme a un viaje",
-    "language": "Idioma: {{language}}. Toca para cambiarlo",
-    "currency": "Moneda: {{currency}}. Toca para cambiarla"
+    "menu": "Abrir el menú y tu cuenta"
   },
   "home": {
     "title": "Tus viajes",
@@ -128,11 +126,6 @@
     "demoModeHint": "Estás viendo datos de ejemplo. Conecta Supabase para crear tu cuenta.",
     "appearance": "Apariencia",
     "appearanceHint": "Los textos se ajustan solos para que siempre se lean. Al aplicar, la app se reinicia.",
-    "templates": {
-      "dia": "A · Día",
-      "costa": "B · Costa",
-      "noche": "C · Noche"
-    },
     "customize": "Personalizar colores",
     "colors": {
       "background": "Fondo",
@@ -146,7 +139,18 @@
     "previewTrip": "Lisboa con la cuadrilla",
     "hex": "Código",
     "apply": "Aplicar",
-    "resetColors": "Restablecer colores"
+    "resetColors": "Restablecer colores",
+    "preferences": "Preferencias",
+    "info": "Información",
+    "profileHint": "Ver y editar tu cuenta",
+    "version": "TripSplit · versión {{version}}",
+    "back": "Volver a ajustes",
+    "themeNames": {
+      "dia": "Día",
+      "costa": "Costa",
+      "noche": "Noche"
+    },
+    "customTheme": "personalizado"
   },
   "auth": {
     "tagline": "Presupuestos de viaje en grupo, sin líos.",

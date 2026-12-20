@@ -93,7 +93,7 @@ function RootNavigator() {
     >
       <Stack.Protected guard={canUseApp} redirectTo={seenWelcome ? '/sign-in' : '/welcome'}>
         <Stack.Screen name="index" />
-        <Stack.Screen name="settings" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="settings" options={{ animation: 'slide_from_left' }} />
         <Stack.Screen name="history" options={{ animation: 'fade' }} />
         <Stack.Screen name="passport" options={{ presentation: 'modal' }} />
         <Stack.Screen name="join" options={{ presentation: 'modal' }} />

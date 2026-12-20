@@ -5,11 +5,9 @@
     "close": "Close"
   },
   "header": {
-    "account": "Your account",
     "createTrip": "Create trip",
     "joinTrip": "Join a trip",
-    "language": "Language: {{language}}. Tap to change it",
-    "currency": "Currency: {{currency}}. Tap to change it"
+    "menu": "Open the menu and your account"
   },
   "home": {
     "title": "Your trips",
@@ -128,11 +126,6 @@
     "demoModeHint": "You are looking at sample data. Connect Supabase to create your account.",
     "appearance": "Appearance",
     "appearanceHint": "Text adjusts itself so it always reads well. Applying restarts the app.",
-    "templates": {
-      "dia": "A · Day",
-      "costa": "B · Coast",
-      "noche": "C · Night"
-    },
     "customize": "Customize colors",
     "colors": {
       "background": "Background",
@@ -146,7 +139,18 @@
     "previewTrip": "Lisbon with the crew",
     "hex": "Code",
     "apply": "Apply",
-    "resetColors": "Reset colors"
+    "resetColors": "Reset colors",
+    "preferences": "Preferences",
+    "info": "Information",
+    "profileHint": "View and edit your account",
+    "version": "TripSplit · version {{version}}",
+    "back": "Back to settings",
+    "themeNames": {
+      "dia": "Day",
+      "costa": "Coast",
+      "noche": "Night"
+    },
+    "customTheme": "custom"
   },
   "auth": {
     "tagline": "Group travel budgets, without the hassle.",
