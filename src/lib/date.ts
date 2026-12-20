@@ -60,11 +60,12 @@ export function daysBetween(startDay: string, endDay: string): number {
 }
 
 export function formatMonth({ year, month }: CalendarMonth, locale: string): string {
-  return new Intl.DateTimeFormat(locale, {
+  const text = new Intl.DateTimeFormat(locale, {
     timeZone: 'UTC',
     month: 'long',
     year: 'numeric',
   }).format(new Date(Date.UTC(year, month, 1)));
+  return text.charAt(0).toLocaleUpperCase(locale) + text.slice(1);
 }
 
 export function weekdayNames(locale: string): string[] {

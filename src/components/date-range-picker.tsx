@@ -139,7 +139,7 @@ const DAY = 40;
 const styles = StyleSheet.create({
   calendar: { gap: spacing.xs },
   header: { flexDirection: 'row', alignItems: 'center', marginBottom: spacing.sm },
-  monthTitle: { flex: 1, textAlign: 'center', textTransform: 'capitalize' },
+  monthTitle: { flex: 1, textAlign: 'center' },
   arrow: {
     width: sizes.touchTarget,
     height: sizes.touchTarget,

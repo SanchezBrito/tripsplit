@@ -5,6 +5,8 @@ import { onlineManager, QueryClient } from '@tanstack/react-query';
 import { useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 
+import { shouldRetry } from './query-retry';
+
 const DAY = 24 * 60 * 60 * 1000;
 export const CACHE_MAX_AGE = 7 * DAY;
 const STORAGE_KEY = 'tripsplit-query-cache';
@@ -18,7 +20,7 @@ export const mutationKeys = {
 export function createQueryClient(): QueryClient {
   return new QueryClient({
     defaultOptions: {
-      queries: { gcTime: CACHE_MAX_AGE },
+      queries: { gcTime: CACHE_MAX_AGE, retry: shouldRetry },
     },
   });
 }

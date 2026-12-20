@@ -1,6 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 
 import {
+  formatMonth,
   addDays,
   addMonths,
   daysBetween,
@@ -47,6 +48,10 @@ describe('calendar helpers', () => {
   it('counts days and names weekdays', () => {
     expect(daysBetween('2027-03-12', '2027-03-16')).toBe(4);
     expect(weekdayNames('en')).toEqual(['M', 'T', 'W', 'T', 'F', 'S', 'S']);
+  });
+
+  it('capitalises only the first letter of the month title', () => {
+    expect(formatMonth({ year: 2026, month: 11 }, 'es')).toBe('Diciembre de 2026');
   });
 });
 
