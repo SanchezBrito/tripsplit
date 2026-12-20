@@ -125,7 +125,8 @@
 - [x] Arreglo: los botones de cerrar (X) funcionan después de recargar la web o de cambiar el tema
 - [x] Depuración 1 (web): pestañas fijas en la web, formulario de gasto que se salía, recuadro negro en los campos, viaje inexistente cargando sin fin, "Diciembre De", frases con "tú" ("Lucía te paga", "Pagaste tú", "te deben"), rutas del globo que se salían
 - [ ] Depuración 2: pruebas en el iPhone (`docs/PRUEBAS-IPHONE.md`)
-- [ ] Ajustes con menú y perfil, claridad de uso, rediseño
+- [x] Ajustes con menú: botón de menú en el inicio, tarjeta de perfil, apartados (Apariencia, Idioma, Moneda, Privacidad, Condiciones), Cuenta y Apariencia en su propia pantalla
+- [ ] Claridad de uso y rediseño
 
 ## Ideas para después
 
