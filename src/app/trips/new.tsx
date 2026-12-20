@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { goBack } from '@/lib/navigation';
 import { useTranslation } from 'react-i18next';
 
 import { ScreenHeader } from '@/components/screen-header';
@@ -16,7 +17,7 @@ export default function NewTripScreen() {
           title={t('trips.newTitle')}
           dismiss="close"
           dismissLabel={t('common.close')}
-          onDismiss={() => router.back()}
+          onDismiss={() => goBack()}
         />
       }
       submitLabel={t('trips.create')}

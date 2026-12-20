@@ -1,4 +1,5 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
+import { goBack, tripHref } from '@/lib/navigation';
 import { onlineManager } from '@tanstack/react-query';
 import { randomUUID } from 'expo-crypto';
 import { ChevronDown, ReceiptText, SlidersHorizontal, Trash2 } from 'lucide-react-native';
@@ -135,14 +136,14 @@ function ExpenseForm({ trip, expense }: { trip: TripSummary; expense?: Expense }
     if (!onlineManager.isOnline()) {
       saveExpense.mutate(input);
       haptics.success();
-      router.back();
+      goBack(tripHref(trip.id));
       warn();
       return;
     }
     try {
       await saveExpense.mutateAsync(input);
       haptics.success();
-      router.back();
+      goBack(tripHref(trip.id));
       warn();
     } catch (error) {
       setErrors({ form: error instanceof TripError ? error.key : 'trips.errors.generic' });
@@ -160,7 +161,7 @@ function ExpenseForm({ trip, expense }: { trip: TripSummary; expense?: Expense }
     if (!confirmed) return;
     try {
       await deleteExpense.mutateAsync(expense.id);
-      router.back();
+      goBack(tripHref(trip.id));
     } catch (error) {
       setErrors({ form: error instanceof TripError ? error.key : 'trips.errors.generic' });
     }
@@ -190,7 +191,7 @@ function ExpenseForm({ trip, expense }: { trip: TripSummary; expense?: Expense }
           title={t(expense ? 'expenses.editTitle' : 'expenses.newTitle')}
           dismiss="close"
           dismissLabel={t('common.close')}
-          onDismiss={() => router.back()}
+          onDismiss={() => goBack(tripHref(trip.id))}
         />
 
         <View style={styles.amountBlock}>

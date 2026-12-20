@@ -1,4 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { goBack } from '@/lib/navigation';
 import { Camera, ChevronLeft, CircleHelp, Pencil, Share2 } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import { Linking, Platform, StyleSheet, View } from 'react-native';
@@ -58,11 +59,7 @@ export function TripScreen() {
 
   const back = (
     <View style={[styles.topBar, { top: insets.top + spacing.sm }]} pointerEvents="box-none">
-      <IconButton
-        icon={ChevronLeft}
-        accessibilityLabel={t('trip.back')}
-        onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
-      />
+      <IconButton icon={ChevronLeft} accessibilityLabel={t('trip.back')} onPress={() => goBack()} />
       {trip ? <TopActions trip={trip} /> : null}
     </View>
   );

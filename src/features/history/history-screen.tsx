@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { goBack } from '@/lib/navigation';
 import { ChevronDown, History, RotateCcw, Share2, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
@@ -54,7 +55,7 @@ export function HistoryScreen() {
       <PressableScale
         accessibilityRole="button"
         accessibilityLabel={t('common.close')}
-        onPress={() => router.back()}
+        onPress={() => goBack()}
         style={styles.closeButton}
       >
         <X size={sizes.icon.md} color={onPhoto.text} strokeWidth={sizes.iconStroke} />
@@ -69,7 +70,7 @@ export function HistoryScreen() {
           icon={History}
           title={t('history.emptyTitle')}
           body={t('history.emptyBody')}
-          action={<Button label={t('history.back')} variant="glass" onPress={router.back} />}
+          action={<Button label={t('history.back')} variant="glass" onPress={() => goBack()} />}
         />
       </View>
     );

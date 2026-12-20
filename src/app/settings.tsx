@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { goBack } from '@/lib/navigation';
 import { X } from 'lucide-react-native';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -22,11 +22,7 @@ export default function SettingsScreen() {
         <Text variant="display" accessibilityRole="header">
           {t('settings.title')}
         </Text>
-        <IconButton
-          icon={X}
-          accessibilityLabel={t('settings.close')}
-          onPress={() => router.back()}
-        />
+        <IconButton icon={X} accessibilityLabel={t('settings.close')} onPress={() => goBack()} />
       </View>
 
       <AppearanceEditor />

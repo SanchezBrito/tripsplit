@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { goBack } from '@/lib/navigation';
 import { X } from 'lucide-react-native';
 import { useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
@@ -45,11 +45,7 @@ export function PassportScreen({ ranking, actions }: { ranking?: ReactNode; acti
         <Text variant="title" accessibilityRole="header" style={styles.flex}>
           {t('passport.title')}
         </Text>
-        <IconButton
-          icon={X}
-          accessibilityLabel={t('settings.close')}
-          onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
-        />
+        <IconButton icon={X} accessibilityLabel={t('settings.close')} onPress={() => goBack()} />
       </View>
 
       {passport.isPending ? (

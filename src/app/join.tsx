@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { goBack } from '@/lib/navigation';
 import { KeyRound } from 'lucide-react-native';
 import { useState } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
@@ -46,7 +47,7 @@ export default function JoinTripScreen() {
         title={t('join.title')}
         dismiss="close"
         dismissLabel={t('common.close')}
-        onDismiss={() => router.back()}
+        onDismiss={() => goBack()}
       />
       <Text variant="body" color={colors.textSecondary}>
         {t('join.body')}

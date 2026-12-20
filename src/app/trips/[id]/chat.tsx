@@ -1,5 +1,6 @@
 import * as Clipboard from 'expo-clipboard';
-import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { goBack, tripHref } from '@/lib/navigation';
 import { ChevronLeft, MessagesSquare, Palette } from 'lucide-react-native';
 import { useCallback, useEffect, useState } from 'react';
 import { FlatList, KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
@@ -124,7 +125,7 @@ export default function ChatScreen() {
           <IconButton
             icon={ChevronLeft}
             accessibilityLabel={t('trip.back')}
-            onPress={() => router.back()}
+            onPress={() => goBack(tripHref(id))}
           />
           <View style={styles.barTitle} accessible accessibilityRole="header">
             {trip ? <AvatarStack people={trip.members} /> : null}

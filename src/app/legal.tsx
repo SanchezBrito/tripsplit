@@ -1,4 +1,5 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
+import { goBack } from '@/lib/navigation';
 import { X } from 'lucide-react-native';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -23,11 +24,7 @@ export default function LegalScreen() {
         <Text variant="title" accessibilityRole="header" style={styles.flex}>
           {t(doc === 'privacy' ? 'legal.privacyTitle' : 'legal.termsTitle')}
         </Text>
-        <IconButton
-          icon={X}
-          accessibilityLabel={t('settings.close')}
-          onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
-        />
+        <IconButton icon={X} accessibilityLabel={t('settings.close')} onPress={() => goBack()} />
       </View>
       <Text variant="caption">{t('legal.updated', { date: updated })}</Text>
       {LEGAL_DOCS[doc].map((section) => (

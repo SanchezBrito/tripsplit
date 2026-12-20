@@ -1,4 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { goBack, tripHref } from '@/lib/navigation';
 import { Trash2 } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -25,7 +26,7 @@ export default function EditTripScreen() {
       title={t('trips.editTitle')}
       dismiss="close"
       dismissLabel={t('common.close')}
-      onDismiss={() => router.back()}
+      onDismiss={() => goBack(tripHref(id))}
     />
   );
 
@@ -71,7 +72,7 @@ export default function EditTripScreen() {
       submitLabel={t('trips.save')}
       onSubmit={async (values) => {
         await updateTrip.mutateAsync(values);
-        router.back();
+        goBack(tripHref(id));
       }}
       footer={
         trip.myRole === 'owner' ? (

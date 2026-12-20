@@ -1,4 +1,5 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
+import { goBack, tripHref } from '@/lib/navigation';
 import { Tag, Trash2, Wallet } from 'lucide-react-native';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -70,7 +71,7 @@ function BlockForm({ trip, block }: { trip: TripSummary; block?: BudgetBlock }) 
         position: block?.position ?? trip.blocks.length,
       });
       haptics.success();
-      router.back();
+      goBack(tripHref(trip.id));
     } catch (error) {
       setErrors({ form: error instanceof TripError ? error.key : 'trips.errors.generic' });
     }
@@ -87,7 +88,7 @@ function BlockForm({ trip, block }: { trip: TripSummary; block?: BudgetBlock }) 
     if (!confirmed) return;
     try {
       await deleteBlock.mutateAsync(block.id);
-      router.back();
+      goBack(tripHref(trip.id));
     } catch (error) {
       setErrors({ form: error instanceof TripError ? error.key : 'trips.errors.generic' });
     }
@@ -104,7 +105,7 @@ function BlockForm({ trip, block }: { trip: TripSummary; block?: BudgetBlock }) 
         title={t(block ? 'blocks.editTitle' : 'blocks.newTitle')}
         dismiss="close"
         dismissLabel={t('common.close')}
-        onDismiss={() => router.back()}
+        onDismiss={() => goBack(tripHref(trip.id))}
       />
 
       <View style={styles.section}>

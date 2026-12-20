@@ -1,4 +1,5 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
+import { goBack, tripHref } from '@/lib/navigation';
 import { onlineManager } from '@tanstack/react-query';
 import { randomUUID } from 'expo-crypto';
 import { Camera, Images, ScanLine } from 'lucide-react-native';
@@ -87,7 +88,7 @@ export default function ScanScreen() {
         title={t('receipts.title')}
         dismiss="close"
         dismissLabel={t('common.close')}
-        onDismiss={() => router.back()}
+        onDismiss={() => goBack(tripHref(id))}
       />
 
       {scanned ? (
@@ -199,7 +200,7 @@ function AssignLines({ trip, scanned }: { trip: TripSummary; scanned: Scanned })
       if (onlineManager.isOnline()) await saveExpense.mutateAsync(input);
       else saveExpense.mutate(input);
       haptics.success();
-      router.back();
+      goBack(tripHref(trip.id));
     } catch (caught) {
       if (caught instanceof SplitError) setError(caught.key);
       else setError(caught instanceof TripError ? caught.key : 'trips.errors.generic');
